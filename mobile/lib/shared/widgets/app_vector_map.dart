@@ -8,6 +8,7 @@ import 'package:angren_taxi/core/location/marker_animation.dart';
 import 'package:angren_taxi/core/observability/crash_reporting.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/widgets/ag_map_fab.dart';
+import 'package:angren_taxi/shared/widgets/map_motion.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -89,7 +90,9 @@ class AppVectorMap extends StatefulWidget {
     this.route = const [],
     this.fillOverlay,
     this.carLocation,
+    this.radarAt,
     this.onMapCreated,
+    this.onCameraMoveStarted,
     this.onCameraIdle,
     this.trackCameraPosition = false,
     this.interactive = true,
@@ -114,7 +117,15 @@ class AppVectorMap extends StatefulWidget {
   /// sakramay, silliq suriladi va harakat yo'nalishi bo'yicha buriladi.
   final LatLng? carLocation;
 
+  /// Haydovchi qidirilayotgan nuqta — atrofida kengayib so'nuvchi sariq
+  /// radar to'lqinlari chiziladi. `null` — radar yo'q.
+  final LatLng? radarAt;
+
   final void Function(ml.MapLibreMapController controller)? onMapCreated;
+
+  /// Kamera siljiy boshladi (barmoq yoki dastur) — pin-drop ekranida pin
+  /// "ko'tariladi".
+  final VoidCallback? onCameraMoveStarted;
 
   /// Foydalanuvchi xaritani surib bo'lgach chaqiriladi (markazdagi nuqta
   /// bilan) — pin-drop ekranlari uchun.
@@ -159,7 +170,7 @@ class AppVectorMap extends StatefulWidget {
 const Color _mapBackgroundLight = Color(0xFFE7EBEE);
 
 class _AppVectorMapState extends State<AppVectorMap>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   static const _iconAssets = <AppMapIcon, String>{
     AppMapIcon.me: 'assets/map/marker_me.png',
     AppMapIcon.pickup: 'assets/map/marker_pickup.png',
@@ -264,6 +275,43 @@ class _AppVectorMapState extends State<AppVectorMap>
   Duration _lastTick = Duration.zero;
   Duration _sinceLastPush = Duration.zero;
 
+  // ── Effektlar (marshrut chizilishi, marker qo'nishi, to'lqinlar) ──────
+  //
+  // Mashina ticker'idan ALOHIDA: mashina faqat yangi fiks kelganda yuradi,
+  // effektlar esa o'z vaqtida tugaydi. Ikkalasi ham kerak bo'lmaganda
+  // to'xtaydi — bo'sh kadr so'ralmaydi.
+  Ticker? _fxTicker;
+  Duration _fxLastTick = Duration.zero;
+  Duration _fxSincePush = Duration.zero;
+
+  /// Kamida shuncha vaqtda bir marta native tomonga yuboriladi. To'lqin
+  /// yumshoq bo'lgani uchun unga ~15 kadr/s yetadi; chiziq va qo'nish
+  /// esa ~20 kadr/s da silliqroq.
+  static const _fxIntervalBusy = Duration(milliseconds: 50);
+  static const _fxIntervalPulse = Duration(milliseconds: 66);
+
+  /// Hozir chizilayotgan (yoki to'liq chizilgan) marshrut.
+  List<LatLng> _shownRoute = const [];
+  Duration? _revealElapsed;
+
+  /// Qo'nayotgan simvollar → o'tgan vaqt.
+  final Map<ml.Symbol, Duration> _pops = {};
+
+  static const String _pulseSourceId = 'angren-pulse';
+  static const List<String> _pulseLayerIds = ['angren-pulse-a', 'angren-pulse-b'];
+  Future<void>? _pulseSetup;
+  bool _pulseLayersAdded = false;
+  Duration _pulseClock = Duration.zero;
+
+  /// Foydalanuvchi nuqtasi rangi — `marker_me.png` dagi ko'k bilan bir xil.
+  static const Color _userDotColor = Color(0xFF1D4ED8);
+
+  /// Tizimda "harakatni kamaytirish" yoqilgan — effektlar oxirgi
+  /// holatida, animatsiyasiz ko'rsatiladi.
+  bool _reduceMotion = false;
+
+  bool _cameraMoving = false;
+
   @override
   void initState() {
     super.initState();
@@ -284,6 +332,7 @@ class _AppVectorMapState extends State<AppVectorMap>
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Localizations'siz (widget testlari) — o'zbekcha.
+    _reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     final languageCode = Localizations.maybeLocaleOf(context)?.languageCode ?? 'uz';
     if (languageCode == _languageCode) return;
     final first = _languageCode == null;
@@ -309,6 +358,7 @@ class _AppVectorMapState extends State<AppVectorMap>
     _loadTimer?.cancel();
     _userSubscription?.cancel();
     _ticker?.dispose();
+    _fxTicker?.dispose();
     super.dispose();
   }
 
@@ -356,6 +406,11 @@ class _AppVectorMapState extends State<AppVectorMap>
     _userSymbolPending = null;
     _routeLayersAdded = false;
     _fillLayerAdded = false;
+    _shownRoute = const [];
+    _revealElapsed = null;
+    _pops.clear();
+    _pulseSetup = null;
+    _pulseLayersAdded = false;
   }
 
   /// Simvollar faqat uslub yuklangandan keyin qo'shilishi mumkin — plagin
@@ -396,6 +451,7 @@ class _AppVectorMapState extends State<AppVectorMap>
 
     await _syncFillOverlay();
     await _syncRoute();
+    await _syncPulse();
     await _syncMarkers();
     await _syncUser();
     await _syncCar();
@@ -441,6 +497,9 @@ class _AppVectorMapState extends State<AppVectorMap>
     }
     if (widget.carLocation != oldWidget.carLocation) {
       _syncCar();
+    }
+    if (widget.radarAt != oldWidget.radarAt) {
+      _syncPulse();
     }
   }
 
@@ -496,23 +555,28 @@ class _AppVectorMapState extends State<AppVectorMap>
     if (controller == null) return;
 
     if (_markerSymbols.isNotEmpty) {
+      _markerSymbols.forEach(_pops.remove);
       await controller.removeSymbols(List.of(_markerSymbols));
       _markerSymbols.clear();
     }
 
+    final pop = !_reduceMotion;
     for (final marker in widget.markers) {
       final symbol = await controller.addSymbol(
         ml.SymbolOptions(
           geometry: _ml(marker.point),
           iconImage: marker.icon.name,
-          iconSize: _iconSize,
+          // Qo'nish animatsiyasi noldan boshlanadi ([_onFxTick]).
+          iconSize: pop ? 0 : _iconSize,
           // Manzil pini uchi bilan nuqtani ko'rsatadi; qolgan ikonalar
           // markazi bo'yicha joylashadi.
           iconAnchor: marker.icon == AppMapIcon.dropoff ? 'bottom' : 'center',
         ),
       );
       _markerSymbols.add(symbol);
+      if (pop) _pops[symbol] = Duration.zero;
     }
+    if (pop) _ensureFx();
   }
 
   static String _hex(Color color) => mapLibreHex(color);
@@ -556,9 +620,9 @@ class _AppVectorMapState extends State<AppVectorMap>
     _fillLayerAdded = true;
   }
 
-  Map<String, dynamic> _routeGeoJson() => {
+  static Map<String, dynamic> _routeGeoJson(List<LatLng> route) => {
         'type': 'FeatureCollection',
-        'features': widget.route.length < 2
+        'features': route.length < 2
             ? const []
             : [
                 {
@@ -567,7 +631,7 @@ class _AppVectorMapState extends State<AppVectorMap>
                   'geometry': {
                     'type': 'LineString',
                     'coordinates': [
-                      for (final p in widget.route) [p.longitude, p.latitude],
+                      for (final p in route) [p.longitude, p.latitude],
                     ],
                   },
                 },
@@ -588,12 +652,22 @@ class _AppVectorMapState extends State<AppVectorMap>
     final controller = _controller;
     if (controller == null) return;
 
+    // Yangi marshrut A dan B ga qarab CHIZILIB chiqadi
+    // ([MapMotion.shouldRevealRoute] — qachon chizilishi). Chizish
+    // [_onFxTick] da, bu yerda faqat boshlanadi.
+    final next = widget.route;
+    final reveal = !_reduceMotion && MapMotion.shouldRevealRoute(_shownRoute, next);
+    _shownRoute = next;
+    _revealElapsed = reveal ? Duration.zero : null;
+    final initial = reveal ? const <LatLng>[] : next;
+
     if (_routeLayersAdded) {
-      await controller.setGeoJsonSource(_routeSourceId, _routeGeoJson());
+      await controller.setGeoJsonSource(_routeSourceId, _routeGeoJson(initial));
+      if (reveal) _ensureFx();
       return;
     }
 
-    await controller.addGeoJsonSource(_routeSourceId, _routeGeoJson());
+    await controller.addGeoJsonSource(_routeSourceId, _routeGeoJson(initial));
 
     // Marshrut IKKI chiziqdan iborat: ostida to'q yashil "kant", ustida
     // mint o'zak. Yagona mint chiziq och yuzalarda (oq yo'l, mint park)
@@ -651,6 +725,200 @@ class _AppVectorMapState extends State<AppVectorMap>
     );
 
     _routeLayersAdded = true;
+    if (reveal) _ensureFx();
+  }
+
+  // ────────────────────────────────────────────────────────────────────
+  // TO'LQINLAR — foydalanuvchi nuqtasi "nafas oladi", qidiruvda radar.
+  //
+  // Bitta GeoJSON manba (har nuqta `kind` xossasi bilan) va yarim davr
+  // farqli IKKI doira qatlami: biri so'nayotganda keyingisi tug'iladi.
+  // Har kadrda faqat ikki qatlamning radius/shaffofligi yuboriladi —
+  // annotatsiyalarni qayta qurish yo'q.
+  // ────────────────────────────────────────────────────────────────────
+
+  Map<String, dynamic> _pulseGeoJson() {
+    Map<String, dynamic> feature(LatLng p, String kind) => {
+          'type': 'Feature',
+          'properties': {'kind': kind},
+          'geometry': {
+            'type': 'Point',
+            'coordinates': [p.longitude, p.latitude],
+          },
+        };
+    final user = _userPoint;
+    final radar = widget.radarAt;
+    return {
+      'type': 'FeatureCollection',
+      'features': [
+        if (radar != null) feature(radar, 'radar'),
+        if (user != null) feature(user, 'me'),
+      ],
+    };
+  }
+
+  bool get _pulseActive =>
+      _pulseLayersAdded && (_userPoint != null || widget.radarAt != null);
+
+  Future<void> _syncPulse() async {
+    final controller = _controller;
+    if (controller == null || !_styleReady) return;
+    final data = _pulseGeoJson();
+
+    if (_pulseSetup == null) {
+      // Hech qachon to'lqin kerak bo'lmagan ekranlar ortiqcha qatlam olmasin.
+      if ((data['features'] as List).isEmpty) return;
+      _pulseSetup = _addPulseLayers(controller, data);
+    }
+    final setup = _pulseSetup!;
+    try {
+      await setup;
+      if (!identical(setup, _pulseSetup) || !mounted) return;
+      await controller.setGeoJsonSource(_pulseSourceId, _pulseGeoJson());
+      await _pushPulse();
+    } catch (e, st) {
+      CrashReporting.reportHandled(e, st, 'AppVectorMap.syncPulse');
+    }
+    if (_pulseActive) _ensureFx();
+  }
+
+  Future<void> _addPulseLayers(
+    ml.MapLibreMapController controller,
+    Map<String, dynamic> data,
+  ) async {
+    await controller.addGeoJsonSource(_pulseSourceId, data);
+    for (final id in _pulseLayerIds) {
+      await controller.addCircleLayer(
+        _pulseSourceId,
+        id,
+        ml.CircleLayerProperties(
+          circleColor: [
+            'match',
+            ['get', 'kind'],
+            'radar',
+            _hex(kMint),
+            _hex(_userDotColor),
+          ],
+          circleRadius: 0,
+          circleOpacity: 0,
+          circlePitchAlignment: 'map',
+        ),
+        // Yo'llar ustida, yozuvlar ostida — marshrut bilan bir xil qoida.
+        belowLayerId: _firstLabelLayerId,
+        enableInteraction: false,
+      );
+    }
+    _pulseLayersAdded = true;
+  }
+
+  /// Joriy [_pulseClock] bo'yicha ikkala qatlamni yangilaydi.
+  Future<void> _pushPulse() async {
+    final controller = _controller;
+    if (controller == null || !_pulseLayersAdded) return;
+
+    double phase(Duration period, double offset) => _reduceMotion
+        ? 0.45
+        : (_pulseClock.inMicroseconds / period.inMicroseconds + offset) % 1;
+
+    for (var i = 0; i < _pulseLayerIds.length; i++) {
+      final offset = i * 0.5;
+      // Harakat kamaytirilgan: bitta statik halqa, ikkinchisi yashirin.
+      final hidden = _reduceMotion && i > 0;
+      final me = MapMotion.pulse(
+        phase(MapMotion.pulsePeriod, offset),
+        minRadius: 9,
+        maxRadius: 30,
+        maxOpacity: 0.30,
+      );
+      final radar = MapMotion.pulse(
+        phase(MapMotion.radarPeriod, offset),
+        minRadius: 16,
+        maxRadius: 110,
+        maxOpacity: 0.55,
+      );
+      await controller.setLayerProperties(
+        _pulseLayerIds[i],
+        ml.CircleLayerProperties(
+          circleRadius: ['match', ['get', 'kind'], 'radar', radar.radius, me.radius],
+          circleOpacity: hidden
+              ? 0
+              : ['match', ['get', 'kind'], 'radar', radar.opacity, me.opacity],
+        ),
+      );
+    }
+  }
+
+  // ────────────────────────────────────────────────────────────────────
+  // EFFEKTLAR TICKER'I
+  // ────────────────────────────────────────────────────────────────────
+
+  bool get _fxBusy => _revealElapsed != null || _pops.isNotEmpty;
+  bool get _fxNeeded => _fxBusy || (_pulseActive && !_reduceMotion);
+
+  void _ensureFx() {
+    if (_fxTicker != null || !_fxNeeded || !mounted) return;
+    _fxLastTick = Duration.zero;
+    _fxSincePush = Duration.zero;
+    _fxTicker = createTicker(_onFxTick)..start();
+  }
+
+  void _onFxTick(Duration now) {
+    final controller = _controller;
+    if (controller == null || !_fxNeeded) {
+      _fxTicker?.dispose();
+      _fxTicker = null;
+      return;
+    }
+
+    final delta = _fxLastTick == Duration.zero ? Duration.zero : now - _fxLastTick;
+    _fxLastTick = now;
+    _pulseClock += delta;
+
+    final reveal = _revealElapsed;
+    if (reveal != null) _revealElapsed = reveal + delta;
+    for (final key in _pops.keys.toList()) {
+      _pops[key] = _pops[key]! + delta;
+    }
+
+    // Tugayotgan effektning oxirgi kadri throttle'ni kutmaydi — aks holda
+    // chiziq oxirigacha yetmay yoki marker kichik bo'lib qolishi mumkin.
+    final finishing = (_revealElapsed != null && _revealElapsed! >= MapMotion.routeReveal) ||
+        _pops.values.any((e) => e >= MapMotion.pop);
+    _fxSincePush += delta;
+    final interval = _fxBusy ? _fxIntervalBusy : _fxIntervalPulse;
+    if (_fxSincePush < interval && !finishing) return;
+    _fxSincePush = Duration.zero;
+
+    final revealElapsed = _revealElapsed;
+    if (revealElapsed != null) {
+      final t = revealElapsed.inMicroseconds / MapMotion.routeReveal.inMicroseconds;
+      final done = t >= 1;
+      final points = done
+          ? _shownRoute
+          : MapMotion.routePrefix(_shownRoute, Curves.easeInOutCubic.transform(t));
+      if (done) _revealElapsed = null;
+      controller
+          .setGeoJsonSource(_routeSourceId, _routeGeoJson(points))
+          .catchError((Object _) {});
+    }
+
+    if (_pops.isNotEmpty) {
+      final size = _iconSize;
+      for (final entry in _pops.entries.toList()) {
+        final t = entry.value.inMicroseconds / MapMotion.pop.inMicroseconds;
+        if (t >= 1) _pops.remove(entry.key);
+        controller
+            .updateSymbol(
+              entry.key,
+              ml.SymbolOptions(iconSize: size * MapMotion.popScale(t)),
+            )
+            .catchError((Object _) {});
+      }
+    }
+
+    if (_pulseActive && !_reduceMotion) {
+      _pushPulse().catchError((Object _) {});
+    }
   }
 
   /// Uslub qatlamlaridagi ikonalarni [_iconSize] ga keltiradi. JSON'da
@@ -692,6 +960,7 @@ class _AppVectorMapState extends State<AppVectorMap>
         (position) {
           _userPoint = LatLng(position.latitude, position.longitude);
           _syncUser();
+          _syncPulse();
         },
         // Oqim uzilishi (ruxsat olib qo'yildi) xaritani yiqitmasin.
         onError: (Object _) {},
@@ -701,6 +970,7 @@ class _AppVectorMapState extends State<AppVectorMap>
       _userSubscription = null;
       _userPoint = null;
       _syncUser();
+      _syncPulse();
     }
   }
 
@@ -748,6 +1018,7 @@ class _AppVectorMapState extends State<AppVectorMap>
 
     if (target == null) {
       if (_carSymbol != null) {
+        _pops.remove(_carSymbol);
         await controller.removeSymbol(_carSymbol!);
         _carSymbol = null;
       }
@@ -764,7 +1035,8 @@ class _AppVectorMapState extends State<AppVectorMap>
         ml.SymbolOptions(
           geometry: _ml(animation.value),
           iconImage: AppMapIcon.car.name,
-          iconSize: _iconSize,
+          // Haydovchi topildi — mashina xaritaga "qo'nadi".
+          iconSize: _reduceMotion ? _iconSize : 0,
           iconRotate: _carIconRotate(animation),
         ),
       );
@@ -774,6 +1046,10 @@ class _AppVectorMapState extends State<AppVectorMap>
       if (!identical(_carSymbolPending, pending)) return;
       _carSymbolPending = null;
       _carSymbol = symbol;
+      if (!_reduceMotion) {
+        _pops[symbol] = Duration.zero;
+        _ensureFx();
+      }
       if (!mounted) return;
       // Kutish paytida mashina olib tashlangan — endi simvolni ham olamiz.
       if (widget.carLocation == null) {
@@ -850,6 +1126,12 @@ class _AppVectorMapState extends State<AppVectorMap>
   /// to'g'rilaydi; harakatda buni ticker o'zi qiladi.
   double? _lastCameraBearing;
   void _onCameraChanged() {
+    final moving = _controller?.isCameraMoving ?? false;
+    if (moving != _cameraMoving) {
+      _cameraMoving = moving;
+      if (moving) widget.onCameraMoveStarted?.call();
+    }
+
     final bearing = _cameraBearing;
     final last = _lastCameraBearing;
     if (last != null && (bearing - last).abs() < 1) return;

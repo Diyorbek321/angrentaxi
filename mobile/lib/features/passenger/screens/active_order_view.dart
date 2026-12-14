@@ -354,6 +354,11 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
           // qiladi, shuning uchun mashina sakramaydi va yo'nalish bo'yicha
           // buriladi. Vidjet daraxti bunda qayta qurilmaydi.
           carLocation: driverLocation,
+          // Haydovchi qidirilayotganda olish nuqtasi atrofida sariq radar
+          // to'lqinlari — kutish "jonli" ko'rinadi.
+          radarAt: widget.order.status == OrderStatus.searching
+              ? LatLng(widget.order.pickup.lat, widget.order.pickup.lng)
+              : null,
           // Haydovchi kelayotganda — uning olish nuqtasigacha yo'li.
           route: _headingToPickup && pickupEta != null
               ? pickupEta.routePoints
