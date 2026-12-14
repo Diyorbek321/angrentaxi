@@ -16,19 +16,15 @@ import UIKit
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    GeneratedPluginRegistrant.register(with: self)
-
-    if let controller = window?.rootViewController as? FlutterViewController {
-      registerShareChannel(controller)
-    }
-
+    // Plaginlar va kanallar `SceneDelegate`da ulanadi: scene rejimida bu
+    // paytda oyna (va FlutterViewController) hali yaratilmagan.
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
-  /// Backend har push'da `badge: 1` yuboradi — ilova ochilganda nishon tozalanadi.
-  override func applicationDidBecomeActive(_ application: UIApplication) {
-    super.applicationDidBecomeActive(application)
-    application.applicationIconBadgeNumber = 0
+  /// `SceneDelegate` oyna yaratilgach chaqiradi.
+  func attach(_ controller: FlutterViewController) {
+    GeneratedPluginRegistrant.register(with: controller.engine)
+    registerShareChannel(controller)
   }
 
   /// `lib/core/platform/system_share.dart` bilan bir xil shartnoma:

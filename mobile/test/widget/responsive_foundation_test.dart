@@ -3,6 +3,7 @@ import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/shared/widgets/adaptive_map_panel.dart';
 import 'package:angren_taxi/shared/widgets/app_pressable.dart';
+import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
