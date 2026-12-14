@@ -34,13 +34,35 @@ describe('resolveSessionRole', () => {
     expect(resolveSessionRole(UserRole.DRIVER, 'passenger', false)).toBe(UserRole.DRIVER);
   });
 
-  it.each([UserRole.PASSENGER, UserRole.MANAGER, UserRole.ADMIN, UserRole.MARKET, UserRole.RESTAURANT])(
+  it.each([UserRole.PASSENGER, UserRole.MANAGER, UserRole.MARKET, UserRole.RESTAURANT])(
     '%s roli hech qachon o\'zgarmaydi (app imtiyoz BERA olmaydi)',
     (role) => {
       expect(resolveSessionRole(role, 'passenger', true)).toBe(role);
       expect(resolveSessionRole(role, 'driver', true)).toBe(role);
     },
   );
+
+  it('admin yo\'lovchi ilovasida — passenger (telefondagi token admin huquqisiz)', () => {
+    expect(resolveSessionRole(UserRole.ADMIN, 'passenger', true)).toBe(UserRole.PASSENGER);
+  });
+
+  it('admin panelda (app yo\'q) va driver ilovasida — admin', () => {
+    expect(resolveSessionRole(UserRole.ADMIN, undefined, true)).toBe(UserRole.ADMIN);
+    expect(resolveSessionRole(UserRole.ADMIN, 'driver', true)).toBe(UserRole.ADMIN);
+  });
+
+  it('flag o\'chiq — admin ham bazadagi rolda', () => {
+    expect(resolveSessionRole(UserRole.ADMIN, 'passenger', false)).toBe(UserRole.ADMIN);
+  });
+
+  it('hech qaysi rol app orqali yuqoriga ko\'tarilmaydi', () => {
+    for (const role of Object.values(UserRole)) {
+      for (const app of ['passenger', 'driver'] as const) {
+        const session = resolveSessionRole(role, app, true);
+        expect([role, UserRole.PASSENGER]).toContain(session);
+      }
+    }
+  });
 });
 
 describe('withSessionRole', () => {

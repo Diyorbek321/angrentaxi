@@ -23,8 +23,18 @@ export function isClientApp(value: unknown): value is ClientApp {
 }
 
 /**
- * "Faol rol". Bitta raqam — bitta akkaunt, lekin HAYDOVCHI yo'lovchi
- * ilovasidan kirsa, shu sessiyada u oddiy yo'lovchi.
+ * Yo'lovchi ilovasida shu akkauntlar oddiy YO'LOVCHI bo'ladi:
+ *  · haydovchi — o'zi ham taksi chaqiradi (2026-11-18);
+ *  · admin — panelda admin, telefonda yo'lovchi (2026-12-14). Admin huquqi
+ *    telefondagi tokenga HECH QACHON o'tmaydi: rol har so'rovda shu qoida
+ *    bilan hisoblanadi, telefon yo'qolsa ham panelga kirib bo'lmaydi.
+ * Menejer/do'kon/restoran o'z roli bilan qoladi (`PASSENGER_APP_ROLES`).
+ */
+const PASSENGER_APP_DOWNGRADES: readonly UserRole[] = [UserRole.DRIVER, UserRole.ADMIN];
+
+/**
+ * "Faol rol". Bitta raqam — bitta akkaunt, lekin HAYDOVCHI yoki ADMIN
+ * yo'lovchi ilovasidan kirsa, shu sessiyada u oddiy yo'lovchi.
  *
  * ⚠️ Faqat PASTGA tushiradi (driver → passenger). Boshqa hech qanday holatda
  * token bazadagi roldan yuqori huquq bera olmaydi: `app` claim'ni mijoz
@@ -37,7 +47,7 @@ export function resolveSessionRole(
   app: ClientApp | null | undefined,
   enabled: boolean,
 ): UserRole {
-  if (enabled && accountRole === UserRole.DRIVER && app === 'passenger') {
+  if (enabled && app === 'passenger' && PASSENGER_APP_DOWNGRADES.includes(accountRole)) {
     return UserRole.PASSENGER;
   }
   return accountRole;

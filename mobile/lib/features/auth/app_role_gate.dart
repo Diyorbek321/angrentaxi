@@ -12,7 +12,9 @@ enum WrongAppReason {
 
 /// Yo'lovchi ilovasiga kira oladigan rollar — backend
 /// `PASSENGER_APP_ROLES` bilan bir xil. Menejer, do'kon va restoran egasi
-/// ham taksi chaqiradi. Admin YO'Q: uning tokeni telefonda saqlanmasin.
+/// ham taksi chaqiradi. Admin bu ro'yxatda YO'Q, lekin server uni yo'lovchi
+/// ilovasida `passenger` qilib qaytaradi (backend `session-role.ts`,
+/// 2026-12-14) — telefondagi token admin huquqisiz, kirish o'tadi.
 const passengerAppRoles = {'passenger', 'manager', 'market', 'restaurant'};
 
 /// Bitta raqam = bitta akkaunt = bitta rol (backend `users.role`), lekin
