@@ -1,3 +1,5 @@
+import { seatPlan } from './intercity-seats';
+import { assignBookingSeats } from './intercity-booking-writer';
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
 import { DataSource, EntityManager, In, Repository } from 'typeorm';
@@ -198,6 +200,8 @@ export class IntercityRequestAcceptService {
         fare: lockedFare,
         paymentMethod: PaymentMethod.CASH,
       });
+      // So'rovda aniq joy yo'q — bo'sh joylar orqadan beriladi (ustamasiz).
+      await assignBookingSeats(manager, trip, orderId, { kind: request.kind, seats: request.seats, chosen: null });
 
       await manager.query(
         `UPDATE "intercity_requests"
@@ -330,6 +334,7 @@ export class IntercityRequestAcceptService {
         status: IntercityTripStatus.OPEN,
         seatPrice: target.seatPrice,
         wholeCarPrice: target.wholeCarPrice,
+        ...seatPlan(target.seatsTotal, null, request.route.frontSeatSurcharge),
         cancelReason: null,
       }),
     );

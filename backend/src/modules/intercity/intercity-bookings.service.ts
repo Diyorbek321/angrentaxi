@@ -25,13 +25,29 @@ import { FareBreakdown, IntercityExtensionCharge } from '../tariffs/fare-breakdo
 import { CreateIntercityBookingDto } from './dto/create-intercity-booking.dto';
 import { evaluateBooking, isLateCancel, seatReleaseOf } from './intercity-booking-policy';
 import { IntercityBookingView, toIntercityBookingView } from './intercity-booking-view';
-import { claimSeats, claimWholeCar, lockTripForCompletion, releaseSeats, returnedRows } from './intercity-seat-ledger';
+import {
+  claimSeats,
+  claimWholeCar,
+  lockTripForCompletion,
+  releaseSeatCodes,
+  releaseSeats,
+  returnedRows,
+  seatCodesByOrder,
+  takenSeatsByTrip,
+} from './intercity-seat-ledger';
+import { INTERCITY_NO_SHOW_SIGNAL } from './intercity-lifecycle.service';
 import { BookingFit, FitTrip, IntercityFitService } from './intercity-fit.service';
 import { IntercityZonesService } from './intercity-zones.service';
 import { IntercityNotifier } from './intercity-notifier';
 import { IntercityBookingManageView, toIntercityBookingManageView } from './intercity-booking-manage-view';
 import { composeIntercityFare } from './intercity-extension';
-import { assertNoActiveBooking, insertBookingOrder, intercityTariffId } from './intercity-booking-writer';
+import {
+  assertNoActiveBooking,
+  assignBookingSeats,
+  insertBookingOrder,
+  intercityTariffId,
+} from './intercity-booking-writer';
+import { SeatCode } from './intercity-seats';
 import { IntercityExtensionPricer } from './intercity-extension-pricer';
 import { IntercityPoint } from '../../database/entities/intercity-point.entity';
 import { IntercityRoute } from '../../database/entities/intercity-route.entity';
@@ -77,6 +93,8 @@ export interface IntercityQuoteView {
   tripId: string;
   kind: IntercityBookingKind;
   seats: number;
+  /** Tanlangan joylar (058); tanlanmagan bo'lsa `null`. */
+  seatCodes: SeatCode[] | null;
   /** Qat'iy narx (nuqtadan nuqtagacha). */
   basePrice: number;
   /** "Shahar ichiga davom" qatorlari — bo'sh bo'lsa davom yo'q. */
@@ -104,6 +122,8 @@ type BookableTrip = IntercityTrip & {
 interface PricedBooking {
   seats: number;
   fare: FareBreakdown;
+  /** Yo'lovchi tanlagan joylar; `null` — server beradi. */
+  seatCodes: SeatCode[] | null;
 }
 
 export interface IntercityBookingPage {
@@ -164,6 +184,7 @@ export class IntercityBookingsService {
       tripId,
       kind: dto.kind,
       seats: priced.seats,
+      seatCodes: priced.seatCodes,
       basePrice: priced.fare.baseFare,
       extensions: priced.fare.intercityExtensions ?? [],
       total: priced.fare.total,
@@ -187,7 +208,7 @@ export class IntercityBookingsService {
 
     const trip = await this.loadTripForBooking(tripId);
     const paymentMethod = dto.paymentMethod ?? PaymentMethod.CASH;
-    const { seats, fare } = await this.priceBooking(trip, dto, settings.intercityMaxSeatsPerBooking);
+    const { seats, fare, seatCodes } = await this.priceBooking(trip, dto, settings.intercityMaxSeatsPerBooking);
 
     // Tumanlar — tranzaksiyadan OLDIN (tarmoqsiz, qatnov tumanlari e'londan
     // keyin o'zgarmaydi). Aylanma esa quyida, qatnov qatori qulfi ostida.
@@ -204,6 +225,7 @@ export class IntercityBookingsService {
     const measureDetour = dto.kind === IntercityBookingKind.SEAT && settings.intercityMaxDetourMinutes > 0;
 
     await this.suspensionGate?.assertMay(passengerId, 'new_order');
+    await assertNotRestricted(this.orderRepository, passengerId, settings, now);
     // Oddiy buyurtma bilan BIR XIL darvoza (`outstanding-wallet-debt.ts`).
     const debt = await outstandingWalletDebt(this.transactionRepository, passengerId);
     if (debt > 0) {
@@ -257,7 +279,7 @@ export class IntercityBookingsService {
         );
       }
 
-      return insertBookingOrder(manager, {
+      const newOrderId = await insertBookingOrder(manager, {
         passengerId,
         driverUserId,
         tariffId,
@@ -270,6 +292,8 @@ export class IntercityBookingsService {
         fare,
         paymentMethod,
       });
+      await assignBookingSeats(manager, trip, newOrderId, { kind: dto.kind, seats, chosen: seatCodes });
+      return newOrderId;
     });
     // COMMIT'dan KEYIN: haydovchi bandni ko'radi, boshqa qidiruvchilar —
     // yangi bo'sh joylar sonini. Xabar yiqilsa ham band saqlangan (notifier
@@ -302,7 +326,13 @@ export class IntercityBookingsService {
       skip: (page - 1) * limit,
       take: limit,
     });
-    return { items: rows.map((row) => toIntercityBookingView(row, now)), total, page, limit };
+    const mine = await seatCodesByOrder(this.orderRepository, rows.map((row) => row.id));
+    return {
+      items: rows.map((row) => toIntercityBookingView(row, now, { mine: mine.get(row.id) })),
+      total,
+      page,
+      limit,
+    };
   }
 
   /**
@@ -381,7 +411,8 @@ export class IntercityBookingsService {
       relations: { passenger: true },
       order: { createdAt: 'ASC' },
     });
-    return orders.map(toIntercityBookingManageView);
+    const seats = await seatCodesByOrder(this.orderRepository, orders.map((order) => order.id));
+    return orders.map((order) => toIntercityBookingManageView(order, seats.get(order.id)));
   }
 
   // ---------------------------------------------------------------- ichki
@@ -421,6 +452,7 @@ export class IntercityBookingsService {
       // Tekshiruv va yozuv orasida haydovchi yig'ishni boshlagan bo'lishi mumkin.
       if (rows.length === 0) throw this.notCancellable(OrderStatus.ACCEPTED);
       const row = rows[0];
+      await releaseSeatCodes(manager, orderId);
       await releaseSeats(
         manager,
         row.intercity_trip_id,
@@ -466,7 +498,14 @@ export class IntercityBookingsService {
     const destination = trip.route.destinationPoint;
     const paymentMethod = dto.paymentMethod ?? PaymentMethod.CASH;
     const evaluation = evaluateBooking(
-      { kind: dto.kind, seats: dto.seats, paymentMethod, pickup: dto.pickup, dropoff: dto.dropoff },
+      {
+        kind: dto.kind,
+        seats: dto.seats,
+        seatCodes: dto.seatCodes,
+        paymentMethod,
+        pickup: dto.pickup,
+        dropoff: dto.dropoff,
+      },
       { trip, origin, destination, maxSeatsPerBooking },
     );
     if (!evaluation.ok) {
@@ -488,6 +527,7 @@ export class IntercityBookingsService {
     const distanceKm = haversineDistance(dto.pickup.lat, dto.pickup.lng, dto.dropoff.lat, dto.dropoff.lng);
     return {
       seats: evaluation.seats,
+      seatCodes: evaluation.seatCodes,
       fare: composeIntercityFare(evaluation.price, extensions, Math.ceil(distanceKm * INTERCITY_MINUTES_PER_KM)),
     };
   }
@@ -498,7 +538,14 @@ export class IntercityBookingsService {
       relations: { intercityTrip: TRIP_RELATIONS },
     });
     if (!order) throw this.bookingNotFound();
-    return toIntercityBookingView(order, now);
+    const mine = await seatCodesByOrder(this.orderRepository, [orderId]);
+    const trip = order.intercityTripId
+      ? await takenSeatsByTrip(this.orderRepository, [order.intercityTripId])
+      : new Map<string, string[]>();
+    return toIntercityBookingView(order, now, {
+      mine: mine.get(orderId),
+      trip: order.intercityTripId ? trip.get(order.intercityTripId) : undefined,
+    });
   }
 
   private async assertEnabled(): Promise<void> {
@@ -518,6 +565,43 @@ export class IntercityBookingsService {
       ERROR_CODES.intercityBookingNotCancellable,
       "Haydovchi yo'lovchilarni yig'ishni boshlagan — bandni endi ilovadan bekor qilib bo'lmaydi",
       { details: { status } },
+    );
+  }
+}
+
+/**
+ * Naqd pilot himoyasi (058): oxirgi `intercityAbuseWindowDays` kunda
+ * `intercityAbuseLimit` marta kech bekor qilgan yoki kelmagan yo'lovchi
+ * yangi band qila olmaydi. Belgilar `orders.fraud_signals` da
+ * ([INTERCITY_LATE_CANCEL_SIGNAL], [INTERCITY_NO_SHOW_SIGNAL]).
+ * Dispetcher bekor qilgani hisoblanmaydi — u belgi qo'ymaydi.
+ */
+export async function assertNotRestricted(
+  orders: Pick<Repository<Order>, 'query'>,
+  passengerId: string,
+  settings: { intercityAbuseLimit: number; intercityAbuseWindowDays: number },
+  now: Date,
+): Promise<void> {
+  const limit = settings.intercityAbuseLimit;
+  if (!limit || limit <= 0) return;
+  const days = settings.intercityAbuseWindowDays;
+  const since = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
+  const rows = returnedRows<{ count: string }>(
+    await orders.query(
+      `SELECT count(*)::text AS "count" FROM "orders"
+        WHERE "passenger_id" = $1
+          AND "service_type" = 'intercity'
+          AND "updated_at" >= $2
+          AND COALESCE("fraud_signals", '[]'::jsonb) ?| $3::text[]`,
+      [passengerId, since, [INTERCITY_LATE_CANCEL_SIGNAL, INTERCITY_NO_SHOW_SIGNAL]],
+    ),
+  );
+  const count = Number(rows[0]?.count ?? 0);
+  if (count >= limit) {
+    throw codedConflict(
+      ERROR_CODES.intercityBookingRestricted,
+      `So'nggi ${days} kunda ${count} marta kech bekor qilgansiz yoki kelmagansiz — shaharlararo band vaqtincha yopiq. Yordam uchun qo'llab-quvvatlash xizmatiga yozing`,
+      { details: { count, limit, windowDays: days } },
     );
   }
 }

@@ -58,8 +58,14 @@ IntercityTrip _trip({
   String tripClass = 'comfort',
   String status = 'open',
   String departureAt = '2026-10-18T02:00:00.000Z',
+  List<String>? offeredSeats,
+  List<String> takenSeats = const [],
+  int frontSeatSurcharge = 0,
 }) =>
     IntercityTrip.fromJson({
+      if (offeredSeats != null) 'offeredSeats': offeredSeats,
+      'takenSeats': takenSeats,
+      'frontSeatSurcharge': frontSeatSurcharge,
       'id': id,
       'route': const {
         'id': 'r-a-r',
@@ -136,12 +142,14 @@ class FakeIntercityRepository extends IntercityRepository {
     required String tripId,
     required String kind,
     int? seats,
+    List<String> seatCodes = const [],
     required IntercityPlace pickup,
     required IntercityPlace dropoff,
   }) async {
     bookCalls.add({
       'kind': kind,
       'seats': seats,
+      if (seatCodes.isNotEmpty) 'seatCodes': seatCodes,
       'pickup': pickup.address,
       'dropoff': dropoff.address,
     });
@@ -292,14 +300,15 @@ void main() {
       await tester.tap(find.byTooltip("Joyni ko'paytirish"));
       await tester.pump();
       await tester.tap(find.byTooltip("Joyni ko'paytirish"));
-      await tester.pump();
+      // Jami narx sanab o'tadi (AnimatedPrice) — oxirigacha kutiladi.
+      await tester.pumpAndSettle();
 
       expect(
         tester.widget<Text>(find.byKey(const ValueKey('intercity_seat_count'))).data,
         '2',
       );
       expect(
-        tester.widget<Text>(find.byKey(const ValueKey('intercity_total'))).data,
+        tester.widget<Text>(find.descendant(of: find.byKey(const ValueKey('intercity_total')), matching: find.byType(Text))).data,
         Formatters.formatPrice(60000),
       );
     });
@@ -356,6 +365,107 @@ void main() {
         tester.widget<Text>(find.byKey(const ValueKey('intercity_seat_count'))).data,
         '1',
       );
+    });
+  });
+
+  group("O'rindiq xaritasi (058)", () {
+    Future<void> pumpMap(WidgetTester tester, IntercityTrip trip, {int maxSeats = 4}) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 2.5;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(MaterialApp(
+        home: IntercityBookingScreen(
+          trip: trip,
+          route: _routes.first,
+          settings: IntercityPublicSettings(enabled: true, maxSeatsPerBooking: maxSeats),
+          repository: repo,
+          pickLocation: _pickerReturning(_insideAngren),
+        ),
+      ));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Olib ketish manzili'));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> tapSeat(WidgetTester tester, String code) async {
+      final seat = find.byKey(ValueKey('intercity_seat_$code'));
+      await tester.ensureVisible(seat);
+      await tester.tap(seat);
+      await tester.pumpAndSettle();
+    }
+
+    String total(WidgetTester tester) => tester
+        .widget<Text>(find.descendant(
+            of: find.byKey(const ValueKey('intercity_total')), matching: find.byType(Text)))
+        .data!;
+
+    IntercityTrip mapTrip({List<String> taken = const []}) => _trip(
+          seatsLeft: 4 - taken.length,
+          offeredSeats: const ['F', 'BL', 'BM', 'BR'],
+          takenSeats: taken,
+          frontSeatSurcharge: 5000,
+        );
+
+    testWidgets("joy tanlanmaguncha band tugmasi o'chiq, eski hisoblagich yo'q", (tester) async {
+      await pumpMap(tester, mapTrip());
+      expect(find.byKey(const ValueKey('intercity_seat_count')), findsNothing);
+      expect(find.text("Avval o'rindiq tanlang"), findsOneWidget);
+      await tester.tap(find.text("Avval o'rindiq tanlang"));
+      await tester.pump();
+      expect(repo.bookCalls, isEmpty);
+    });
+
+    testWidgets("old + orqa joy: narx ustama bilan, aniq kodlar yuboriladi", (tester) async {
+      await pumpMap(tester, mapTrip());
+      await tapSeat(tester, 'BL');
+      expect(total(tester), Formatters.formatPrice(30000));
+      await tapSeat(tester, 'F');
+      // 2 × 30 000 + 5 000 old o'rindiq ustamasi.
+      expect(total(tester), Formatters.formatPrice(65000));
+      expect(find.byKey(const ValueKey('intercity_front_surcharge')), findsOneWidget);
+      expect(find.text("Joylar: Old o'rindiq, Orqa chap"), findsOneWidget);
+
+      await tester.tap(find.text('Band qilish'));
+      await tester.pumpAndSettle();
+      expect(repo.bookCalls.single, {
+        'kind': 'seat',
+        'seats': 2,
+        'seatCodes': ['F', 'BL'],
+        'pickup': 'Angren, Navoiy 12',
+        'dropoff': 'Rohat krugi',
+      });
+    });
+
+    testWidgets("qayta bosish tanlovni bekor qiladi; band joy bosilmaydi", (tester) async {
+      await pumpMap(tester, mapTrip(taken: const ['BR']));
+      await tapSeat(tester, 'BM');
+      await tapSeat(tester, 'BM');
+      expect(find.text("Avval o'rindiq tanlang"), findsOneWidget);
+      await tapSeat(tester, 'BR');
+      expect(find.text("Avval o'rindiq tanlang"), findsOneWidget);
+    });
+
+    testWidgets("sozlama chegarasidan ortiq joy tanlanmaydi", (tester) async {
+      await pumpMap(tester, mapTrip(), maxSeats: 2);
+      await tapSeat(tester, 'BL');
+      await tapSeat(tester, 'BM');
+      await tapSeat(tester, 'BR');
+      expect(total(tester), Formatters.formatPrice(60000));
+    });
+
+    testWidgets("joy hozirgina olingan (409) — sxema yangilanadi, o'sha joy tanlovdan tushadi", (tester) async {
+      repo.bookError = _coded(409, 'INTERCITY_SEAT_TAKEN');
+      repo.freshTrip = mapTrip(taken: const ['BL']);
+      await pumpMap(tester, mapTrip());
+      await tapSeat(tester, 'BL');
+      await tapSeat(tester, 'BR');
+
+      await tester.tap(find.text('Band qilish'));
+      await tester.pumpAndSettle();
+
+      expect(find.text("Bu joyni hozirgina boshqa yo'lovchi oldi — sxema yangilandi"), findsOneWidget);
+      expect(find.text('Joylar: Orqa o\'ng'), findsOneWidget);
+      expect(total(tester), Formatters.formatPrice(30000));
     });
   });
 

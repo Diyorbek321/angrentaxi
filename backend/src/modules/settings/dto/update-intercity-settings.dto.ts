@@ -1,5 +1,5 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsInt, IsOptional, Max, Min } from 'class-validator';
+import { ArrayMaxSize, IsArray, IsBoolean, IsInt, IsOptional, Matches, Max, Min } from 'class-validator';
 
 export class UpdateIntercitySettingsDto {
   @ApiPropertyOptional({ description: "Shaharlararo qatnovni yoqish/o'chirish" })
@@ -45,4 +45,29 @@ export class UpdateIntercitySettingsDto {
   @Min(0)
   @Max(120)
   intercityMaxDetourMinutes?: number;
+
+  // 0 — cheklov o'chiq.
+  @ApiPropertyOptional({ example: 2, description: "Oxirgi N kunda shuncha kech bekor qilish/kelmaslikdan keyin band qilinmaydi (0 — o'chiq)" })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(20)
+  intercityAbuseLimit?: number;
+
+  @ApiPropertyOptional({ example: 30, description: 'Cheklov hisoblanadigan oxirgi kunlar' })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(365)
+  intercityAbuseWindowDays?: number;
+
+  // Yopiq sinov: bayroq o'chiq bo'lsa ham shu raqamlar xizmatni ko'radi.
+  // Har xil yozuv qabul qilinadi ("+998 90 123-45-67"), saqlashda
+  // `+998XXXXXXXXX` ga keltiriladi (`intercity-beta.ts`).
+  @ApiPropertyOptional({ type: [String], example: ['+998901234567'], description: 'Yopiq sinov raqamlari' })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(200)
+  @Matches(/^\+?(998)?[\d\s()-]{9,}$/, { each: true, message: "Telefon raqami noto'g'ri" })
+  intercityBetaPhones?: string[];
 }

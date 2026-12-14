@@ -1,3 +1,4 @@
+import { SEAT_CODES } from './intercity-seats';
 import { ErrorReason } from '../../common/errors/coded-error';
 import { IntercityTripClass } from '../../database/entities/intercity-trip.entity';
 import { IntercityRoutePrices, INTERCITY_SEATS_MAX, INTERCITY_SEATS_MIN } from './intercity-route-policy';
@@ -80,7 +81,9 @@ function windowReasons(input: IntercityPublishInput): ErrorReason[] {
  * yo'lovchilar ortiqcha band qilib qo'yardi.
  */
 function seatsReasons(input: IntercityPublishInput, seats: number): ErrorReason[] {
-  const max = Math.min(INTERCITY_SEATS_MAX, input.route.seatsDefault);
+  // Sxema hozircha sedan-4 (`intercity-seats.ts`, biznes qarori 2026-12-14):
+  // yo'nalish standarti kattaroq bo'lsa ham 4 dan oshmaydi.
+  const max = Math.min(INTERCITY_SEATS_MAX, SEAT_CODES.length, input.route.seatsDefault);
   if (!Number.isInteger(seats) || seats < INTERCITY_SEATS_MIN || seats > max) {
     return [
       reason(

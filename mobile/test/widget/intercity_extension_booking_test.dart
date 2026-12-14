@@ -81,6 +81,7 @@ class _FakeRepo extends IntercityRepository {
     required String tripId,
     required String kind,
     int? seats,
+    List<String> seatCodes = const [],
     required IntercityPlace pickup,
     required IntercityPlace dropoff,
   }) async {
@@ -95,6 +96,7 @@ class _FakeRepo extends IntercityRepository {
     required String tripId,
     required String kind,
     int? seats,
+    List<String> seatCodes = const [],
     required IntercityPlace pickup,
     required IntercityPlace dropoff,
   }) async {
@@ -149,7 +151,7 @@ void main() {
   }
 
   String totalText(WidgetTester tester) =>
-      tester.widget<Text>(find.byKey(const ValueKey('intercity_total'))).data!;
+      tester.widget<Text>(find.descendant(of: find.byKey(const ValueKey('intercity_total')), matching: find.byType(Text))).data!;
 
   testWidgets("standart: Rohat krugida tushish — narx so'ralmaydi, qat'iy narx",
       (tester) async {

@@ -49,6 +49,8 @@ export interface IntercityRoute {
   comfortSeatPrice: number | null;
   comfortWholeCarPrice: number | null;
   seatsDefault: number;
+  /** Old oʻrindiq ustamasi, soʻm (058). Eski server bermasa — 0. */
+  frontSeatSurcharge?: number;
   isActive: boolean;
   sortOrder: number;
 }
@@ -61,6 +63,26 @@ export interface IntercitySettings {
   intercityMaxAheadDays: number;
   /** Oʻrindiq bandi shahar ichidagi yoʻlni koʻpi bilan shuncha daqiqa uzaytiradi; 0 — oʻchiq. */
   intercityMaxDetourMinutes: number;
+  /** Shuncha kech bekor qilish/kelmaslikdan keyin band yopiladi; 0 — oʻchiq (058). */
+  intercityAbuseLimit: number;
+  /** Cheklov hisoblanadigan oxirgi kunlar. */
+  intercityAbuseWindowDays: number;
+  /** Yopiq sinov: bayroq oʻchiq boʻlsa ham shu raqamlar xizmatni koʻradi. */
+  intercityBetaPhones: string[];
+}
+
+/** Matn maydonidan raqamlar roʻyxati: vergul, boʻshliq yoki yangi qator bilan. */
+export function parseBetaPhones(raw: string): string[] {
+  return raw
+    .split(/[\n,;]+/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+}
+
+/** Backend `normalizeBetaPhone` bilan bir xil: 9 yoki 998 bilan 12 raqam. */
+export function isValidBetaPhone(raw: string): boolean {
+  const digits = raw.replace(/\D/g, '');
+  return digits.length === 9 || (digits.length === 12 && digits.startsWith('998'));
 }
 
 /** "Shahar ichiga davom" hududidagi tuman (backend migratsiya 039). */
@@ -107,6 +129,8 @@ export interface IntercityRouteForm {
   comfortSeatPrice: number | null;
   comfortWholeCarPrice: number | null;
   seatsDefault: number;
+  /** Old oʻrindiq ustamasi, soʻm; 0 — yoʻq. */
+  frontSeatSurcharge: number;
 }
 
 export type FormErrors<T> = Partial<Record<keyof T, string>>;
@@ -164,6 +188,11 @@ export function validateRouteForm(form: IntercityRouteForm): FormErrors<Intercit
     ...(seatError ? { seatPrice: seatError } : {}),
     ...(wholeError ? { wholeCarPrice: wholeError } : {}),
     ...comfortErrors(form),
+    ...(Number.isInteger(form.frontSeatSurcharge) &&
+    form.frontSeatSurcharge >= 0 &&
+    form.frontSeatSurcharge <= INTERCITY_MAX_PRICE
+      ? {}
+      : { frontSeatSurcharge: v.surchargeRange }),
     ...(seatsValid
       ? {}
       : { seatsDefault: v.seatsRange(INTERCITY_SEATS_MIN, INTERCITY_SEATS_MAX) }),
@@ -233,6 +262,9 @@ export function validateIntercitySettings(form: IntercitySettings): FormErrors<I
     ...(intInRange(form.intercityMinLeadMinutes, 0, 720) ? {} : { intercityMinLeadMinutes: v.minLeadRange }),
     ...(intInRange(form.intercityMaxAheadDays, 1, 30) ? {} : { intercityMaxAheadDays: v.maxAheadRange }),
     ...(intInRange(form.intercityMaxDetourMinutes, 0, 120) ? {} : { intercityMaxDetourMinutes: v.detourRange }),
+    ...(intInRange(form.intercityAbuseLimit, 0, 20) ? {} : { intercityAbuseLimit: v.abuseLimitRange }),
+    ...(intInRange(form.intercityAbuseWindowDays, 1, 365) ? {} : { intercityAbuseWindowDays: v.abuseWindowRange }),
+    ...((form.intercityBetaPhones ?? []).every(isValidBetaPhone) ? {} : { intercityBetaPhones: v.betaPhones }),
   };
 }
 

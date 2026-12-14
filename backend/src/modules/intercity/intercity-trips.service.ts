@@ -1,3 +1,5 @@
+import { takenSeatsByTrip } from './intercity-seat-ledger';
+import { seatPlan } from './intercity-seats';
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectDataSource, InjectRepository } from '@nestjs/typeorm';
 import { And, DataSource, FindOperator, FindOptionsWhere, In, LessThan, MoreThanOrEqual, Repository } from 'typeorm';
@@ -148,7 +150,7 @@ export class IntercityTripsService {
       departureAt,
       now,
       tripClass: dto.tripClass,
-      seatsTotal: dto.seatsTotal,
+      seatsTotal: dto.offeredSeats?.length ?? dto.seatsTotal,
       driverTier: driver.approvedTariffTier,
       comfortTier: await this.resolveComfortTier(),
       minLeadMinutes: settings.intercityMinLeadMinutes,
@@ -192,6 +194,7 @@ export class IntercityTripsService {
         status: IntercityTripStatus.OPEN,
         seatPrice: result.seatPrice,
         wholeCarPrice: result.wholeCarPrice,
+        ...seatPlan(result.seatsTotal, dto.offeredSeats, route.frontSeatSurcharge),
         cancelReason: null,
       });
     const saved = await this.saveWithZones(draft, chosen.zones);
@@ -311,8 +314,13 @@ export class IntercityTripsService {
       address,
       settings.intercityMaxDetourMinutes,
     );
+    const takenByTrip = await takenSeatsByTrip(this.tripRepository, trips.map((trip) => trip.id));
     return trips.map((trip) =>
-      toIntercityTripView(trip, { zones: zonesByTrip.get(trip.id), fit: fits.get(trip.id) ?? null }),
+      toIntercityTripView(trip, {
+        zones: zonesByTrip.get(trip.id),
+        fit: fits.get(trip.id) ?? null,
+        takenSeats: takenByTrip.get(trip.id),
+      }),
     );
   }
 
@@ -358,13 +366,20 @@ export class IntercityTripsService {
       take: limit,
     });
     const zonesByTrip = await this.zones.zonesOfTrips(rows.map((row) => row.id));
-    return { items: rows.map((row) => toView(row, { zones: zonesByTrip.get(row.id) })), total, page, limit };
+    const takenByTrip = await takenSeatsByTrip(this.tripRepository, rows.map((row) => row.id));
+    return {
+      items: rows.map((row) => toView(row, { zones: zonesByTrip.get(row.id), takenSeats: takenByTrip.get(row.id) })),
+      total,
+      page,
+      limit,
+    };
   }
 
   async getView(tripId: string): Promise<IntercityTripView> {
     const trip = await this.tripRepository.findOne({ where: { id: tripId }, relations: TRIP_RELATIONS });
     if (!trip) throw this.notFound();
-    return toIntercityTripView(trip, { zones: await this.zones.zonesOfTrip(tripId) });
+    const taken = await takenSeatsByTrip(this.tripRepository, [tripId]);
+    return toIntercityTripView(trip, { zones: await this.zones.zonesOfTrip(tripId), takenSeats: taken.get(tripId) });
   }
 
   /**

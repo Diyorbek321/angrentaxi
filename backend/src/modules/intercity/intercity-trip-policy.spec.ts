@@ -87,10 +87,14 @@ describe('evaluateTripPublish', () => {
       ]);
     });
 
-    it("miniven yo'nalishida 7 ta mumkin", () => {
-      expect(
-        evaluateTripPublish(input({ route: { ...ROUTE, seatsDefault: 7 }, seatsTotal: 7 })),
-      ).toMatchObject({ ok: true, seatsTotal: 7 });
+    // 058: o'rindiq xaritasi hozircha faqat sedan-4 — yo'nalish standarti
+    // kattaroq bo'lsa ham 4 dan oshmaydi.
+    it("yo'nalish standarti 7 bo'lsa ham ko'pi bilan 4 (sedan sxemasi)", () => {
+      const route = { ...ROUTE, seatsDefault: 7 };
+      expect(evaluateTripPublish(input({ route, seatsTotal: 4 }))).toMatchObject({ ok: true, seatsTotal: 4 });
+      expect(codes(evaluateTripPublish(input({ route, seatsTotal: 5 })))).toEqual([
+        INTERCITY_TRIP_REASONS.seatsOutOfRange,
+      ]);
     });
   });
 

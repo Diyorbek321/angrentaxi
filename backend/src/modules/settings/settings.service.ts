@@ -1,3 +1,4 @@
+import { intercityBetaActive, normalizeBetaPhone } from './intercity-beta';
 import { BadRequestException, Injectable, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -11,6 +12,7 @@ import {
   LegalComplianceSettings,
   LegalComplianceSettingsChanges,
   PublicSettings,
+  IntercityAdminSettings,
   IntercitySettings,
   IntercitySettingsChanges,
   ShiftPassSettings,
@@ -259,8 +261,16 @@ export class SettingsService {
   }
 
   /** Shaharlararo qatnov (migratsiya 034) — standart o'chiq. */
+  /**
+   * Shaharlararo sozlamalari — JORIY SO'ROV ko'zi bilan: yopiq sinov
+   * ro'yxatidagi foydalanuvchiga (`intercity-beta.ts`) xizmat yoqiq ko'rinadi.
+   */
   async getIntercitySettings(): Promise<IntercitySettings> {
-    return toIntercitySettings(await this.getOrCreate());
+    const settings = toIntercitySettings(await this.getOrCreate());
+    if (!settings.intercityEnabled && intercityBetaActive()) {
+      return { ...settings, intercityEnabled: true };
+    }
+    return settings;
   }
 
   /** `IntercityModule` har so'rovda shunga qaraydi: o'chiq bo'lsa 404. */
@@ -268,15 +278,40 @@ export class SettingsService {
     return (await this.getIntercitySettings()).intercityEnabled;
   }
 
-  async updateIntercitySettings(changes: IntercitySettingsChanges): Promise<IntercitySettings> {
+  /**
+   * Shu raqam yopiq sinov ro'yxatidami — bayroq o'chiq bo'lgandagina
+   * ma'noli (`IntercityBetaInterceptor`). Bayroq yoqiq bo'lsa `false`:
+   * kontekst kerak emas.
+   */
+  async isIntercityBetaPhone(phone: string | null | undefined): Promise<boolean> {
+    if (!phone) return false;
     const settings = await this.getOrCreate();
+    if (settings.intercityEnabled === true) return false;
+    const normalized = normalizeBetaPhone(phone);
+    return normalized !== null && (settings.intercityBetaPhones ?? []).includes(normalized);
+  }
+
+  /** Admin uchun: HAQIQIY bayroq (kontekstsiz) + yopiq sinov ro'yxati. */
+  async getIntercityAdminSettings(): Promise<IntercityAdminSettings> {
+    return toIntercityAdminSettings(await this.getOrCreate());
+  }
+
+  async updateIntercitySettings(changes: IntercitySettingsChanges): Promise<IntercityAdminSettings> {
+    const settings = await this.getOrCreate();
+    const { intercityBetaPhones, ...rest } = changes;
     // Faqat yuborilgan maydonlar yoziladi — `undefined` lar tashlanadi.
-    const update: Partial<PlatformSettings> = Object.fromEntries(
-      Object.entries(changes).filter(([, value]) => value !== undefined),
-    );
-    if (Object.keys(update).length === 0) return toIntercitySettings(settings);
+    const update: Partial<PlatformSettings> = {
+      ...Object.fromEntries(Object.entries(rest).filter(([, value]) => value !== undefined)),
+      ...(intercityBetaPhones !== undefined && {
+        // Yaroqsiz yozuv jim tashlanmaydi — DTO uni allaqachon rad etgan.
+        intercityBetaPhones: [
+          ...new Set(intercityBetaPhones.map(normalizeBetaPhone).filter((p): p is string => p !== null)),
+        ],
+      }),
+    };
+    if (Object.keys(update).length === 0) return toIntercityAdminSettings(settings);
     await this.settingsRepository.update(settings.id, update);
-    return toIntercitySettings({ ...settings, ...update });
+    return toIntercityAdminSettings({ ...settings, ...update });
   }
 
   async updateShiftPassSettings(changes: ShiftPassSettingsChanges): Promise<ShiftPassSettings> {
@@ -575,6 +610,8 @@ const INTERCITY_DEFAULTS = {
   minLeadMinutes: 30,
   maxAheadDays: 7,
   maxDetourMinutes: 15,
+  abuseLimit: 2,
+  abuseWindowDays: 30,
 } as const;
 
 function toIntercitySettings(settings: PlatformSettings): IntercitySettings {
@@ -588,7 +625,13 @@ function toIntercitySettings(settings: PlatformSettings): IntercitySettings {
     intercityMinLeadMinutes: settings.intercityMinLeadMinutes ?? INTERCITY_DEFAULTS.minLeadMinutes,
     intercityMaxAheadDays: settings.intercityMaxAheadDays ?? INTERCITY_DEFAULTS.maxAheadDays,
     intercityMaxDetourMinutes: settings.intercityMaxDetourMinutes ?? INTERCITY_DEFAULTS.maxDetourMinutes,
+    intercityAbuseLimit: settings.intercityAbuseLimit ?? INTERCITY_DEFAULTS.abuseLimit,
+    intercityAbuseWindowDays: settings.intercityAbuseWindowDays ?? INTERCITY_DEFAULTS.abuseWindowDays,
   };
+}
+
+function toIntercityAdminSettings(settings: PlatformSettings): IntercityAdminSettings {
+  return { ...toIntercitySettings(settings), intercityBetaPhones: settings.intercityBetaPhones ?? [] };
 }
 
 function toShiftPassSettings(settings: PlatformSettings): ShiftPassSettings {

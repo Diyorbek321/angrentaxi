@@ -9,6 +9,9 @@ abstract final class IntercityErrorCode {
   static const disabled = 'INTERCITY_DISABLED';
   static const seatsUnavailable = 'INTERCITY_SEATS_UNAVAILABLE';
   static const alreadyBooked = 'INTERCITY_ALREADY_BOOKED';
+  // O'rindiq xaritasi (backend 058).
+  static const seatTaken = 'INTERCITY_SEAT_TAKEN';
+  static const bookingRestricted = 'INTERCITY_BOOKING_RESTRICTED';
   static const bookingInvalid = 'INTERCITY_BOOKING_INVALID';
   static const bookingNotCancellable = 'INTERCITY_BOOKING_NOT_CANCELLABLE';
   // Tumanlar va aylanma (backend 039).
@@ -43,6 +46,10 @@ String intercityErrorMessage(Object? error) {
       return l10n.icErrSeatsUnavailable;
     case IntercityErrorCode.alreadyBooked:
       return l10n.icErrAlreadyBooked;
+    case IntercityErrorCode.seatTaken:
+      return l10n.icSeatTakenRefresh;
+    case IntercityErrorCode.bookingRestricted:
+      return l10n.icBookingRestricted;
     case IntercityErrorCode.bookingNotCancellable:
       return l10n.icErrNotCancellable;
     case IntercityErrorCode.outOfZone:
@@ -82,8 +89,12 @@ bool isRequestClosed(Object? error) {
   return code == IntercityErrorCode.requestClosed || code == IntercityErrorCode.requestNotFound;
 }
 
-bool isSeatsUnavailable(Object? error) =>
-    ApiError.from(error)?.code == IntercityErrorCode.seatsUnavailable;
+/// Joy qolmagan yoki tanlangan aniq joy band bo'lib chiqqan — qatnovni
+/// yangilab, sxemani qayta ko'rsatish kerak.
+bool isSeatsUnavailable(Object? error) {
+  final code = ApiError.from(error)?.code;
+  return code == IntercityErrorCode.seatsUnavailable || code == IntercityErrorCode.seatTaken;
+}
 
 /// Qatnov yo'lovchi manziliga mos emas (tuman/aylanma) — boshqasini tanlash kerak.
 bool isTripMismatch(Object? error) {

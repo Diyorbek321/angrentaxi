@@ -12,14 +12,20 @@ import {
   Input,
   SkeletonForm,
   Switch,
+  Textarea,
   useToast,
 } from '@/components/ui';
 import { apiErrorMessage, apiErrorTitle } from '@/lib/api-error';
 import { intercityApi } from '@/lib/intercity-api';
-import { validateIntercitySettings, type FormErrors, type IntercitySettings } from '@/lib/intercity';
+import {
+  parseBetaPhones,
+  validateIntercitySettings,
+  type FormErrors,
+  type IntercitySettings,
+} from '@/lib/intercity';
 import { t } from '@/locales';
 
-type NumericKey = Exclude<keyof IntercitySettings, 'intercityEnabled'>;
+type NumericKey = Exclude<keyof IntercitySettings, 'intercityEnabled' | 'intercityBetaPhones'>;
 
 const numericFields = (): readonly { key: NumericKey; label: string; hint: string; max: number }[] => {
   const m = t().intercity.settings;
@@ -29,6 +35,8 @@ const numericFields = (): readonly { key: NumericKey; label: string; hint: strin
     { key: 'intercityMinLeadMinutes', label: m.minLeadLabel, hint: m.minLeadHint, max: 720 },
     { key: 'intercityMaxAheadDays', label: m.maxAheadLabel, hint: m.maxAheadHint, max: 30 },
     { key: 'intercityMaxDetourMinutes', label: m.detourLabel, hint: m.detourHint, max: 120 },
+    { key: 'intercityAbuseLimit', label: m.abuseLimitLabel, hint: m.abuseLimitHint, max: 20 },
+    { key: 'intercityAbuseWindowDays', label: m.abuseWindowLabel, hint: m.abuseWindowHint, max: 365 },
   ];
 };
 
@@ -46,6 +54,8 @@ export function IntercitySettingsCard() {
   const [errors, setErrors] = useState<FormErrors<IntercitySettings>>({});
   const [saving, setSaving] = useState(false);
   const [confirmEnable, setConfirmEnable] = useState(false);
+  /** Raqamlar matni — foydalanuvchi yozayotgan koʻrinishda (bosh qatorlar bilan). */
+  const [phonesText, setPhonesText] = useState('');
 
   const load = useCallback(async () => {
     setLoadError(null);
@@ -53,6 +63,7 @@ export function IntercitySettingsCard() {
       const res = await intercityApi.getSettings();
       setForm(res.data.data);
       setSaved(res.data.data);
+      setPhonesText((res.data.data.intercityBetaPhones ?? []).join('\n'));
     } catch {
       setLoadError(t().intercity.settings.loadError);
     }
@@ -77,7 +88,10 @@ export function IntercitySettingsCard() {
     );
   }
 
-  const isDirty = (Object.keys(form) as (keyof IntercitySettings)[]).some((k) => form[k] !== saved[k]);
+  // Massiv maydon (raqamlar) qiymat boʻyicha solishtiriladi.
+  const isDirty = (Object.keys(form) as (keyof IntercitySettings)[]).some(
+    (k) => JSON.stringify(form[k]) !== JSON.stringify(saved[k])
+  );
   // Yoqish — jonli tizimga ta'sir: ilovalarda yangi xizmat paydo bo'ladi. Tasdiq so'raladi.
   const enabling = form.intercityEnabled && !saved.intercityEnabled;
 
@@ -93,6 +107,8 @@ export function IntercitySettingsCard() {
       const res = await intercityApi.updateSettings(form);
       setForm(res.data.data);
       setSaved(res.data.data);
+      // Server raqamlarni +998XXXXXXXXX koʻrinishiga keltiradi.
+      setPhonesText((res.data.data.intercityBetaPhones ?? []).join('\n'));
       toast({ title: sm.saved, description: sm.savedDescription, variant: 'success' });
     } catch (err) {
       toast({
@@ -153,6 +169,21 @@ export function IntercitySettingsCard() {
           ))}
         </div>
 
+        <div className="space-y-1.5 border-t border-line pt-4">
+          <Textarea
+            label={sm.betaTitle}
+            rows={4}
+            placeholder={'+998 90 123 45 67\n+998 93 765 43 21'}
+            value={phonesText}
+            error={errors.intercityBetaPhones}
+            hint={`${sm.betaHint} · ${sm.betaCount((form.intercityBetaPhones ?? []).length)}`}
+            onChange={(e) => {
+              setPhonesText(e.target.value);
+              update('intercityBetaPhones', parseBetaPhones(e.target.value));
+            }}
+          />
+        </div>
+
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
           <span className="text-xs text-muted" aria-live="polite">
             {isDirty ? sm.dirty : sm.clean}
@@ -163,6 +194,7 @@ export function IntercitySettingsCard() {
               disabled={!isDirty || saving}
               onClick={() => {
                 setForm(saved);
+                setPhonesText((saved.intercityBetaPhones ?? []).join('\n'));
                 setErrors({});
               }}
             >

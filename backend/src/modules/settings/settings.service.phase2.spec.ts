@@ -138,6 +138,8 @@ describe('SettingsService — sotuvchi hisob-kitobi va smena', () => {
         intercityMinLeadMinutes: 30,
         intercityMaxAheadDays: 7,
         intercityMaxDetourMinutes: 15,
+        intercityAbuseLimit: 2,
+        intercityAbuseWindowDays: 30,
       });
     });
   });
@@ -152,6 +154,8 @@ describe('SettingsService — sotuvchi hisob-kitobi va smena', () => {
         intercityMinLeadMinutes: 30,
         intercityMaxAheadDays: 7,
         intercityMaxDetourMinutes: 15,
+        intercityAbuseLimit: 2,
+        intercityAbuseWindowDays: 30,
       });
       await expect(service.isIntercityEnabled()).resolves.toBe(false);
     });
@@ -189,6 +193,9 @@ describe('SettingsService — sotuvchi hisob-kitobi va smena', () => {
         intercityMinLeadMinutes: 60,
         intercityMaxAheadDays: 3,
         intercityMaxDetourMinutes: 15,
+        intercityAbuseLimit: 2,
+        intercityAbuseWindowDays: 30,
+        intercityBetaPhones: [],
       });
       expect(repo.update).toHaveBeenCalledWith('s1', {
         intercityFreeCancelMinutes: 120,

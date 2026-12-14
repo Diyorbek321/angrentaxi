@@ -107,6 +107,7 @@ export class IntercityRoutesService {
         originPointId: origin.id,
         destinationPointId: destination.id,
         ...prices,
+        frontSeatSurcharge: dto.frontSeatSurcharge ?? 0,
         isActive: dto.isActive ?? true,
         sortOrder: dto.sortOrder ?? 0,
       }),
@@ -150,8 +151,8 @@ export class IntercityRoutesService {
       targetType: AUDIT_TARGET,
       targetId: id,
       metadata: {
-        before: { ...pricesOf(existing), isActive: existing.isActive },
-        after: { ...pricesOf(merged), isActive: merged.isActive },
+        before: { ...pricesOf(existing), frontSeatSurcharge: existing.frontSeatSurcharge, isActive: existing.isActive },
+        after: { ...pricesOf(merged), frontSeatSurcharge: merged.frontSeatSurcharge, isActive: merged.isActive },
       },
     });
     return saved;

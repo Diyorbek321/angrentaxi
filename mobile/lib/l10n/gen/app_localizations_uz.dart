@@ -1587,6 +1587,10 @@ class AppLocalizationsUz extends AppLocalizations {
   String get icBooked => 'Joy band qilindi';
 
   @override
+  String get icBookingRestricted =>
+      'Ko\'p marta kech bekor qilgansiz yoki kelmagansiz — band vaqtincha yopiq. Qo\'llab-quvvatlash xizmatiga yozing';
+
+  @override
   String get icCallDriver => 'Haydovchiga qo\'ng\'iroq';
 
   @override
@@ -1839,6 +1843,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get icFrom => 'Qayerdan';
 
   @override
+  String get icFrontSurchargeLine => 'Old o\'rindiq ustamasi';
+
+  @override
   String icInsideArea(String place) {
     return '$place ichida';
   }
@@ -1873,6 +1880,18 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get icNoTripsTitle => 'Bu kunga qatnov yo\'q';
+
+  @override
+  String icOfferedSeatsCount(int count) {
+    return '$count ta joy sotuvda';
+  }
+
+  @override
+  String get icOfferedSeatsHint =>
+      'Masalan, yoningizga oilangizdan kimdir o\'tirsa, old o\'rindiqni o\'chiring';
+
+  @override
+  String get icOfferedSeatsTitle => 'Qaysi joylarni sotasiz?';
 
   @override
   String icOutsideArea(String place) {
@@ -2267,13 +2286,68 @@ class AppLocalizationsUz extends AppLocalizations {
   String get icSearchTitle => 'Shaharlararo';
 
   @override
+  String get icSeatBackLeft => 'Orqa chap';
+
+  @override
+  String get icSeatBackMiddle => 'Orqa o\'rta';
+
+  @override
+  String get icSeatBackRight => 'Orqa o\'ng';
+
+  @override
+  String get icSeatDriver => 'Haydovchi';
+
+  @override
+  String get icSeatFree => 'Bo\'sh';
+
+  @override
+  String get icSeatFront => 'Old o\'rindiq';
+
+  @override
+  String get icSeatMapHint => 'Bir yoki bir nechta joyni bosing';
+
+  @override
+  String get icSeatMapTitle => 'O\'rindiqni tanlang';
+
+  @override
+  String get icSeatNotOffered => 'Sotilmaydi';
+
+  @override
+  String get icSeatPickFirst => 'Avval o\'rindiq tanlang';
+
+  @override
   String icSeatPrice(String price) {
     return '1 joy — $price';
   }
 
   @override
+  String get icSeatSelected => 'Tanlangan';
+
+  @override
+  String icSeatSemantic(String seat, String state) {
+    return '$seat, $state';
+  }
+
+  @override
+  String icSeatSurcharge(String amount) {
+    return '+$amount';
+  }
+
+  @override
+  String get icSeatTaken => 'Band';
+
+  @override
+  String get icSeatTakenRefresh =>
+      'Bu joyni hozirgina boshqa yo\'lovchi oldi — sxema yangilandi';
+
+  @override
   String icSeatsBooked(int count) {
     return '$count joy';
+  }
+
+  @override
+  String icSeatsChosen(String seats) {
+    return 'Joylar: $seats';
   }
 
   @override

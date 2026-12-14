@@ -1,3 +1,4 @@
+import { sortSeats } from './intercity-seats';
 import { IntercityBookingKind, OrderStatus } from '../../database/entities/order.entity';
 import { FareBreakdown } from '../tariffs/fare-breakdown';
 import { IntercityPriceBreakdown, intercityPriceBreakdown } from './intercity-price-breakdown';
@@ -15,6 +16,8 @@ export interface IntercityDriverBookingView extends IntercityPriceBreakdown {
   orderId: string;
   status: OrderStatus;
   seats: number | null;
+  /** Yo'lovchi o'tiradigan joylar (058): F, BL, BM, BR. */
+  seatCodes: string[];
   bookingKind: IntercityBookingKind | null;
   /** Haydovchi yo'lovchidan oladigan JAMI naqd — davom bilan. */
   price: number;
@@ -47,6 +50,7 @@ export interface IntercityDriverBookingRow {
   dropoff_lat: string | null;
   dropoff_lng: string | null;
   created_at: Date;
+  seat_codes?: string[] | null;
 }
 
 const toNumberOrNull = (value: string | null): number | null => (value === null ? null : Number(value));
@@ -61,6 +65,7 @@ export function toIntercityDriverBookingView(
     orderId: row.id,
     status: row.status,
     seats: row.seats,
+    seatCodes: sortSeats(row.seat_codes ?? []),
     bookingKind: row.booking_kind,
     price,
     ...intercityPriceBreakdown(row.fare_breakdown, price),

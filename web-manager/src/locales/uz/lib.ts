@@ -115,6 +115,7 @@ export const lib = {
     },
     wholeCar: 'Butun mashina',
     seats: (n: number) => `${n} joy`,
+    seatNames: { F: 'Old', BL: 'Orqa chap', BM: 'Orqa oʻrta', BR: 'Orqa oʻng' },
   },
   serviceType: {
     taxi: 'Taksi',

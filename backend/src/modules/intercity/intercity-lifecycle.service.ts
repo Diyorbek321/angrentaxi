@@ -231,7 +231,8 @@ export class IntercityLifecycleService {
               o."dropoff_address",
               ST_Y(o."dropoff_location"::geometry) AS dropoff_lat,
               ST_X(o."dropoff_location"::geometry) AS dropoff_lng,
-              o."created_at"
+              o."created_at",
+              (SELECT array_agg(c."seat_code") FROM "intercity_seat_claims" c WHERE c."order_id" = o."id") AS "seat_codes"
          FROM "orders" o
          JOIN "users" u ON u."id" = o."passenger_id"
         WHERE o."intercity_trip_id" = $1

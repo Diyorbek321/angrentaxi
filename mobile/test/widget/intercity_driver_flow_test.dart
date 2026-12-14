@@ -102,6 +102,7 @@ class FakeDriverRepository extends IntercityRepository {
     required String routeId,
     required DateTime departureAt,
     int? seatsTotal,
+    List<String> offeredSeats = const [],
     required String tripClass,
     List<String> originDistrictIds = const [],
     List<String> destinationDistrictIds = const [],
@@ -111,6 +112,7 @@ class FakeDriverRepository extends IntercityRepository {
       'routeId': routeId,
       'departureAt': departureAt,
       'seatsTotal': seatsTotal,
+      'offeredSeats': offeredSeats,
       'tripClass': tripClass,
     });
     return _trip();
@@ -210,6 +212,10 @@ void main() {
 
       await tester.tap(find.text('Angren → Olmaliq'));
       await _settle(tester);
+      // O'rindiq sxemasi (058) baland — klass tanlovi pastroqda.
+      await tester.scrollUntilVisible(
+          find.text("Bu yo'nalishda Comfort narxi yo'q"), 120,
+          scrollable: find.byType(Scrollable).first);
 
       final comfort = tester.widget<ChoiceChip>(
           find.byKey(const ValueKey('ic_publish_class_comfort')));
@@ -223,7 +229,9 @@ void main() {
       await pumpPublish(tester, pick: departure);
 
       await _tapKey(tester, 'ic_publish_departure');
-      await _tapKey(tester, 'ic_publish_seats_dec');
+      // 058: haydovchi old o'rindiqni sotuvdan oladi (masalan, oilasi o'tiradi).
+      await _tapKey(tester, 'intercity_seat_F');
+      expect(find.text('3 ta joy sotuvda'), findsOneWidget);
       await _tapKey(tester, 'ic_publish_class_comfort');
       await _tapKey(tester, 'ic_publish_submit');
 
@@ -231,6 +239,7 @@ void main() {
         'routeId': 'r-a-r',
         'departureAt': departure,
         'seatsTotal': 3,
+        'offeredSeats': ['BL', 'BM', 'BR'],
         'tripClass': 'comfort',
       });
     });

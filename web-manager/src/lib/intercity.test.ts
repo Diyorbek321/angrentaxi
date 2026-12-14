@@ -94,6 +94,8 @@ describe('bandlar', () => {
     expect(bookingKindLabel({ bookingKind: 'whole_car', seats: 4 })).toBe('Butun mashina');
     expect(bookingKindLabel({ bookingKind: 'seat', seats: 2 })).toBe('2 joy');
     expect(bookingKindLabel({ bookingKind: null, seats: null })).toBe('1 joy');
+    // 058: aniq joylar mashina tartibida.
+    expect(bookingKindLabel({ bookingKind: 'seat', seats: 2, seatCodes: ['BR', 'F'] })).toBe('Old, Orqa oʻng');
   });
 
   it("dispetcher faqat yig'ish boshlanmagan bandni bekor qiladi", () => {

@@ -1,3 +1,4 @@
+import { offeredSeatsFor, sortSeats } from './intercity-seats';
 import { Driver } from '../../database/entities/driver.entity';
 import { IntercityPoint } from '../../database/entities/intercity-point.entity';
 import { IntercityRoute } from '../../database/entities/intercity-route.entity';
@@ -58,6 +59,14 @@ export interface IntercityTripView {
   wholeCarBooked: boolean;
   seatPrice: number;
   wholeCarPrice: number;
+  /**
+   * O'rindiq xaritasi (058). Kodlar: F — old, BL/BM/BR — orqa.
+   * `offeredSeats` — haydovchi taklif qilganlari, `takenSeats` — band.
+   */
+  offeredSeats: string[];
+  takenSeats: string[];
+  /** Old o'rindiq tanlansa qo'shiladigan haq, so'm (0 — ustama yo'q). */
+  frontSeatSurcharge: number;
   driver: IntercityTripDriverView | null;
   cancelReason: string | null;
   /** Tomonlar bo'yicha tanlangan tumanlar; bo'sh — butun davom hududi. */
@@ -73,6 +82,8 @@ export interface IntercityTripViewExtras {
     destination: ReadonlyArray<{ id: string; name: string }>;
   };
   fit?: IntercityTripFitView | null;
+  /** `intercity_seat_claims` dan; berilmasa — bo'sh (butun mashina bo'lsa hammasi). */
+  takenSeats?: readonly string[];
 }
 
 /** Faqat dispetcher/admin uchun — haydovchiga qo'ng'iroq qilish kerak bo'ladi. */
@@ -110,6 +121,8 @@ export function toIntercityTripView(
   extras: IntercityTripViewExtras = {},
 ): IntercityTripView {
   const seatsLeft = trip.wholeCarBooked ? 0 : trip.seatsTotal - trip.seatsTaken;
+  const offeredSeats = trip.offeredSeats?.length ? sortSeats(trip.offeredSeats) : offeredSeatsFor(trip.seatsTotal);
+  const takenSeats = trip.wholeCarBooked ? offeredSeats : sortSeats(extras.takenSeats ?? []);
   return {
     id: trip.id,
     route: {
@@ -130,6 +143,9 @@ export function toIntercityTripView(
     wholeCarBooked: trip.wholeCarBooked,
     seatPrice: trip.seatPrice,
     wholeCarPrice: trip.wholeCarPrice,
+    offeredSeats,
+    takenSeats,
+    frontSeatSurcharge: offeredSeats.includes('F') ? Math.max(0, trip.frontSeatSurcharge ?? 0) : 0,
     driver: toDriverView(trip.driver),
     cancelReason: trip.cancelReason,
     zones: {

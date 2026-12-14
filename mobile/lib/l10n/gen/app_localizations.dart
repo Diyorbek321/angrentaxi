@@ -2846,6 +2846,12 @@ abstract class AppLocalizations {
   /// **'Joy band qilindi'**
   String get icBooked;
 
+  /// No description provided for @icBookingRestricted.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ko\'p marta kech bekor qilgansiz yoki kelmagansiz — band vaqtincha yopiq. Qo\'llab-quvvatlash xizmatiga yozing'**
+  String get icBookingRestricted;
+
   /// No description provided for @icCallDriver.
   ///
   /// In uz, this message translates to:
@@ -3272,6 +3278,12 @@ abstract class AppLocalizations {
   /// **'Qayerdan'**
   String get icFrom;
 
+  /// No description provided for @icFrontSurchargeLine.
+  ///
+  /// In uz, this message translates to:
+  /// **'Old o\'rindiq ustamasi'**
+  String get icFrontSurchargeLine;
+
   /// No description provided for @icInsideArea.
   ///
   /// In uz, this message translates to:
@@ -3337,6 +3349,24 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Bu kunga qatnov yo\'q'**
   String get icNoTripsTitle;
+
+  /// No description provided for @icOfferedSeatsCount.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta joy sotuvda'**
+  String icOfferedSeatsCount(int count);
+
+  /// No description provided for @icOfferedSeatsHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Masalan, yoningizga oilangizdan kimdir o\'tirsa, old o\'rindiqni o\'chiring'**
+  String get icOfferedSeatsHint;
+
+  /// No description provided for @icOfferedSeatsTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qaysi joylarni sotasiz?'**
+  String get icOfferedSeatsTitle;
 
   /// No description provided for @icOutsideArea.
   ///
@@ -4004,17 +4034,113 @@ abstract class AppLocalizations {
   /// **'Shaharlararo'**
   String get icSearchTitle;
 
+  /// No description provided for @icSeatBackLeft.
+  ///
+  /// In uz, this message translates to:
+  /// **'Orqa chap'**
+  String get icSeatBackLeft;
+
+  /// No description provided for @icSeatBackMiddle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Orqa o\'rta'**
+  String get icSeatBackMiddle;
+
+  /// No description provided for @icSeatBackRight.
+  ///
+  /// In uz, this message translates to:
+  /// **'Orqa o\'ng'**
+  String get icSeatBackRight;
+
+  /// No description provided for @icSeatDriver.
+  ///
+  /// In uz, this message translates to:
+  /// **'Haydovchi'**
+  String get icSeatDriver;
+
+  /// No description provided for @icSeatFree.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bo\'sh'**
+  String get icSeatFree;
+
+  /// No description provided for @icSeatFront.
+  ///
+  /// In uz, this message translates to:
+  /// **'Old o\'rindiq'**
+  String get icSeatFront;
+
+  /// No description provided for @icSeatMapHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bir yoki bir nechta joyni bosing'**
+  String get icSeatMapHint;
+
+  /// No description provided for @icSeatMapTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'rindiqni tanlang'**
+  String get icSeatMapTitle;
+
+  /// No description provided for @icSeatNotOffered.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sotilmaydi'**
+  String get icSeatNotOffered;
+
+  /// No description provided for @icSeatPickFirst.
+  ///
+  /// In uz, this message translates to:
+  /// **'Avval o\'rindiq tanlang'**
+  String get icSeatPickFirst;
+
   /// No description provided for @icSeatPrice.
   ///
   /// In uz, this message translates to:
   /// **'1 joy — {price}'**
   String icSeatPrice(String price);
 
+  /// No description provided for @icSeatSelected.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tanlangan'**
+  String get icSeatSelected;
+
+  /// No description provided for @icSeatSemantic.
+  ///
+  /// In uz, this message translates to:
+  /// **'{seat}, {state}'**
+  String icSeatSemantic(String seat, String state);
+
+  /// No description provided for @icSeatSurcharge.
+  ///
+  /// In uz, this message translates to:
+  /// **'+{amount}'**
+  String icSeatSurcharge(String amount);
+
+  /// No description provided for @icSeatTaken.
+  ///
+  /// In uz, this message translates to:
+  /// **'Band'**
+  String get icSeatTaken;
+
+  /// No description provided for @icSeatTakenRefresh.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu joyni hozirgina boshqa yo\'lovchi oldi — sxema yangilandi'**
+  String get icSeatTakenRefresh;
+
   /// No description provided for @icSeatsBooked.
   ///
   /// In uz, this message translates to:
   /// **'{count} joy'**
   String icSeatsBooked(int count);
+
+  /// No description provided for @icSeatsChosen.
+  ///
+  /// In uz, this message translates to:
+  /// **'Joylar: {seats}'**
+  String icSeatsChosen(String seats);
 
   /// No description provided for @icSeatsCount.
   ///

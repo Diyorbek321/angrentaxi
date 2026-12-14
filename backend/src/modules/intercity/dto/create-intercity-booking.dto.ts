@@ -1,7 +1,11 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
+  ArrayMinSize,
+  IsArray,
   IsEnum,
+  IsIn,
   IsInt,
   IsLatitude,
   IsLongitude,
@@ -13,6 +17,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { IntercityBookingKind, PaymentMethod } from '../../../database/entities/order.entity';
+import { SEAT_CODES } from '../intercity-seats';
 
 export class IntercityBookingPlaceDto {
   @ApiProperty({ example: 40.0956 })
@@ -45,6 +50,19 @@ export class CreateIntercityBookingDto {
   @IsInt()
   @Min(1)
   seats?: number;
+
+  /**
+   * Aniq o'rindiqlar (058): F — old, BL/BM/BR — orqa chap/o'rta/o'ng.
+   * Faqat `seat` uchun. Berilmasa server bo'sh joylarni o'zi beradi
+   * (eski ilova) — old o'rindiq ustamasi faqat tanlanganda olinadi.
+   */
+  @ApiPropertyOptional({ type: [String], example: ['BL', 'BR'], enum: SEAT_CODES })
+  @IsOptional()
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayMaxSize(SEAT_CODES.length)
+  @IsIn(SEAT_CODES, { each: true })
+  seatCodes?: string[];
 
   @ApiProperty({ type: IntercityBookingPlaceDto, description: 'Boshlanish shahri ichida' })
   @ValidateNested()

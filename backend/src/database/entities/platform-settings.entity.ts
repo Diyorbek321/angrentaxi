@@ -360,6 +360,21 @@ export class PlatformSettings {
   @Column({ name: 'intercity_max_detour_minutes', type: 'int', default: 15 })
   intercityMaxDetourMinutes: number;
 
+  // Yopiq sinov (migr 058): `intercity_enabled = false` bo'lsa ham shu
+  // raqamlar (E.164, `users.phone` bilan bir xil yozuv) xizmatni to'liq
+  // ko'radi — prod'da ommaga ochmasdan oxirigacha sinash uchun.
+  @Column({ name: 'intercity_beta_phones', type: 'text', array: true, default: () => "'{}'" })
+  intercityBetaPhones: string[];
+
+  // Naqd pilotda himoya (migr 058): oxirgi `intercity_abuse_window_days`
+  // kunda shuncha kech bekor qilish / kelmaslik bo'lsa yangi band
+  // qilinmaydi. 0 — cheklov o'chiq.
+  @Column({ name: 'intercity_abuse_limit', type: 'int', default: 2 })
+  intercityAbuseLimit: number;
+
+  @Column({ name: 'intercity_abuse_window_days', type: 'int', default: 30 })
+  intercityAbuseWindowDays: number;
+
   @UpdateDateColumn()
   updatedAt: Date;
 }

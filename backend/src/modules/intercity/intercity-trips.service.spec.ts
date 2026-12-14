@@ -77,6 +77,8 @@ function build(
     findAndCount: jest.fn(async () => [[trip()], 1]),
     create: jest.fn((value: Record<string, unknown>) => value),
     save: jest.fn(async (value: Record<string, unknown>) => ({ id: 'trip-1', ...value })),
+    // 058: band o'rindiq kodlari — bo'sh.
+    query: jest.fn(async () => [] as unknown[]),
   };
   const routeRepository = { findOne: jest.fn(async () => options.route ?? ROUTE) };
   const driverRepository = { findOne: jest.fn(async () => DRIVER) };

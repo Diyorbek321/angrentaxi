@@ -116,6 +116,7 @@ export const lib: Messages['lib'] = {
     },
     wholeCar: 'Всё авто',
     seats: (n: number) => `${n} мест.`,
+    seatNames: { F: 'Переднее', BL: 'Сзади слева', BM: 'Сзади посередине', BR: 'Сзади справа' },
   },
   serviceType: {
     taxi: 'Такси',

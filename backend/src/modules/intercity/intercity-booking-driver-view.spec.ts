@@ -27,6 +27,7 @@ describe('toIntercityDriverBookingView', () => {
     expect(toIntercityDriverBookingView(row, true)).toEqual({
       orderId: 'o1',
       status: OrderStatus.ACCEPTED,
+      seatCodes: [],
       seats: 2,
       bookingKind: IntercityBookingKind.SEAT,
       price: 50000,

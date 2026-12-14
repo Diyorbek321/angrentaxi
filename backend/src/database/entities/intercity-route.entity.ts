@@ -107,6 +107,13 @@ export class IntercityRoute {
   })
   comfortWholeCarPrice: number | null;
 
+  /**
+   * Old o'rindiq (haydovchi yonida) uchun qo'shimcha haq, so'm — ikkala
+   * klassga ham. 0 — barcha o'rindiqlar bir narxda.
+   */
+  @Column({ name: 'front_seat_surcharge', type: 'decimal', precision: 12, scale: 2, default: 0, transformer: decimal })
+  frontSeatSurcharge: number;
+
   /** Haydovchi qatnov e'lon qilganda taklif qilinadigan o'rindiqlar soni. */
   @Column({ name: 'seats_default', type: 'int', default: 4 })
   seatsDefault: number;

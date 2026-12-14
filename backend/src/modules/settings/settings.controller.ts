@@ -123,7 +123,7 @@ export class SettingsController {
   @Roles(UserRole.MANAGER, UserRole.ADMIN)
   @ApiOperation({ summary: 'Intercity rides settings (enabled flag)' })
   async getIntercity() {
-    return this.settingsService.getIntercitySettings();
+    return this.settingsService.getIntercityAdminSettings();
   }
 
   @Patch('intercity')

@@ -238,6 +238,8 @@ class ApiEndpoints {
   // Shaharlararo (backend/src/modules/intercity). Flag o'chiq bo'lsa
   // hammasi 404 INTERCITY_DISABLED qaytaradi.
   static const String intercityRoutes = '/intercity/routes';
+  // Shu foydalanuvchiga ochiqmi — yopiq sinov ro'yxati hisobga olinadi (058).
+  static const String intercityAccess = '/intercity/access';
   static const String intercityTrips = '/intercity/trips';
   static String intercityTrip(String id) => '/intercity/trips/$id';
   static String intercityTripBookings(String id) =>

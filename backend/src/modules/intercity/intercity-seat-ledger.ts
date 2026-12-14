@@ -160,3 +160,86 @@ export async function completeTripIfDone(
   );
   return row !== null;
 }
+
+// ────────────────────────────────────────────────────────────────────────
+// ANIQ O'RINDIQLAR (migr 058) — `intercity_seat_claims`.
+//
+// Hisoblagich (`seats_taken`) yuqoridagi shartli UPDATE bilan olinadi va
+// qatnov qatorini tranzaksiya oxirigacha QULFLAYDI. Shu sababli shu
+// tranzaksiyada keyin o'qilgan band joylar ro'yxati izchil: parallel band
+// qulfni kutadi. PRIMARY KEY (trip_id, seat_code) — oxirgi himoya.
+// ────────────────────────────────────────────────────────────────────────
+
+/** Qatnovda band qilingan joy kodlari. */
+export async function takenSeatCodes(manager: EntityManager, tripId: string): Promise<string[]> {
+  return returnedRows<{ seat_code: string }>(
+    await manager.query(`SELECT "seat_code" FROM "intercity_seat_claims" WHERE "trip_id" = $1`, [tripId]),
+  ).map((row) => row.seat_code);
+}
+
+/**
+ * [codes] joylarini [orderId] ga yozadi. Birortasi allaqachon band bo'lsa
+ * HECH NARSA yozilmaydi va `false` — chaqiruvchi xato tashlab butun
+ * tranzaksiyani (hisoblagich bilan birga) qaytaradi.
+ */
+export async function claimSeatCodes(
+  manager: EntityManager,
+  tripId: string,
+  orderId: string,
+  codes: readonly string[],
+): Promise<boolean> {
+  if (codes.length === 0) return true;
+  const inserted = returnedRows<{ seat_code: string }>(
+    await manager.query(
+      `INSERT INTO "intercity_seat_claims" ("trip_id", "seat_code", "order_id")
+       SELECT $1, code, $2 FROM unnest($3::varchar[]) AS code
+       ON CONFLICT ("trip_id", "seat_code") DO NOTHING
+       RETURNING "seat_code"`,
+      [tripId, orderId, codes],
+    ),
+  );
+  return inserted.length === codes.length;
+}
+
+/** Bekor qilingan bandning joylarini bo'shatadi (hisoblagich alohida — `releaseSeats`). */
+export async function releaseSeatCodes(manager: EntityManager, orderId: string): Promise<void> {
+  await manager.query(`DELETE FROM "intercity_seat_claims" WHERE "order_id" = $1`, [orderId]);
+}
+
+/** Har band uchun joy kodlari (ko'rinishlar uchun). */
+export async function seatCodesByOrder(
+  manager: Pick<EntityManager, 'query'>,
+  orderIds: readonly string[],
+): Promise<Map<string, string[]>> {
+  const map = new Map<string, string[]>();
+  if (orderIds.length === 0) return map;
+  const rows = returnedRows<{ order_id: string; seat_code: string }>(
+    await manager.query(
+      `SELECT "order_id", "seat_code" FROM "intercity_seat_claims" WHERE "order_id" = ANY($1::uuid[])`,
+      [orderIds],
+    ),
+  );
+  for (const row of rows) {
+    map.set(row.order_id, [...(map.get(row.order_id) ?? []), row.seat_code]);
+  }
+  return map;
+}
+
+/** Har qatnov uchun band joy kodlari (qidiruv/ro'yxat ko'rinishlari). */
+export async function takenSeatsByTrip(
+  manager: Pick<EntityManager, 'query'>,
+  tripIds: readonly string[],
+): Promise<Map<string, string[]>> {
+  const map = new Map<string, string[]>();
+  if (tripIds.length === 0) return map;
+  const rows = returnedRows<{ trip_id: string; seat_code: string }>(
+    await manager.query(
+      `SELECT "trip_id", "seat_code" FROM "intercity_seat_claims" WHERE "trip_id" = ANY($1::uuid[])`,
+      [tripIds],
+    ),
+  );
+  for (const row of rows) {
+    map.set(row.trip_id, [...(map.get(row.trip_id) ?? []), row.seat_code]);
+  }
+  return map;
+}

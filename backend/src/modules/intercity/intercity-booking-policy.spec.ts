@@ -35,6 +35,7 @@ describe('evaluateBooking', () => {
       price: 50000,
       pickupZone: 'inside',
       dropoffZone: 'inside',
+      seatCodes: null,
     });
   });
 

@@ -4,7 +4,8 @@ import { ERROR_CODES, codedConflict } from '../../common/errors/coded-error';
 import { IntercityBookingKind, OrderStatus, PaymentMethod, ServiceType } from '../../database/entities/order.entity';
 import { Tariff } from '../../database/entities/tariff.entity';
 import { FareBreakdown } from '../tariffs/fare-breakdown';
-import { returnedRows } from './intercity-seat-ledger';
+import { claimSeatCodes, returnedRows, takenSeatCodes } from './intercity-seat-ledger';
+import { autoAssignSeats, offeredSeatsFor, sortSeats } from './intercity-seats';
 
 /**
  * Band = `orders` qatori — YAGONA yozish nuqtasi. Yo'lovchi o'zi band
@@ -106,4 +107,39 @@ export async function intercityTariffId(tariffRepository: Repository<Tariff>): P
     throw new InternalServerErrorException('Intercity tariff is missing (migration 035)');
   }
   return tariff.id;
+}
+
+/**
+ * Band qilingan joylarni ANIQ o'rindiqlarga yozadi (058) — hisoblagich
+ * (`claimSeats`/`claimWholeCar`) va buyurtma qatori bilan BIR tranzaksiyada.
+ *
+ * - butun mashina — haydovchi taklif qilgan barcha joylar;
+ * - yo'lovchi tanlagan bo'lsa — aynan o'shalar;
+ * - tanlamagan bo'lsa (eski ilova, so'rovlar taxtasi) — bo'sh joylar,
+ *   orqadan boshlab.
+ *
+ * Joy band bo'lib chiqsa 409 — tranzaksiya to'liq qaytariladi.
+ */
+export async function assignBookingSeats(
+  manager: EntityManager,
+  trip: { id: string; seatsTotal: number; offeredSeats?: string[] | null },
+  orderId: string,
+  booking: { kind: IntercityBookingKind; seats: number; chosen: readonly string[] | null },
+): Promise<string[]> {
+  const offered = trip.offeredSeats?.length ? trip.offeredSeats : offeredSeatsFor(trip.seatsTotal);
+  const codes =
+    booking.kind === IntercityBookingKind.WHOLE_CAR
+      ? sortSeats(offered)
+      : booking.chosen
+        ? sortSeats(booking.chosen)
+        : autoAssignSeats(offered, await takenSeatCodes(manager, trip.id), booking.seats);
+  if (!codes || !(await claimSeatCodes(manager, trip.id, orderId, codes))) {
+    throw codedConflict(
+      ERROR_CODES.intercitySeatTaken,
+      booking.chosen
+        ? "Tanlangan o'rindiq hozirgina band qilindi — boshqa joy tanlang"
+        : "Bu qatnovda yetarli bo'sh joy qolmadi",
+    );
+  }
+  return codes;
 }

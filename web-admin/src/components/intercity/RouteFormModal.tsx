@@ -33,6 +33,7 @@ interface Draft {
   comfortSeatPrice: string;
   comfortWholeCarPrice: string;
   seatsDefault: string;
+  frontSeatSurcharge: string;
 }
 
 const EMPTY: Draft = {
@@ -43,6 +44,7 @@ const EMPTY: Draft = {
   comfortSeatPrice: '',
   comfortWholeCarPrice: '',
   seatsDefault: '4',
+  frontSeatSurcharge: '0',
 };
 
 const toForm = (draft: Draft): IntercityRouteForm => ({
@@ -53,6 +55,7 @@ const toForm = (draft: Draft): IntercityRouteForm => ({
   comfortSeatPrice: parseOptionalPrice(draft.comfortSeatPrice),
   comfortWholeCarPrice: parseOptionalPrice(draft.comfortWholeCarPrice),
   seatsDefault: Number(draft.seatsDefault),
+  frontSeatSurcharge: draft.frontSeatSurcharge.trim() === '' ? 0 : Number(draft.frontSeatSurcharge),
 });
 
 const fromRoute = (route: IntercityRoute): Draft => ({
@@ -63,6 +66,7 @@ const fromRoute = (route: IntercityRoute): Draft => ({
   comfortSeatPrice: route.comfortSeatPrice === null ? '' : String(route.comfortSeatPrice),
   comfortWholeCarPrice: route.comfortWholeCarPrice === null ? '' : String(route.comfortWholeCarPrice),
   seatsDefault: String(route.seatsDefault),
+  frontSeatSurcharge: String(route.frontSeatSurcharge ?? 0),
 });
 
 export function RouteFormModal({ open, route, points, onClose, onSaved }: RouteFormModalProps) {
@@ -242,6 +246,20 @@ export function RouteFormModal({ open, route, points, onClose, onSaved }: RouteF
           hint={fm.seatsHint}
           onChange={(e) => update('seatsDefault', e.target.value)}
           wrapperClassName="max-w-[12rem]"
+        />
+
+        <Input
+          label={fm.frontSurcharge}
+          type="number"
+          inputMode="numeric"
+          min={0}
+          step={1000}
+          placeholder="0"
+          value={draft.frontSeatSurcharge}
+          error={errors.frontSeatSurcharge}
+          hint={fm.frontSurchargeHint}
+          onChange={(e) => update('frontSeatSurcharge', e.target.value)}
+          wrapperClassName="max-w-[16rem]"
         />
 
         {serverReasons.length > 0 && (

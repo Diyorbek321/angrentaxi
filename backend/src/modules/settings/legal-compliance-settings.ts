@@ -118,9 +118,21 @@ export interface IntercitySettings {
   intercityMaxAheadDays: number;
   /** O'rindiq bandi shahar ichidagi yo'lni ko'pi bilan shuncha daqiqa uzaytiradi; 0 — o'chiq (039). */
   intercityMaxDetourMinutes: number;
+  /** Shuncha kech bekor qilish/kelmaslikdan keyin band qilinmaydi; 0 — o'chiq (058). */
+  intercityAbuseLimit: number;
+  /** Cheklov hisoblanadigan oxirgi kunlar (058). */
+  intercityAbuseWindowDays: number;
 }
 
-export type IntercitySettingsChanges = Partial<IntercitySettings>;
+/**
+ * `GET/PATCH /settings/intercity` (admin) — yopiq sinov ro'yxati BILAN.
+ * ⚠️ Ro'yxat ommaviy `/settings/public` ga HECH QACHON chiqmaydi.
+ */
+export interface IntercityAdminSettings extends IntercitySettings {
+  intercityBetaPhones: string[];
+}
+
+export type IntercitySettingsChanges = Partial<IntercityAdminSettings>;
 
 /** Haydovchi/kuryer hamyonini Payme/Click orqali to'ldirish (§11). */
 export interface WalletTopupSettings {

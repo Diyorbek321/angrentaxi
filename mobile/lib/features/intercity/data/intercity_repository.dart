@@ -80,12 +80,17 @@ class IntercityRepository {
   static Map<String, dynamic> _bookingBody({
     required String kind,
     int? seats,
+    List<String> seatCodes = const [],
     required IntercityPlace pickup,
     required IntercityPlace dropoff,
   }) =>
       {
         'kind': kind,
-        if (kind == IntercityBookingKind.seat) 'seats': seats ?? 1,
+        // 058: aniq joylar tanlangan bo'lsa soni ulardan olinadi.
+        if (kind == IntercityBookingKind.seat && seatCodes.isNotEmpty)
+          'seatCodes': seatCodes
+        else if (kind == IntercityBookingKind.seat)
+          'seats': seats ?? 1,
         'pickup': pickup.toJson(),
         'dropoff': dropoff.toJson(),
         'paymentMethod': 'cash',
@@ -95,13 +100,14 @@ class IntercityRepository {
     required String tripId,
     required String kind,
     int? seats,
+    List<String> seatCodes = const [],
     required IntercityPlace pickup,
     required IntercityPlace dropoff,
   }) async {
     final res = await _api.post(
       ApiEndpoints.intercityTripBookings(tripId),
       data: _bookingBody(
-          kind: kind, seats: seats, pickup: pickup, dropoff: dropoff),
+          kind: kind, seats: seats, seatCodes: seatCodes, pickup: pickup, dropoff: dropoff),
     );
     return IntercityBooking.fromJson(
         Map<String, dynamic>.from(_data(res.data) as Map));
@@ -112,13 +118,14 @@ class IntercityRepository {
     required String tripId,
     required String kind,
     int? seats,
+    List<String> seatCodes = const [],
     required IntercityPlace pickup,
     required IntercityPlace dropoff,
   }) async {
     final res = await _api.post(
       ApiEndpoints.intercityTripQuote(tripId),
       data: _bookingBody(
-          kind: kind, seats: seats, pickup: pickup, dropoff: dropoff),
+          kind: kind, seats: seats, seatCodes: seatCodes, pickup: pickup, dropoff: dropoff),
     );
     return IntercityQuote.fromJson(
         Map<String, dynamic>.from(_data(res.data) as Map));
@@ -264,9 +271,25 @@ class IntercityRepository {
   Future<IntercityPublicSettings> publicSettings() async {
     final res = await _api.get(ApiEndpoints.settingsPublic);
     final data = _data(res.data);
-    return data is Map
+    final settings = data is Map
         ? IntercityPublicSettings.fromJson(Map<String, dynamic>.from(data))
         : IntercityPublicSettings.disabled;
+    return withBetaAccess(settings);
+  }
+
+  /// Umumiy bayroq o'chiq bo'lsa — shu foydalanuvchi yopiq sinov
+  /// ro'yxatidami, so'raydi (`GET /intercity/access`, 058). Xato bo'lsa
+  /// o'chiq qoladi: sinov xizmati asosiy ekranni buzmasin.
+  Future<IntercityPublicSettings> withBetaAccess(IntercityPublicSettings settings) async {
+    if (settings.enabled) return settings;
+    try {
+      final res = await _api.get(ApiEndpoints.intercityAccess);
+      final data = _data(res.data);
+      final enabled = data is Map && data['enabled'] == true;
+      return enabled ? settings.withEnabled(true) : settings;
+    } catch (_) {
+      return settings;
+    }
   }
 
   /// Narx serverda yo'nalishdan nusxalanadi — bu yerda yuborilmaydi.
@@ -275,6 +298,7 @@ class IntercityRepository {
     required String routeId,
     required DateTime departureAt,
     int? seatsTotal,
+    List<String> offeredSeats = const [],
     required String tripClass,
     List<String> originDistrictIds = const [],
     List<String> destinationDistrictIds = const [],
@@ -284,7 +308,10 @@ class IntercityRepository {
       data: {
         'routeId': routeId,
         'departureAt': departureAt.toUtc().toIso8601String(),
-        if (seatsTotal != null) 'seatsTotal': seatsTotal,
+        if (offeredSeats.isNotEmpty)
+          'offeredSeats': offeredSeats
+        else if (seatsTotal != null)
+          'seatsTotal': seatsTotal,
         'tripClass': tripClass,
         if (originDistrictIds.isNotEmpty) 'originZoneIds': originDistrictIds,
         if (destinationDistrictIds.isNotEmpty) 'destinationZoneIds': destinationDistrictIds,

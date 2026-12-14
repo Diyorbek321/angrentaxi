@@ -133,6 +133,17 @@ export class IntercityTrip {
   @Column({ name: 'whole_car_price', type: 'decimal', precision: 12, scale: 2, transformer: decimal })
   wholeCarPrice: number;
 
+  /** Yo'nalishdan nusxa — old o'rindiq ustamasi, so'm (058). */
+  @Column({ name: 'front_seat_surcharge', type: 'decimal', precision: 12, scale: 2, default: 0, transformer: decimal })
+  frontSeatSurcharge: number;
+
+  /**
+   * Haydovchi taklif qilgan o'rindiq kodlari (`intercity-seats.ts`):
+   * F, BL, BM, BR. `seats_total` = shu ro'yxat uzunligi.
+   */
+  @Column({ name: 'offered_seats', type: 'varchar', length: 2, array: true, default: () => "'{F,BL,BM,BR}'" })
+  offeredSeats: string[];
+
   @Column({ name: 'cancel_reason', type: 'varchar', length: 500, nullable: true })
   cancelReason: string | null;
 

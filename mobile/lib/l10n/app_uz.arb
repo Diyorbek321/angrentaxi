@@ -1020,6 +1020,7 @@
   "icBasePrice": "Qatnov narxi",
   "icBookTitle": "Joy band qilish",
   "icBooked": "Joy band qilindi",
+  "icBookingRestricted": "Ko'p marta kech bekor qilgansiz yoki kelmagansiz — band vaqtincha yopiq. Qo'llab-quvvatlash xizmatiga yozing",
   "icCallDriver": "Haydovchiga qo'ng'iroq",
   "icCancelBooking": "Bandni bekor qilish",
   "icCancelConfirmNo": "Yo'q",
@@ -1213,6 +1214,7 @@
     }
   },
   "icFrom": "Qayerdan",
+  "icFrontSurchargeLine": "Old o'rindiq ustamasi",
   "icInsideArea": "{place} ichida",
   "@icInsideArea": {
     "placeholders": {
@@ -1231,6 +1233,16 @@
   "icNoSeatsLeft": "Joy qolmagan",
   "icNoTripsHint": "Boshqa kunni tanlab ko'ring",
   "icNoTripsTitle": "Bu kunga qatnov yo'q",
+  "icOfferedSeatsCount": "{count} ta joy sotuvda",
+  "@icOfferedSeatsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "icOfferedSeatsHint": "Masalan, yoningizga oilangizdan kimdir o'tirsa, old o'rindiqni o'chiring",
+  "icOfferedSeatsTitle": "Qaysi joylarni sotasiz?",
   "icOutsideArea": "Manzil {place} hududidan tashqarida",
   "@icOutsideArea": {
     "placeholders": {
@@ -1487,6 +1499,16 @@
   },
   "icRunWholeCar": "Butun mashina",
   "icSearchTitle": "Shaharlararo",
+  "icSeatBackLeft": "Orqa chap",
+  "icSeatBackMiddle": "Orqa o'rta",
+  "icSeatBackRight": "Orqa o'ng",
+  "icSeatDriver": "Haydovchi",
+  "icSeatFree": "Bo'sh",
+  "icSeatFront": "Old o'rindiq",
+  "icSeatMapHint": "Bir yoki bir nechta joyni bosing",
+  "icSeatMapTitle": "O'rindiqni tanlang",
+  "icSeatNotOffered": "Sotilmaydi",
+  "icSeatPickFirst": "Avval o'rindiq tanlang",
   "icSeatPrice": "1 joy — {price}",
   "@icSeatPrice": {
     "placeholders": {
@@ -1495,11 +1517,41 @@
       }
     }
   },
+  "icSeatSelected": "Tanlangan",
+  "icSeatSemantic": "{seat}, {state}",
+  "@icSeatSemantic": {
+    "placeholders": {
+      "seat": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "icSeatSurcharge": "+{amount}",
+  "@icSeatSurcharge": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "icSeatTaken": "Band",
+  "icSeatTakenRefresh": "Bu joyni hozirgina boshqa yo'lovchi oldi — sxema yangilandi",
   "icSeatsBooked": "{count} joy",
   "@icSeatsBooked": {
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "icSeatsChosen": "Joylar: {seats}",
+  "@icSeatsChosen": {
+    "placeholders": {
+      "seats": {
+        "type": "String"
       }
     }
   },

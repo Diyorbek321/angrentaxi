@@ -2,6 +2,10 @@ import type { Messages } from '../uz';
 
 export const intercity: Messages['intercity'] = {
   validation: {
+    surchargeRange: '0 или положительное целое число сумов',
+    abuseLimitRange: '0–20 (0 — выкл.)',
+    abuseWindowRange: '1–365 дней',
+    betaPhones: 'Неверный номер: +998 XX XXX XX XX',
     priceZero: (label: string) => `${label} должна быть больше 0`,
     priceInteger: (label: string) => `${label} — целое число сумов`,
     priceMax: (label: string) => `${label} — не более 10 000 000 сум`,
@@ -75,6 +79,14 @@ export const intercity: Messages['intercity'] = {
     addPoint: 'Добавить точку',
   },
   settings: {
+    abuseLimitLabel: 'Лимит поздних отмен / неявок',
+    abuseLimitHint: 'После стольких случаев пассажир временно не может бронировать. 0 — выкл.',
+    abuseWindowLabel: 'Период подсчёта, дней',
+    abuseWindowHint: 'Учитываются последние N дней.',
+    betaTitle: 'Номера закрытого теста',
+    betaHint:
+      'Даже при выключенной услуге эти номера видят «Межгород» в приложении (и пассажиры, и водители). По одному номеру в строке.',
+    betaCount: (n: number) => `Номеров: ${n}`,
     freeCancelLabel: 'Бесплатная отмена, мин',
     freeCancelHint: 'До этого срока перед отправлением пассажир отменяет бронь бесплатно.',
     maxSeatsLabel: 'Макс. мест в одной брони',
@@ -123,6 +135,8 @@ export const intercity: Messages['intercity'] = {
     comfortPlaceholder: 'Как у Start',
   },
   routeForm: {
+    frontSurcharge: 'Доплата за переднее место, сум',
+    frontSurchargeHint: 'Добавляется, если пассажир сам выбрал место рядом с водителем. 0 — без доплаты.',
     updated: 'Маршрут обновлён',
     added: 'Маршрут добавлен',
     saveError: 'Ошибка сохранения маршрута',

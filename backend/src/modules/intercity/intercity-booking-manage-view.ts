@@ -1,3 +1,4 @@
+import { sortSeats } from './intercity-seats';
 import { IntercityBookingKind, Order, OrderStatus } from '../../database/entities/order.entity';
 import { User } from '../../database/entities/user.entity';
 
@@ -9,6 +10,8 @@ export interface IntercityBookingManageView {
   orderId: string;
   passenger: { name: string; phone: string | null };
   seats: number | null;
+  /** Joylar (058): F, BL, BM, BR. */
+  seatCodes: string[];
   bookingKind: IntercityBookingKind | null;
   status: OrderStatus;
   pickupAddress: string | null;
@@ -23,7 +26,10 @@ export interface IntercityBookingManageView {
   cancelReason: string | null;
 }
 
-export function toIntercityBookingManageView(order: Order & { passenger?: User }): IntercityBookingManageView {
+export function toIntercityBookingManageView(
+  order: Order & { passenger?: User },
+  seatCodes: readonly string[] = [],
+): IntercityBookingManageView {
   const passenger = order.passenger;
   const name = [passenger?.firstName, passenger?.lastName].filter(Boolean).join(' ');
   const cancelled = order.status === OrderStatus.CANCELLED;
@@ -31,6 +37,7 @@ export function toIntercityBookingManageView(order: Order & { passenger?: User }
     orderId: order.id,
     passenger: { name, phone: passenger?.phone ?? null },
     seats: order.seats ?? null,
+    seatCodes: sortSeats(seatCodes),
     bookingKind: order.bookingKind ?? null,
     status: order.status,
     pickupAddress: order.pickupAddress ?? null,

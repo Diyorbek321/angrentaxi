@@ -1,6 +1,8 @@
 import { Body, Controller, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { OptionalJwtAuthGuard } from '../auth/optional-jwt-auth.guard';
+import { SettingsService } from '../settings/settings.service';
 import { RolesGuard } from '../auth/roles.guard';
 import { PermissionsGuard } from '../auth/permissions.guard';
 import { Roles } from '../../common/decorators/roles.decorator';
@@ -26,9 +28,25 @@ import { IntercityZone } from '../../database/entities/intercity-zone.entity';
 @ApiTags('Intercity')
 @Controller('intercity')
 export class IntercityController {
-  constructor(private readonly routes: IntercityRoutesService) {}
+  constructor(
+    private readonly routes: IntercityRoutesService,
+    private readonly settings: SettingsService,
+  ) {}
+
+  /**
+   * Ilova "Shaharlararo" kafelini shunga qarab ko'rsatadi. `/settings/public`
+   * dagi bayroqdan farqi: yopiq sinov ro'yxatidagi foydalanuvchiga ham
+   * `true` (`intercity-beta.ts`). Token bo'lmasa — haqiqiy bayroq.
+   */
+  @Get('access')
+  @UseGuards(OptionalJwtAuthGuard)
+  @ApiOperation({ summary: "Shaharlararo shu foydalanuvchiga ochiqmi (yopiq sinov hisobga olinadi)" })
+  async access(): Promise<{ enabled: boolean }> {
+    return { enabled: await this.settings.isIntercityEnabled() };
+  }
 
   @Get('routes')
+  @UseGuards(OptionalJwtAuthGuard)
   @ApiOperation({ summary: "Faol shaharlararo yo'nalishlar va qat'iy narxlar — ochiq" })
   @ApiResponse({ status: 404, description: 'INTERCITY_DISABLED — funksiya o‘chiq' })
   listRoutes(): Promise<IntercityRouteView[]> {

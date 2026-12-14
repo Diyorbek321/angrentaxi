@@ -7,6 +7,7 @@ import 'package:angren_taxi/features/intercity/intercity_messages.dart';
 import 'package:angren_taxi/features/intercity/models/intercity_models.dart';
 import 'package:angren_taxi/features/intercity/widgets/intercity_place_card.dart';
 import 'package:angren_taxi/features/intercity/widgets/intercity_price_breakdown.dart';
+import 'package:angren_taxi/features/intercity/widgets/intercity_seat_map.dart';
 import 'package:angren_taxi/features/passenger/screens/map_picker_screen.dart';
 import 'package:angren_taxi/features/superapp/models/wallet_debt.dart' show isWalletDebtError;
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
@@ -14,6 +15,7 @@ import 'package:angren_taxi/features/superapp/widgets/wallet_debt_sheet.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/models/order.dart';
 import 'package:angren_taxi/shared/utils/formatters.dart';
+import 'package:angren_taxi/shared/widgets/animated_price.dart';
 import 'package:angren_taxi/shared/widgets/app_button.dart';
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
@@ -81,7 +83,15 @@ class _IntercityBookingScreenState extends State<IntercityBookingScreen> {
       widget.repository ?? IntercityRepository();
   late IntercityTrip _trip = widget.trip;
   String _kind = IntercityBookingKind.seat;
-  int _seats = 1;
+  int _stepperSeats = 1;
+
+  /// Aniq tanlangan joylar (058). Eski server sxema bermasa — ishlatilmaydi.
+  final Set<String> _chosen = {};
+
+  bool get _usesSeatMap => _trip.hasSeatMap && _kind == IntercityBookingKind.seat;
+
+  int get _seats => _usesSeatMap ? _chosen.length : _stepperSeats;
+  List<String> get _seatCodes => _usesSeatMap ? IntercitySeat.sort(_chosen) : const [];
   late OrderLocation? _pickup = widget.initialPickup;
   late OrderLocation? _dropoff = widget.initialDropoff;
   late _PlaceMode _pickupMode =
@@ -115,7 +125,12 @@ class _IntercityBookingScreenState extends State<IntercityBookingScreen> {
 
   double get _basePrice => _kind == IntercityBookingKind.wholeCar
       ? _trip.wholeCarPrice
-      : _trip.seatPrice * _seats;
+      : _usesSeatMap
+          ? _trip.priceForSeats(_chosen)
+          : _trip.seatPrice * _seats;
+
+  double get _frontSurcharge =>
+      _usesSeatMap && _chosen.contains(IntercitySeat.front) ? _trip.frontSeatSurcharge : 0;
 
   _PlaceMode _modeOf({required bool pickup}) =>
       pickup ? _pickupMode : _dropoffMode;
@@ -156,7 +171,7 @@ class _IntercityBookingScreenState extends State<IntercityBookingScreen> {
       !_quoteBlocks &&
       (_kind == IntercityBookingKind.wholeCar
           ? _trip.wholeCarAvailable
-          : _trip.seatsLeft > 0);
+          : _trip.seatsLeft > 0 && (!_usesSeatMap || _chosen.isNotEmpty));
 
   @override
   void initState() {
@@ -200,11 +215,17 @@ class _IntercityBookingScreenState extends State<IntercityBookingScreen> {
   }
 
   Future<void> _fetchQuote(int seq) async {
+    // Sxemada hali joy tanlanmagan — narx so'ralmaydi.
+    if (_usesSeatMap && _chosen.isEmpty) {
+      setState(() => _quoting = false);
+      return;
+    }
     try {
       final quote = await _repo.quote(
         tripId: _trip.id,
         kind: _kind,
         seats: _seats,
+        seatCodes: _seatCodes,
         pickup: _placeFor(pickup: true),
         dropoff: _placeFor(pickup: false),
       );
@@ -259,6 +280,7 @@ class _IntercityBookingScreenState extends State<IntercityBookingScreen> {
         tripId: _trip.id,
         kind: _kind,
         seats: _seats,
+        seatCodes: _seatCodes,
         pickup: _placeFor(pickup: true),
         dropoff: _placeFor(pickup: false),
       );
@@ -289,7 +311,10 @@ class _IntercityBookingScreenState extends State<IntercityBookingScreen> {
             _kind == IntercityBookingKind.wholeCar) {
           _kind = IntercityBookingKind.seat;
         }
-        _seats = _seats.clamp(1, _maxSeats);
+        _stepperSeats = _stepperSeats.clamp(1, _maxSeats);
+        // Boshqaga ketgan joylar tanlovdan olinadi — yo'lovchi sxemada
+        // nima qolganini ko'rib, qaytadan tanlaydi.
+        _chosen.removeWhere((code) => !fresh.freeSeats.contains(code));
       });
     } catch (_) {
       // Yangilab bo'lmadi — xabar baribir ko'rsatiladi, server keyingi
@@ -318,7 +343,10 @@ class _IntercityBookingScreenState extends State<IntercityBookingScreen> {
                   padding: const EdgeInsets.all(kSpace4),
                   children: [
                     _kindSelector(context),
-                    if (_kind == IntercityBookingKind.seat) ...[
+                    if (_usesSeatMap) ...[
+                      const SizedBox(height: kSpace5),
+                      _seatMap(context),
+                    ] else if (_kind == IntercityBookingKind.seat) ...[
                       const SizedBox(height: kSpace4),
                       _seatStepper(context),
                     ],
@@ -389,7 +417,7 @@ class _IntercityBookingScreenState extends State<IntercityBookingScreen> {
         ),
         IconButton(
           tooltip: l10n.icSeatsDecrease,
-          onPressed: _seats > 1 ? () => _changed(() => _seats--) : null,
+          onPressed: _seats > 1 ? () => _changed(() => _stepperSeats--) : null,
           icon: const Icon(Icons.remove_circle_outline_rounded),
         ),
         Text(
@@ -400,8 +428,45 @@ class _IntercityBookingScreenState extends State<IntercityBookingScreen> {
         IconButton(
           tooltip: l10n.icSeatsIncrease,
           onPressed:
-              _seats < _maxSeats ? () => _changed(() => _seats++) : null,
+              _seats < _maxSeats ? () => _changed(() => _stepperSeats++) : null,
           icon: const Icon(Icons.add_circle_outline_rounded),
+        ),
+      ],
+    );
+  }
+
+  void _toggleSeat(String code) {
+    if (_chosen.contains(code)) {
+      _changed(() => _chosen.remove(code));
+      return;
+    }
+    if (_chosen.length >= widget.settings.maxSeatsPerBooking) return;
+    _changed(() => _chosen.add(code));
+  }
+
+  Widget _seatMap(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.icSeatMapTitle,
+          style: const TextStyle(fontSize: kFontBody, fontWeight: FontWeight.w700, color: agText),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          _chosen.isEmpty ? l10n.icSeatMapHint : l10n.icSeatsChosen(intercitySeatList(l10n, _chosen.toList())),
+          key: const ValueKey('intercity_seats_chosen'),
+          style: const TextStyle(fontSize: kFontCaption, color: agSubtle),
+        ),
+        const SizedBox(height: kSpace4),
+        IntercitySeatMap(
+          offered: _trip.offeredSeats,
+          taken: _trip.takenSeats,
+          selected: _chosen,
+          frontSurcharge: _trip.frontSeatSurcharge,
+          enabled: !_submitting,
+          onToggle: _toggleSeat,
         ),
       ],
     );
@@ -497,6 +562,24 @@ class _IntercityBookingScreenState extends State<IntercityBookingScreen> {
             const SizedBox(height: kSpace1),
             if (quote.fit.blocksBooking) _fitWarning(context, quote.fit),
           ],
+          if (_frontSurcharge > 0 && !_needsQuote) ...[
+            Row(
+              key: const ValueKey('intercity_front_surcharge'),
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.icFrontSurchargeLine,
+                    style: const TextStyle(fontSize: kFontCaption, color: agSubtle),
+                  ),
+                ),
+                Text(
+                  '+${Formatters.formatPrice(_frontSurcharge)}',
+                  style: const TextStyle(fontSize: kFontCaption, color: agText, fontWeight: FontWeight.w700),
+                ),
+              ],
+            ),
+            const SizedBox(height: kSpace1),
+          ],
           Row(
             children: [
               Expanded(
@@ -518,7 +601,7 @@ class _IntercityBookingScreenState extends State<IntercityBookingScreen> {
           ),
           const SizedBox(height: kSpace3),
           AppButton(
-            label: l10n.icConfirm,
+            label: _usesSeatMap && _chosen.isEmpty ? l10n.icSeatPickFirst : l10n.icConfirm,
             isLoading: _submitting,
             isEnabled: _canSubmit,
             onPressed: _canSubmit ? _submit : null,
@@ -582,14 +665,18 @@ class _IntercityBookingScreenState extends State<IntercityBookingScreen> {
       );
     }
     final total = _total;
-    return Text(
-      total == null ? '—' : Formatters.formatPrice(total),
+    const style = TextStyle(
+      fontSize: kFontH2,
+      fontWeight: FontWeight.w800,
+      color: agText,
+    );
+    if (total == null || (_usesSeatMap && _chosen.isEmpty)) {
+      return const Text('—', key: ValueKey('intercity_total'), style: style);
+    }
+    // Joy qo'shilganda narx sanab o'sadi — tanlov "sezilib" turadi.
+    return KeyedSubtree(
       key: const ValueKey('intercity_total'),
-      style: const TextStyle(
-        fontSize: kFontH2,
-        fontWeight: FontWeight.w800,
-        color: agText,
-      ),
+      child: AnimatedPrice(amount: total, style: style),
     );
   }
 }

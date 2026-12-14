@@ -96,6 +96,7 @@ class _Repo extends IntercityRepository {
     required String tripId,
     required String kind,
     int? seats,
+    List<String> seatCodes = const [],
     required IntercityPlace pickup,
     required IntercityPlace dropoff,
   }) async =>
@@ -106,6 +107,7 @@ class _Repo extends IntercityRepository {
     required String tripId,
     required String kind,
     int? seats,
+    List<String> seatCodes = const [],
     required IntercityPlace pickup,
     required IntercityPlace dropoff,
   }) async =>
@@ -116,6 +118,7 @@ class _Repo extends IntercityRepository {
     required String routeId,
     required DateTime departureAt,
     int? seatsTotal,
+    List<String> offeredSeats = const [],
     required String tripClass,
     List<String> originDistrictIds = const [],
     List<String> destinationDistrictIds = const [],

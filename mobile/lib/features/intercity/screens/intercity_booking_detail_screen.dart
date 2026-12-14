@@ -7,6 +7,7 @@ import 'package:angren_taxi/features/intercity/intercity_messages.dart';
 import 'package:angren_taxi/features/intercity/intercity_realtime.dart';
 import 'package:angren_taxi/features/intercity/models/intercity_models.dart';
 import 'package:angren_taxi/features/intercity/widgets/intercity_price_breakdown.dart';
+import 'package:angren_taxi/features/intercity/widgets/intercity_seat_map.dart' show intercitySeatList;
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/utils/formatters.dart';
@@ -230,7 +231,9 @@ class _IntercityBookingDetailScreenState
           label: _booking.isWholeCar ? l10n.icKindWholeCar : l10n.icKindSeat,
           value: _booking.isWholeCar
               ? ''
-              : l10n.icSeatsBooked(_booking.seats ?? 1),
+              : _booking.seatCodes.isNotEmpty
+                  ? intercitySeatList(l10n, _booking.seatCodes)
+                  : l10n.icSeatsBooked(_booking.seats ?? 1),
         ),
         const SizedBox(height: kSpace2),
         if (_booking.pickupAddress != null)

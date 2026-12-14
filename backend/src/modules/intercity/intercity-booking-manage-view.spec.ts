@@ -22,6 +22,7 @@ describe('toIntercityBookingManageView', () => {
     expect(toIntercityBookingManageView(order())).toEqual({
       orderId: 'order-1',
       passenger: { name: 'Jasur Rahimov', phone: '+998901234567' },
+      seatCodes: [],
       seats: 2,
       bookingKind: 'seat',
       status: 'scheduled',

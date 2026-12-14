@@ -7,6 +7,8 @@ import {
   toRoutePayload,
   validateIntercitySettings,
   validatePointForm,
+  parseBetaPhones,
+  isValidBetaPhone,
   validateRouteForm,
   validateZoneForm,
   presetZonesToCreate,
@@ -23,6 +25,7 @@ const VALID: IntercityRouteForm = {
   comfortSeatPrice: 30000,
   comfortWholeCarPrice: 120000,
   seatsDefault: 4,
+  frontSeatSurcharge: 5000,
 };
 
 describe('validateRouteForm', () => {
@@ -112,6 +115,9 @@ describe('validateIntercitySettings', () => {
     intercityMinLeadMinutes: 30,
     intercityMaxAheadDays: 7,
     intercityMaxDetourMinutes: 15,
+    intercityAbuseLimit: 2,
+    intercityAbuseWindowDays: 30,
+    intercityBetaPhones: ['+998901234567'],
   };
 
   it('standart qiymatlar to‘g‘ri', () => {
@@ -152,6 +158,21 @@ describe('formatlash', () => {
     expect(update).not.toHaveProperty('originPointId');
     expect(update).not.toHaveProperty('destinationPointId');
     expect(update).toMatchObject({ seatPrice: 25000, comfortSeatPrice: 30000 });
+  });
+});
+
+describe('058: old oʻrindiq ustamasi, cheklov, yopiq sinov', () => {
+  it('ustama 0 yoki musbat butun son', () => {
+    expect(validateRouteForm({ ...VALID, frontSeatSurcharge: 0 })).toEqual({});
+    expect(validateRouteForm({ ...VALID, frontSeatSurcharge: -1 }).frontSeatSurcharge).toBeDefined();
+    expect(validateRouteForm({ ...VALID, frontSeatSurcharge: 100.5 }).frontSeatSurcharge).toBeDefined();
+  });
+
+  it('raqamlar roʻyxati: qator/vergul bilan, notoʻgʻrisi rad etiladi', () => {
+    expect(parseBetaPhones('+998 90 123 45 67\n 93 765 43 21 ,\n\n')).toEqual(['+998 90 123 45 67', '93 765 43 21']);
+    expect(isValidBetaPhone('+998 90 123-45-67')).toBe(true);
+    expect(isValidBetaPhone('901234567')).toBe(true);
+    expect(isValidBetaPhone('12345')).toBe(false);
   });
 });
 

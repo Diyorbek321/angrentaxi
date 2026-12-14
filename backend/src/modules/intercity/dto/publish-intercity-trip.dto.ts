@@ -1,5 +1,19 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { ArrayMaxSize, IsArray, IsDateString, IsEnum, IsInt, IsOptional, IsUUID, Max, Min } from 'class-validator';
+import {
+  ArrayMaxSize,
+  ArrayMinSize,
+  ArrayUnique,
+  IsArray,
+  IsDateString,
+  IsEnum,
+  IsIn,
+  IsInt,
+  IsOptional,
+  IsUUID,
+  Max,
+  Min,
+} from 'class-validator';
+import { SEAT_CODES } from '../intercity-seats';
 import { IntercityTripClass } from '../../../database/entities/intercity-trip.entity';
 
 /** `POST /intercity/trips` — haydovchi qatnov e'lon qiladi. */
@@ -20,6 +34,20 @@ export class PublishIntercityTripDto {
   @Min(1)
   @Max(8)
   seatsTotal?: number;
+
+  /**
+   * Aniq taklif qilinadigan joylar (058): F, BL, BM, BR. Berilsa
+   * `seatsTotal` e'tiborga olinmaydi (= uzunligi). Masalan, oilasi bilan
+   * ketayotgan haydovchi faqat orqa joylarni taklif qiladi.
+   */
+  @ApiPropertyOptional({ type: [String], example: ['BL', 'BM', 'BR'], enum: SEAT_CODES })
+  @IsOptional()
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayMaxSize(SEAT_CODES.length)
+  @ArrayUnique()
+  @IsIn(SEAT_CODES, { each: true })
+  offeredSeats?: string[];
 
   @ApiProperty({ enum: IntercityTripClass, example: IntercityTripClass.START })
   @IsEnum(IntercityTripClass)

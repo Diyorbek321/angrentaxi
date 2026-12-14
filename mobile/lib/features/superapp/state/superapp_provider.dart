@@ -2,6 +2,7 @@ import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
 import 'package:angren_taxi/core/payments/payment_service.dart' show OnlinePaymentProviderWire, preferredOnlineProvider;
+import 'package:angren_taxi/features/intercity/data/intercity_repository.dart';
 import 'package:angren_taxi/features/intercity/models/intercity_models.dart';
 import 'package:angren_taxi/features/superapp/models/cart_item.dart';
 import 'package:angren_taxi/features/superapp/models/wallet_debt.dart';
@@ -268,7 +269,8 @@ class SuperappProvider extends ChangeNotifier {
       }
       _maxCashVendorOrder =
           (payload['maxCashVendorOrder'] as num?)?.toDouble() ?? _maxCashVendorOrder;
-      _intercity = IntercityPublicSettings.fromJson(payload);
+      _intercity = await IntercityRepository(apiClient: _apiClient)
+          .withBetaAccess(IntercityPublicSettings.fromJson(payload));
       _publicSettings = PublicSettings.fromJson(payload);
       _cardPaymentsAvailable = (payload['cardPaymentsAvailable'] as bool?) ?? false;
       _cardPaymentProviders = [

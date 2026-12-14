@@ -1586,6 +1586,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get icBooked => 'Место забронировано';
 
   @override
+  String get icBookingRestricted =>
+      'Вы часто поздно отменяли бронь или не приходили — бронирование временно закрыто. Напишите в поддержку';
+
+  @override
   String get icCallDriver => 'Позвонить водителю';
 
   @override
@@ -1836,6 +1840,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get icFrom => 'Откуда';
 
   @override
+  String get icFrontSurchargeLine => 'Доплата за переднее место';
+
+  @override
   String icInsideArea(String place) {
     return 'В пределах: $place';
   }
@@ -1870,6 +1877,18 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get icNoTripsTitle => 'На этот день рейсов нет';
+
+  @override
+  String icOfferedSeatsCount(int count) {
+    return 'В продаже мест: $count';
+  }
+
+  @override
+  String get icOfferedSeatsHint =>
+      'Например, если рядом с вами едет кто-то из семьи, отключите переднее место';
+
+  @override
+  String get icOfferedSeatsTitle => 'Какие места продаёте?';
 
   @override
   String icOutsideArea(String place) {
@@ -2261,13 +2280,68 @@ class AppLocalizationsRu extends AppLocalizations {
   String get icSearchTitle => 'Межгород';
 
   @override
+  String get icSeatBackLeft => 'Сзади слева';
+
+  @override
+  String get icSeatBackMiddle => 'Сзади посередине';
+
+  @override
+  String get icSeatBackRight => 'Сзади справа';
+
+  @override
+  String get icSeatDriver => 'Водитель';
+
+  @override
+  String get icSeatFree => 'Свободно';
+
+  @override
+  String get icSeatFront => 'Переднее место';
+
+  @override
+  String get icSeatMapHint => 'Нажмите на одно или несколько мест';
+
+  @override
+  String get icSeatMapTitle => 'Выберите место';
+
+  @override
+  String get icSeatNotOffered => 'Не продаётся';
+
+  @override
+  String get icSeatPickFirst => 'Сначала выберите место';
+
+  @override
   String icSeatPrice(String price) {
     return '1 место — $price';
   }
 
   @override
+  String get icSeatSelected => 'Выбрано';
+
+  @override
+  String icSeatSemantic(String seat, String state) {
+    return '$seat, $state';
+  }
+
+  @override
+  String icSeatSurcharge(String amount) {
+    return '+$amount';
+  }
+
+  @override
+  String get icSeatTaken => 'Занято';
+
+  @override
+  String get icSeatTakenRefresh =>
+      'Это место только что занял другой пассажир — схема обновлена';
+
+  @override
   String icSeatsBooked(int count) {
     return 'Мест: $count';
+  }
+
+  @override
+  String icSeatsChosen(String seats) {
+    return 'Места: $seats';
   }
 
   @override

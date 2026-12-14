@@ -538,5 +538,57 @@
   "icReqAcceptSlotPassed": "Tanlangan vaqt o'tib ketdi — kechroq vaqtni tanlang",
   "icReqAcceptNoRoom": "Joy yetmaydi",
   "icReqAcceptNoRoomHint": "Bu oraliqdagi qatnovingizda joy yetmaydi, shuning uchun so'rovni qabul qilib bo'lmaydi.",
-  "icReqAcceptOverlap": "Bu oraliq boshqa qatnovingiz bilan to'qnashadi (orada kamida 3 soat bo'lishi kerak)"
+  "icReqAcceptOverlap": "Bu oraliq boshqa qatnovingiz bilan to'qnashadi (orada kamida 3 soat bo'lishi kerak)",
+  "icSeatMapTitle": "O'rindiqni tanlang",
+  "icSeatMapHint": "Bir yoki bir nechta joyni bosing",
+  "icSeatDriver": "Haydovchi",
+  "icSeatFront": "Old o'rindiq",
+  "icSeatBackLeft": "Orqa chap",
+  "icSeatBackMiddle": "Orqa o'rta",
+  "icSeatBackRight": "Orqa o'ng",
+  "icSeatFree": "Bo'sh",
+  "icSeatSelected": "Tanlangan",
+  "icSeatTaken": "Band",
+  "icSeatNotOffered": "Sotilmaydi",
+  "icSeatSurcharge": "+{amount}",
+  "@icSeatSurcharge": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "icSeatSemantic": "{seat}, {state}",
+  "@icSeatSemantic": {
+    "placeholders": {
+      "seat": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "icSeatsChosen": "Joylar: {seats}",
+  "@icSeatsChosen": {
+    "placeholders": {
+      "seats": {
+        "type": "String"
+      }
+    }
+  },
+  "icSeatPickFirst": "Avval o'rindiq tanlang",
+  "icFrontSurchargeLine": "Old o'rindiq ustamasi",
+  "icSeatTakenRefresh": "Bu joyni hozirgina boshqa yo'lovchi oldi — sxema yangilandi",
+  "icBookingRestricted": "Ko'p marta kech bekor qilgansiz yoki kelmagansiz — band vaqtincha yopiq. Qo'llab-quvvatlash xizmatiga yozing",
+  "icOfferedSeatsTitle": "Qaysi joylarni sotasiz?",
+  "icOfferedSeatsHint": "Masalan, yoningizga oilangizdan kimdir o'tirsa, old o'rindiqni o'chiring",
+  "icOfferedSeatsCount": "{count} ta joy sotuvda",
+  "@icOfferedSeatsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

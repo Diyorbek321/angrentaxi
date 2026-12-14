@@ -66,6 +66,8 @@ function build(
     intercityTrip: tripRow(),
   };
   const orderRepository = {
+    // 058: o'rindiq kodlari / cheklov hisobi — bo'sh.
+    query: jest.fn(async () => [] as unknown[]),
     findOne: jest.fn(async () => bookingOrder),
     findAndCount: jest.fn(async () => [[bookingOrder], 1]),
     find: jest.fn(async () => [
@@ -94,7 +96,13 @@ function build(
     release: updated([{ id: 'trip-1', seats_taken: 0, seats_total: 4, status: 'open' }]),
   };
   const manager = {
-    query: jest.fn(async (sql: string) => {
+    query: jest.fn(async (sql: string, params?: unknown[]) => {
+      // 058: aniq o'rindiqlar — band joylar bo'sh, yozish muvaffaqiyatli.
+      if (sql.includes('FROM "intercity_seat_claims"')) return [];
+      if (sql.includes('INSERT INTO "intercity_seat_claims"')) {
+        return (params?.[2] as string[]).map((code) => ({ seat_code: code }));
+      }
+      if (sql.includes('DELETE FROM "intercity_seat_claims"')) return [];
       if (sql.includes('pg_advisory_xact_lock')) return answers.advisory;
       if (sql.includes('FOR UPDATE')) return [];
       if (sql.includes('SELECT "id" FROM "orders"')) return answers.existing;
@@ -410,6 +418,7 @@ describe('IntercityBookingsService — shahar ichiga davom', () => {
       tripId: 'trip-1',
       kind: IntercityBookingKind.SEAT,
       seats: 2,
+      seatCodes: null,
       basePrice: 50_000,
       extensions: [{ side: 'dropoff', pointName: 'Rohat krugi', km: 12.4, pricePerKm: 2000, fare: 25_000, estimated: false }],
       total: 75_000,
@@ -518,3 +527,85 @@ describe('IntercityBookingsService — tumanlar va aylanma', () => {
   });
 });
 
+
+describe('IntercityBookingsService — aniq o\'rindiqlar (058)', () => {
+  const internals = (service: unknown) =>
+    service as { settings: { getIntercitySettings: jest.Mock } };
+
+  it("tanlangan joylar yoziladi; old joy uchun ustama narxga qo'shiladi", async () => {
+    const { service, manager } = build({ trip: { frontSeatSurcharge: 5000, offeredSeats: ['F', 'BL', 'BM', 'BR'] } });
+    const view = await service.book('pax-1', 'trip-1', dto({ seats: undefined, seatCodes: ['BL', 'F'] }), NOW);
+
+    const calls = sqlCalls(manager);
+    const insert = calls.find((call) => call.sql.includes('INSERT INTO "orders"'));
+    // 2 × 25 000 + 5 000 old joy ustamasi.
+    expect(insert?.params).toEqual(expect.arrayContaining([55000]));
+    const claim = calls.find((call) => call.sql.includes('INSERT INTO "intercity_seat_claims"'));
+    expect(claim?.params).toEqual(['trip-1', 'order-1', ['F', 'BL']]);
+    expect(view).toMatchObject({ orderId: 'order-1', seats: 2 });
+  });
+
+  it("tanlovsiz (eski ilova) — orqa joylar beriladi, ustamasiz", async () => {
+    const { service, manager } = build({ trip: { frontSeatSurcharge: 5000, offeredSeats: ['F', 'BL', 'BM', 'BR'] } });
+    await service.book('pax-1', 'trip-1', dto(), NOW);
+    const calls = sqlCalls(manager);
+    expect(calls.find((call) => call.sql.includes('INSERT INTO "intercity_seat_claims"'))?.params).toEqual([
+      'trip-1',
+      'order-1',
+      ['BL', 'BR'],
+    ]);
+    expect(calls.find((call) => call.sql.includes('INSERT INTO "orders"'))?.params).toEqual(expect.arrayContaining([50000]));
+  });
+
+  it("taklif qilinmagan joy — 400, bazaga yozilmaydi", async () => {
+    const { service, dataSource } = build({ trip: { offeredSeats: ['BL', 'BM', 'BR'] } });
+    await expect(
+      service.book('pax-1', 'trip-1', dto({ seats: undefined, seatCodes: ['F'] }), NOW),
+    ).rejects.toMatchObject({ response: { code: 'INTERCITY_BOOKING_INVALID' } });
+    expect(dataSource.transaction).not.toHaveBeenCalled();
+  });
+
+  it("joyni boshqa yo'lovchi hozirgina olgan — 409 INTERCITY_SEAT_TAKEN", async () => {
+    const { service, manager } = build();
+    const original = manager.query.getMockImplementation() as (sql: string, params?: unknown[]) => Promise<unknown>;
+    manager.query.mockImplementation(async (sql: string, params?: unknown[]) =>
+      sql.includes('INSERT INTO "intercity_seat_claims"') ? [] : original(sql, params),
+    );
+    await expect(
+      service.book('pax-1', 'trip-1', dto({ seats: undefined, seatCodes: ['BL'] }), NOW),
+    ).rejects.toMatchObject({ response: { code: 'INTERCITY_SEAT_TAKEN' } });
+  });
+
+  it("bekor qilinganda joylar bo'shatiladi", async () => {
+    const { service, manager } = build();
+    await service.cancel('pax-1', 'order-1', NOW);
+    expect(sqlCalls(manager).find((call) => call.sql.includes('DELETE FROM "intercity_seat_claims"'))?.params).toEqual([
+      'order-1',
+    ]);
+  });
+
+  it("oxirgi 30 kunda 2 marta kech bekor/kelmagan — band yopiq (409)", async () => {
+    const { service, orderRepository, dataSource } = build();
+    const settings = internals(service).settings;
+    const base = await settings.getIntercitySettings();
+    settings.getIntercitySettings.mockResolvedValue({ ...base, intercityAbuseLimit: 2, intercityAbuseWindowDays: 30 });
+    orderRepository.query.mockResolvedValueOnce([{ count: '2' }]);
+
+    await expect(service.book('pax-1', 'trip-1', dto(), NOW)).rejects.toMatchObject({
+      response: { code: 'INTERCITY_BOOKING_RESTRICTED', details: { count: 2, limit: 2, windowDays: 30 } },
+    });
+    expect(dataSource.transaction).not.toHaveBeenCalled();
+    const [sql, params] = orderRepository.query.mock.calls[0] as unknown as [string, unknown[]];
+    expect(sql).toContain('"fraud_signals"');
+    expect(params).toEqual(['pax-1', new Date(NOW.getTime() - 30 * 86_400_000), ['intercity_late_cancel', 'intercity_no_show']]);
+  });
+
+  it("cheklov 0 — tekshirilmaydi", async () => {
+    const { service, orderRepository } = build();
+    const settings = internals(service).settings;
+    const base = await settings.getIntercitySettings();
+    settings.getIntercitySettings.mockResolvedValue({ ...base, intercityAbuseLimit: 0, intercityAbuseWindowDays: 30 });
+    await service.book('pax-1', 'trip-1', dto(), NOW);
+    expect((orderRepository.query.mock.calls as unknown[][]).some((call) => String(call[0]).includes('"fraud_signals"'))).toBe(false);
+  });
+});

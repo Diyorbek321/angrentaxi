@@ -40,6 +40,17 @@ export class CreateIntercityRouteDto {
   @Max(MAX_PRICE)
   wholeCarPrice: number;
 
+  /**
+   * Old o'rindiq (haydovchi yonida) uchun qo'shimcha haq (058). Faqat
+   * yo'lovchi old joyni o'zi tanlaganda olinadi; 0 — ustama yo'q.
+   */
+  @ApiPropertyOptional({ example: 5000, default: 0, description: "Old o'rindiq ustamasi, so'm (0 — yo'q)" })
+  @IsOptional()
+  @IsNumber({ maxDecimalPlaces: 0 })
+  @Min(0)
+  @Max(MAX_PRICE)
+  frontSeatSurcharge?: number;
+
   @ApiPropertyOptional({ example: 30000, nullable: true, description: "Comfort o'rindiq; null — Comfort yo'q" })
   @IsOptional()
   @ValidateIf((_dto, value) => value !== null)

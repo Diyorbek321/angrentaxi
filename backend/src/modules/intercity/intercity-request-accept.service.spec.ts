@@ -50,6 +50,8 @@ const tripRow = (overrides: Record<string, unknown> = {}) => ({
   tripClass: IntercityTripClass.START,
   departureAt: at(90),
   status: IntercityTripStatus.OPEN,
+  seatsTotal: 4,
+  offeredSeats: ['F', 'BL', 'BM', 'BR'],
   ...overrides,
 });
 
@@ -83,6 +85,12 @@ function build(
       }
       if (sql.includes('INSERT INTO "orders"')) return [{ id: 'order-1' }];
       if (sql.includes('UPDATE "intercity_requests"')) return updated([{ id: 'req-1' }]);
+      // 058: aniq o'rindiqlar — band joylar bo'sh, yozish muvaffaqiyatli.
+      if (sql.includes('FROM "intercity_seat_claims"')) return [];
+      if (sql.includes('INSERT INTO "intercity_seat_claims"')) {
+        return (params?.[2] as string[]).map((code) => ({ seat_code: code }));
+      }
+      if (sql.includes('DELETE FROM "intercity_seat_claims"')) return [];
       throw new Error(`unexpected SQL: ${sql}`);
     }),
     create: jest.fn((_entity: unknown, row: Record<string, unknown>) => row),

@@ -3,6 +3,7 @@ import 'package:angren_taxi/features/intercity/data/intercity_repository.dart';
 import 'package:angren_taxi/features/intercity/intercity_driver_policy.dart';
 import 'package:angren_taxi/features/intercity/intercity_messages.dart';
 import 'package:angren_taxi/features/intercity/models/intercity_models.dart';
+import 'package:angren_taxi/features/intercity/widgets/intercity_seat_map.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/utils/formatters.dart';
 import 'package:angren_taxi/shared/widgets/app_button.dart';
@@ -48,7 +49,8 @@ class _IntercityPublishScreenState extends State<IntercityPublishScreen> {
   Object? _loadError;
   IntercityRoute? _route;
   DateTime? _departure;
-  int _seats = 4;
+  /// Sotuvdagi joylar (058): standart — yo'nalish sig'imicha, o'rta joy oxirgi.
+  Set<String> _offered = {...IntercitySeat.all};
   String _class = IntercityTripClass.start;
   String? _error;
   bool _busy = false;
@@ -84,12 +86,29 @@ class _IntercityPublishScreenState extends State<IntercityPublishScreen> {
 
   void _selectRoute(IntercityRoute route) {
     _route = route;
-    _seats = route.seatsDefault;
+    _offered = _defaultOffer(route.seatsDefault);
     if (!route.hasComfort) _class = IntercityTripClass.start;
     // Tumanlar nuqtaga tegishli — yo'nalish almashsa eski tanlov ma'nosiz.
     _originDistricts = {};
     _destinationDistricts = {};
     _error = null;
+  }
+
+  /// Server `offeredSeatsFor` bilan bir xil tartib: F, BL, BR, BM.
+  static Set<String> _defaultOffer(int count) => {
+        ...const [IntercitySeat.front, IntercitySeat.backLeft, IntercitySeat.backRight, IntercitySeat.backMiddle]
+            .take(count.clamp(1, IntercitySeat.all.length)),
+      };
+
+  void _toggleOffered(String code) {
+    setState(() {
+      if (_offered.contains(code)) {
+        // Kamida bitta joy sotuvda qolishi kerak.
+        if (_offered.length > 1) _offered.remove(code);
+      } else {
+        _offered.add(code);
+      }
+    });
   }
 
   Future<void> _pickDeparture() async {
@@ -161,7 +180,8 @@ class _IntercityPublishScreenState extends State<IntercityPublishScreen> {
       await _repo.publishTrip(
         routeId: route.id,
         departureAt: _departure!,
-        seatsTotal: _seats,
+        seatsTotal: _offered.length,
+        offeredSeats: IntercitySeat.sort(_offered),
         tripClass: _class,
         originDistrictIds: _originDistricts.toList(),
         destinationDistrictIds: _destinationDistricts.toList(),
@@ -240,12 +260,25 @@ class _IntercityPublishScreenState extends State<IntercityPublishScreen> {
           ),
         ),
         const SizedBox(height: kSpace5),
-        _Label(l10n.icDrvSeats),
-        _SeatsStepper(
-          value: _seats,
-          max: route.seatsDefault,
+        _Label(l10n.icOfferedSeatsTitle),
+        Text(
+          l10n.icOfferedSeatsHint,
+          style: const TextStyle(fontSize: kFontCaption, color: kInkMuted),
+        ),
+        const SizedBox(height: kSpace4),
+        IntercitySeatMap(
+          offered: IntercitySeat.all,
+          selected: _offered,
           enabled: !_busy,
-          onChanged: (v) => setState(() => _seats = v),
+          onToggle: _toggleOffered,
+        ),
+        const SizedBox(height: kSpace2),
+        Center(
+          child: Text(
+            l10n.icOfferedSeatsCount(_offered.length),
+            key: const ValueKey('ic_publish_offered_count'),
+            style: const TextStyle(fontSize: kFontLabel, fontWeight: FontWeight.w700, color: kInk),
+          ),
         ),
         const SizedBox(height: kSpace5),
         _Label(l10n.icDrvClass),
@@ -390,54 +423,4 @@ class _Label extends StatelessWidget {
           ),
         ),
       );
-}
-
-/// Katta (haydovchi) tugmali joylar hisoblagichi: 1..[max].
-class _SeatsStepper extends StatelessWidget {
-  const _SeatsStepper({
-    required this.value,
-    required this.max,
-    required this.enabled,
-    required this.onChanged,
-  });
-
-  final int value;
-  final int max;
-  final bool enabled;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    Widget button(Key key, IconData icon, String tooltip, int? next) =>
-        SizedBox(
-          width: kControlHeightDriver,
-          height: kControlHeightDriver,
-          child: IconButton.outlined(
-            key: key,
-            tooltip: tooltip,
-            onPressed: enabled && next != null ? () => onChanged(next) : null,
-            icon: Icon(icon),
-          ),
-        );
-    return Row(
-      children: [
-        button(const ValueKey('ic_publish_seats_dec'), Icons.remove_rounded,
-            l10n.icSeatsDecrease, value > 1 ? value - 1 : null),
-        Expanded(
-          child: Text(
-            '$value',
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: kFontH2,
-              fontWeight: FontWeight.w800,
-              color: kInk,
-            ),
-          ),
-        ),
-        button(const ValueKey('ic_publish_seats_inc'), Icons.add_rounded,
-            l10n.icSeatsIncrease, value < max ? value + 1 : null),
-      ],
-    );
-  }
 }

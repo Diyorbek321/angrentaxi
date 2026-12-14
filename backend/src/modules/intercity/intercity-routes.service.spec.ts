@@ -269,6 +269,7 @@ describe('IntercityRoutesService', () => {
         wholeCarPrice: 100000,
         comfort: { seatPrice: 30000, wholeCarPrice: 120000 },
         seatsDefault: 4,
+        frontSeatSurcharge: 0,
       });
     });
   });

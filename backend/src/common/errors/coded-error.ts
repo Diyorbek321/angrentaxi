@@ -72,6 +72,13 @@ export const ERROR_CODES = {
   intercityBookingInvalid: 'INTERCITY_BOOKING_INVALID',
   /** Joy qolmagan / butun mashina olingan / qatnov yopilgan — 409. */
   intercitySeatsUnavailable: 'INTERCITY_SEATS_UNAVAILABLE',
+  /** Tanlangan aniq o'rindiq hozirgina boshqa yo'lovchiga ketdi — 409 (058). */
+  intercitySeatTaken: 'INTERCITY_SEAT_TAKEN',
+  /**
+   * Yo'lovchi oxirgi kunlarda ko'p kech bekor qilgan / kelmagan — band
+   * vaqtincha yopiq (naqd pilot himoyasi, 058). 409, `details.count/limit/windowDays`.
+   */
+  intercityBookingRestricted: 'INTERCITY_BOOKING_RESTRICTED',
   /** Yo'lovchining shu qatnovda faol bandi bor — 409. */
   intercityAlreadyBooked: 'INTERCITY_ALREADY_BOOKED',
   intercityBookingNotFound: 'INTERCITY_BOOKING_NOT_FOUND',

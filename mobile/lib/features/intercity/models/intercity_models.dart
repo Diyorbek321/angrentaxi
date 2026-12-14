@@ -55,6 +55,27 @@ List<String> upcomingTashkentDays(DateTime now, {int count = 7}) => [
         tashkentDateKey(now.toUtc().add(Duration(days: i))),
     ];
 
+/// O'rindiq kodlari (backend `intercity-seats.ts`, migr 058). Sedan, chap rul:
+///
+///     [rul] [ F ]          F — old, haydovchi yonida (ustamali bo'lishi mumkin)
+///     [BL] [BM] [BR]       orqa chap / o'rta / o'ng
+abstract final class IntercitySeat {
+  static const front = 'F';
+  static const backLeft = 'BL';
+  static const backMiddle = 'BM';
+  static const backRight = 'BR';
+  static const all = [front, backLeft, backMiddle, backRight];
+
+  /// Mashinadagi tartib (F, BL, BM, BR) — noma'lum kodlar tashlanadi.
+  static List<String> sort(Iterable<String> codes) {
+    final set = codes.toSet();
+    return [for (final code in all) if (set.contains(code)) code];
+  }
+}
+
+List<String> _seatCodes(dynamic raw) =>
+    raw is List ? IntercitySeat.sort(raw.map((e) => '$e')) : const [];
+
 double _num(dynamic v) => v is num ? v.toDouble() : double.tryParse('$v') ?? 0;
 int _int(dynamic v) => v is num ? v.toInt() : int.tryParse('$v') ?? 0;
 String? _str(dynamic v) {
@@ -267,7 +288,10 @@ class IntercityTrip extends Equatable {
     this.originDistricts = const [],
     this.destinationDistricts = const [],
     this.fit,
-  });
+    List<String>? offeredSeats,
+    this.takenSeats = const [],
+    this.frontSeatSurcharge = 0,
+  }) : offeredSeats = offeredSeats ?? const [];
 
   factory IntercityTrip.fromJson(Map<String, dynamic> json) {
     final route = json['route'] is Map
@@ -300,6 +324,9 @@ class IntercityTrip extends Equatable {
       originDistricts: intercityDistrictsFromJson(zones['origin']),
       destinationDistricts: intercityDistrictsFromJson(zones['destination']),
       fit: IntercityTripFit.fromJson(json['fit']),
+      offeredSeats: _seatCodes(json['offeredSeats']),
+      takenSeats: _seatCodes(json['takenSeats']),
+      frontSeatSurcharge: _num(json['frontSeatSurcharge']),
     );
   }
 
@@ -328,6 +355,28 @@ class IntercityTrip extends Equatable {
   /// Faqat yo'lovchi manzili bilan qidirilganda.
   final IntercityTripFit? fit;
 
+  /// Haydovchi taklif qilgan joylar (058). Eski server bermasa — bo'sh;
+  /// unda [hasSeatMap] false va ilova eski "soni" tanlovini ko'rsatadi.
+  final List<String> offeredSeats;
+
+  /// Band joylar.
+  final List<String> takenSeats;
+
+  /// Old o'rindiq tanlansa qo'shiladigan haq, so'm (0 — yo'q).
+  final double frontSeatSurcharge;
+
+  bool get hasSeatMap => offeredSeats.isNotEmpty;
+
+  /// Tanlash mumkin bo'lgan joylar.
+  List<String> get freeSeats =>
+      [for (final code in offeredSeats) if (!takenSeats.contains(code)) code];
+
+  /// Tanlangan joylar narxi — server formulasi bilan bir xil
+  /// (`seatBookingPrice`): joylar × narx + old joy ustamasi.
+  double priceForSeats(Iterable<String> codes) =>
+      seatPrice * codes.length +
+      (codes.contains(IntercitySeat.front) ? frontSeatSurcharge : 0);
+
   bool get isComfort => tripClass == IntercityTripClass.comfort;
 
   /// Band qilingan joylar. Server `seatsTaken` ni ommaviy ko'rinishda
@@ -338,7 +387,7 @@ class IntercityTrip extends Equatable {
 
   @override
   List<Object?> get props =>
-      [id, status, seatsLeft, wholeCarAvailable, wholeCarBooked, departureAt, cancelReason, fit];
+      [id, status, seatsLeft, wholeCarAvailable, wholeCarBooked, departureAt, cancelReason, fit, offeredSeats, takenSeats, frontSeatSurcharge];
 }
 
 /// Yo'lovchi bandi — server tomonda bitta `orders` qatori.
@@ -428,6 +477,7 @@ class IntercityBooking extends Equatable {
     this.driverPhone,
     double? basePrice,
     this.extensions = const [],
+    this.seatCodes = const [],
   }) : basePrice = basePrice ?? price;
 
   factory IntercityBooking.fromJson(Map<String, dynamic> json) {
@@ -448,6 +498,7 @@ class IntercityBooking extends Equatable {
           ? IntercityTrip.fromJson(Map<String, dynamic>.from(trip))
           : null,
       driverPhone: _str(json['driverPhone']),
+      seatCodes: _seatCodes(json['seatCodes']),
     );
   }
 
@@ -455,6 +506,9 @@ class IntercityBooking extends Equatable {
   final String status;
   final String? bookingKind;
   final int? seats;
+
+  /// Yo'lovchining joylari (058); eski bandda bo'sh.
+  final List<String> seatCodes;
   final double price;
   final String paymentMethod;
   final String? pickupAddress;
@@ -509,6 +563,7 @@ class IntercityDriverBooking extends Equatable {
     this.dropoffLat,
     this.dropoffLng,
     this.extensions = const [],
+    this.seatCodes = const [],
   });
 
   factory IntercityDriverBooking.fromJson(Map<String, dynamic> json) {
@@ -529,12 +584,16 @@ class IntercityDriverBooking extends Equatable {
       dropoffLat: _numOrNull(json['dropoffLat']),
       dropoffLng: _numOrNull(json['dropoffLng']),
       extensions: _extensions(json['extensions']),
+      seatCodes: _seatCodes(json['seatCodes']),
     );
   }
 
   final String orderId;
   final String status;
   final int? seats;
+
+  /// Yo'lovchi o'tiradigan joylar (058).
+  final List<String> seatCodes;
   final String? bookingKind;
   final double price;
   final String passengerName;
@@ -596,6 +655,16 @@ class IntercityPublicSettings extends Equatable {
       );
 
   static const disabled = IntercityPublicSettings();
+
+  /// Yopiq sinov (058): umumiy bayroq o'chiq, lekin foydalanuvchi ro'yxatda.
+  IntercityPublicSettings withEnabled(bool value) => IntercityPublicSettings(
+        enabled: value,
+        freeCancelMinutes: freeCancelMinutes,
+        maxSeatsPerBooking: maxSeatsPerBooking,
+        minLeadMinutes: minLeadMinutes,
+        maxAheadDays: maxAheadDays,
+        maxDetourMinutes: maxDetourMinutes,
+      );
 
   final bool enabled;
   final int freeCancelMinutes;

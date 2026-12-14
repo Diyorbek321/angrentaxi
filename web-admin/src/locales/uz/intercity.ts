@@ -1,5 +1,9 @@
 export const intercity = {
   validation: {
+    surchargeRange: '0 yoki musbat butun soʻm',
+    abuseLimitRange: '0–20 (0 — oʻchiq)',
+    abuseWindowRange: '1–365 kun',
+    betaPhones: 'Raqam notoʻgʻri: +998 XX XXX XX XX',
     priceZero: (label: string) => `${label} 0 dan katta boʻlishi kerak`,
     priceInteger: (label: string) => `${label} butun soʻmda kiritiladi`,
     priceMax: (label: string) => `${label} 10 000 000 soʻmdan oshmasin`,
@@ -73,6 +77,14 @@ export const intercity = {
     addPoint: 'Nuqta qoʻshish',
   },
   settings: {
+    abuseLimitLabel: 'Kech bekor qilish / kelmaslik chegarasi',
+    abuseLimitHint: 'Shuncha marta boʻlsa yoʻlovchi vaqtincha band qila olmaydi. 0 — oʻchiq.',
+    abuseWindowLabel: 'Hisoblash davri, kun',
+    abuseWindowHint: 'Oxirgi shuncha kun hisobga olinadi.',
+    betaTitle: 'Yopiq sinov raqamlari',
+    betaHint:
+      'Xizmat oʻchiq boʻlsa ham shu raqamlar ilovada “Shaharlararo”ni koʻradi (yoʻlovchi ham, haydovchi ham). Har qatorga bitta raqam.',
+    betaCount: (n: number) => `${n} ta raqam`,
     freeCancelLabel: 'Bepul bekor qilish, daqiqa',
     freeCancelHint: 'Joʻnashdan shuncha oldingacha yoʻlovchi bandni bepul bekor qiladi.',
     maxSeatsLabel: 'Bitta bandda eng koʻp oʻrindiq',
@@ -122,6 +134,8 @@ export const intercity = {
     comfortPlaceholder: 'Start narxida',
   },
   routeForm: {
+    frontSurcharge: 'Old oʻrindiq ustamasi, soʻm',
+    frontSurchargeHint: 'Yoʻlovchi haydovchi yonidagi joyni oʻzi tanlasa qoʻshiladi. 0 — ustama yoʻq.',
     updated: 'Yoʻnalish yangilandi',
     added: 'Yoʻnalish qoʻshildi',
     saveError: 'Yoʻnalishni saqlashda xatolik',

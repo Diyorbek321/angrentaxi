@@ -515,6 +515,18 @@ export const ERROR_CATALOGUE: readonly ErrorCatalogueEntry[] = [
   { source: "Davom yoqilgan bo'lsa km narxi 0 dan katta bo'lishi kerak", ru: 'При включённом продолжении цена за км должна быть больше 0' },
   { source: "Butun mashinani olib bo'lmaydi — o'rindiqlar allaqachon band", ru: 'Нельзя забронировать весь автомобиль — места уже заняты' },
   { source: "Bu qatnovda yetarli bo'sh joy qolmadi", ru: 'В этом рейсе не осталось достаточно свободных мест' },
+  {
+    source: "Tanlangan o'rindiq hozirgina band qilindi — boshqa joy tanlang",
+    ru: 'Выбранное место только что заняли — выберите другое',
+  },
+  {
+    source: "Tanlangan o'rindiqlar noto'g'ri — joylarni qaytadan tanlang",
+    ru: 'Выбранные места недействительны — выберите места заново',
+  },
+  {
+    source: "So'nggi {0} kunda {1} marta kech bekor qilgansiz yoki kelmagansiz — shaharlararo band vaqtincha yopiq. Yordam uchun qo'llab-quvvatlash xizmatiga yozing",
+    ru: 'За последние {0} дн. вы {1} раз(а) поздно отменили бронь или не пришли — бронирование междугородних поездок временно закрыто. Напишите в поддержку',
+  },
   { source: 'Bu qatnovda sizning bandingiz allaqachon bor', ru: 'У вас уже есть бронь в этом рейсе' },
   { source: 'Band topilmadi', ru: 'Бронь не найдена' },
   { source: "Haydovchi yo'lovchilarni yig'ishni boshlagan — bandni endi ilovadan bekor qilib bo'lmaydi", ru: 'Водитель уже начал сбор пассажиров — бронь нельзя отменить в приложении' },

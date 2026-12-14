@@ -1,6 +1,7 @@
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/intercity/intercity_messages.dart';
 import 'package:angren_taxi/features/intercity/models/intercity_models.dart';
+import 'package:angren_taxi/features/intercity/widgets/intercity_seat_map.dart' show intercitySeatList;
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/utils/formatters.dart';
 import 'package:angren_taxi/shared/widgets/ag_map_fab.dart';
@@ -113,7 +114,9 @@ class IntercityRunPassengerCard extends StatelessWidget {
                   Text(
                     b.isWholeCar
                         ? l10n.icRunWholeCar
-                        : l10n.icRunSeats(b.seats ?? 1),
+                        : b.seatCodes.isNotEmpty
+                            ? intercitySeatList(l10n, b.seatCodes)
+                            : l10n.icRunSeats(b.seats ?? 1),
                     style:
                         const TextStyle(fontSize: kFontLabel, color: kInkMuted),
                   ),

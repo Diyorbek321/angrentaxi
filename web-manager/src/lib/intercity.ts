@@ -141,6 +141,8 @@ export interface IntercityBookingManage {
   orderId: string;
   passenger: { name: string; phone: string | null };
   seats: number | null;
+  /** Aniq joylar (058): F — old, BL/BM/BR — orqa. Eski server bermasa — yoʻq. */
+  seatCodes?: string[];
   bookingKind: IntercityBookingKind | null;
   status: IntercityBookingStatus;
   pickupAddress: string | null;
@@ -164,9 +166,17 @@ export const INTERCITY_BOOKING_STATUS_BADGE: Record<IntercityBookingStatus, Badg
   cancelled: 'muted-danger',
 };
 
-export function bookingKindLabel(booking: Pick<IntercityBookingManage, 'bookingKind' | 'seats'>): string {
-  if (booking.bookingKind === 'whole_car') return t().lib.intercity.wholeCar;
-  return t().lib.intercity.seats(booking.seats ?? 1);
+const SEAT_ORDER = ['F', 'BL', 'BM', 'BR'] as const;
+
+export function bookingKindLabel(
+  booking: Pick<IntercityBookingManage, 'bookingKind' | 'seats'> & { seatCodes?: string[] }
+): string {
+  const l = t().lib.intercity;
+  if (booking.bookingKind === 'whole_car') return l.wholeCar;
+  const codes = SEAT_ORDER.filter((code) => booking.seatCodes?.includes(code));
+  // Dispetcher yoʻlovchiga qoʻngʻiroq qilganda "old oʻrindiq" deb aniq ayta oladi.
+  if (codes.length > 0) return codes.map((code) => l.seatNames[code]).join(', ');
+  return l.seats(booking.seats ?? 1);
 }
 
 /**

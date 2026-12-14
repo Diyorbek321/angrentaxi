@@ -47,6 +47,8 @@ export interface IntercityRouteView {
   wholeCarPrice: number;
   comfort: { seatPrice: number; wholeCarPrice: number } | null;
   seatsDefault: number;
+  /** Old o'rindiq ustamasi, so'm (058). */
+  frontSeatSurcharge: number;
 }
 
 export function toIntercityPointView(point: IntercityPoint, zones: readonly ZoneLike[] = []): IntercityPointView {
@@ -90,5 +92,6 @@ export function toIntercityRouteView(
     wholeCarPrice: route.wholeCarPrice,
     comfort,
     seatsDefault: route.seatsDefault,
+    frontSeatSurcharge: route.frontSeatSurcharge ?? 0,
   };
 }
