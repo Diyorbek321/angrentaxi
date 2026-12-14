@@ -184,12 +184,14 @@ class LocationService {
       return;
     }
 
-    final isAndroid = defaultTargetPlatform == TargetPlatform.android;
     BackgroundNotice? background;
     var minFilter = _clients.first.distanceFilter;
     for (final c in _clients) {
       if (c.distanceFilter < minFilter) minFilter = c.distanceFilter;
-      background ??= isAndroid ? c.background : null;
+      // Android'da — foreground xizmat bildirishnomasi; iOS'da — fonda
+      // yangilanish ruxsati (faqat haydovchi so'raydi: uning Info plist'ida
+      // `UIBackgroundModes: location` bor, yo'lovchida yo'q).
+      background ??= c.background;
     }
 
     final current = _sourceConfig;
@@ -229,6 +231,18 @@ class LocationService {
       return LocationSettings(
         accuracy: LocationAccuracy.high,
         distanceFilter: distanceFilter,
+      );
+    }
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      // Ilova fonga o'tganda ham GPS to'xtamasin — onlayn haydovchi joyini
+      // yuborib tursin. Tepada ko'k belgi chiqadi (iOS talabi, yashirilmaydi).
+      return AppleSettings(
+        accuracy: LocationAccuracy.bestForNavigation,
+        distanceFilter: distanceFilter,
+        activityType: ActivityType.automotiveNavigation,
+        pauseLocationUpdatesAutomatically: false,
+        allowBackgroundLocationUpdates: true,
+        showBackgroundLocationIndicator: true,
       );
     }
     return AndroidSettings(

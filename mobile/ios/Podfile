@@ -1,5 +1,7 @@
-# iOS = faqat YO'LOVCHI ilovasi (docs/IOS-RELEASE.md). Haydovchi ilovasi
-# Android'ga xos (overlay, avtozapusk, full-screen intent) va iOS'ga chiqmaydi.
+# iOS: yo'lovchi (Runner sxemasi, Debug/Release/Profile) va haydovchi
+# (`driver` sxemasi, *-driver konfiguratsiyalari, `--flavor driver`).
+# Haydovchining Android'ga xos imkoniyatlari (overlay, full-screen intent)
+# iOS'da yo'q — docs/IOS-RELEASE.md.
 platform :ios, '15.0'
 
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
@@ -9,6 +11,9 @@ project 'Runner', {
   'Debug' => :debug,
   'Profile' => :release,
   'Release' => :release,
+  'Debug-driver' => :debug,
+  'Profile-driver' => :release,
+  'Release-driver' => :release,
 }
 
 def flutter_root

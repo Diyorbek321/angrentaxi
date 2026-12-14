@@ -5,6 +5,21 @@ Haydovchi ilovasi Android'da qoladi: u ilova ustidagi tugma, avtozapusk va o'ldi
 ilovada "qo'ng'iroqdek jiringlash"ga tayanadi — iOS bularni taqiqlaydi, haydovchi zakaz
 o'tkazib yuboradi.
 
+## Haydovchi ilovasi iOS'da (2026-12-14)
+
+Sinov uchun haydovchi ilovasi ham iPhone'da yig'iladi — alohida ilova
+`uz.angren.taxi.driver` ("Angren Driver", qora-sariq ikonka):
+
+    flutter build ios --release --flavor driver -t lib/main_driver.dart --dart-define=API_BASE_URL=...
+
+- Xcode: `driver` sxemasi, `*-driver` konfiguratsiyalari, `Runner/Info-Driver.plist`
+  (`UIBackgroundModes: location` — onlayn haydovchi fonda ham joy yuboradi),
+  `AppIcon-Driver`. Yo'lovchi build'i (`Runner` sxemasi) o'zgarmagan.
+- iOS'da YO'Q: ilova ustidagi tugma, qulflangan ekranda "qo'ng'iroqdek" zakaz.
+  Ilova butunlay yopiq bo'lsa zakaz faqat push orqali keladi.
+- Push uchun Firebase'da `uz.angren.taxi.driver` iOS ilovasi va o'z
+  `GoogleService-Info.plist` kerak (hozircha yo'lovchiniki ishlatiladi).
+
 Bizda Mac yo'q → build **Codemagic**'da (bulutdagi Mac). Konfiguratsiya: `codemagic.yaml`.
 
 ## Koddagi holat (2026-11-19)

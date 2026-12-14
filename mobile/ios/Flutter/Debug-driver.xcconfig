@@ -1,0 +1,8 @@
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug-driver.xcconfig"
+#include "Generated.xcconfig"
+
+// Xcode 26 explicit modules: eski firebase_messaging/firebase_performance
+// plaginlari `#import <Firebase/Firebase.h>` qiladi va Runner modullarni
+// oldindan kompilyatsiya qilganda "non-modular header" xatosi chiqadi.
+// Plaginlarni ko'tarish Android'ga tegadi — shuning uchun faqat shu tekshiruv.
+CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES
