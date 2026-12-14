@@ -294,9 +294,11 @@ class _AppVectorMapState extends State<AppVectorMap>
   }
 
   Future<void> _loadStyle() async {
-    final document = await MapStyleLoader.load(
-      widget.style,
-      languageCode: _languageCode ?? 'uz',
+    final document = await MapStyleLoader.toStyleString(
+      await MapStyleLoader.load(
+        widget.style,
+        languageCode: _languageCode ?? 'uz',
+      ),
     );
     if (!mounted) return;
     setState(() => _styleDocument = document);

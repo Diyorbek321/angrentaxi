@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:angren_taxi/core/config/app_config.dart';
 import 'package:angren_taxi/core/location/daylight.dart';
@@ -67,6 +68,23 @@ class MapStyleLoader {
 
     _cache[cacheKey] = resolved;
     return resolved;
+  }
+
+  /// Uslub hujjatini MapLibre vidjetining `styleString` iga mos shaklga
+  /// keltiradi.
+  ///
+  /// ⚠️ iOS. `maplibre_gl` (0.22) iOS qismi JSON matnni QABUL QILMAYDI —
+  /// `setStyleString` "JSON style currently not supported" deb jurnalga
+  /// yozadi va xarita butunlay bo'sh qoladi (Android'da ishlaydi). Absolyut
+  /// fayl yo'li esa qo'llab-quvvatlanadi — shuning uchun iOS'da hujjat
+  /// vaqtinchalik faylga yoziladi va yo'li qaytariladi. Fayl nomi mazmun
+  /// xeshidan: uslub/til o'zgarsa yangi fayl, o'zgarmasa qayta yozilmaydi.
+  static Future<String> toStyleString(String styleJson, {bool? ios}) async {
+    if (!(ios ?? Platform.isIOS)) return styleJson;
+    final name = 'map_style_${styleJson.hashCode.toUnsigned(32).toRadixString(16)}.json';
+    final file = File('${Directory.systemTemp.path}/$name');
+    if (!file.existsSync()) await file.writeAsString(styleJson, flush: true);
+    return file.path;
   }
 
   /// Nom yorliqlarini ilova tiliga moslaydi.
