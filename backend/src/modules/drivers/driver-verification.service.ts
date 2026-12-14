@@ -1,3 +1,4 @@
+import { requirementAppliesToTransport } from './courier-transport';
 import {
   BadRequestException,
   ForbiddenException,
@@ -93,6 +94,8 @@ export interface VerificationDriver {
   id: string;
   vehicleType: VehicleType | null;
   serviceTypes: ServiceType[] | null;
+  /** Kuryer transporti (migr 059). Yo'q/`null` — mashina. */
+  courierTransport?: string | null;
 }
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -308,7 +311,8 @@ export class DriverVerificationService {
       (requirement) =>
         requirement.serviceType != null &&
         !driverServiceTypes.includes(requirement.serviceType) &&
-        (requirement.vehicleType == null || driver.vehicleType === requirement.vehicleType),
+        (requirement.vehicleType == null || driver.vehicleType === requirement.vehicleType) &&
+        requirementAppliesToTransport(requirement.transports, driver.courierTransport),
     );
   }
 
@@ -325,6 +329,10 @@ export class DriverVerificationService {
         return false;
       }
       if (requirement.vehicleType != null && driver.vehicleType !== requirement.vehicleType) {
+        return false;
+      }
+      // Velosipedchidan mashina rasmi, piyodadan guvohnoma so'ralmaydi.
+      if (!requirementAppliesToTransport(requirement.transports, driver.courierTransport)) {
         return false;
       }
       return true;
@@ -368,7 +376,8 @@ export class DriverVerificationService {
     const applicable = forService.filter(
       (requirement) =>
         requirement.isRequired &&
-        (requirement.vehicleType == null || requirement.vehicleType === driver.vehicleType),
+        (requirement.vehicleType == null || requirement.vehicleType === driver.vehicleType) &&
+        requirementAppliesToTransport(requirement.transports, driver.courierTransport),
     );
     if (applicable.length === 0) {
       return [];

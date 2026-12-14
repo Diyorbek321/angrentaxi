@@ -515,6 +515,13 @@ export const ERROR_CATALOGUE: readonly ErrorCatalogueEntry[] = [
   { source: "Davom yoqilgan bo'lsa km narxi 0 dan katta bo'lishi kerak", ru: 'При включённом продолжении цена за км должна быть больше 0' },
   { source: "Butun mashinani olib bo'lmaydi — o'rindiqlar allaqachon band", ru: 'Нельзя забронировать весь автомобиль — места уже заняты' },
   { source: "Bu qatnovda yetarli bo'sh joy qolmadi", ru: 'В этом рейсе не осталось достаточно свободных мест' },
+  // Kuryer transporti (059).
+  { source: "Tug'ilgan sanangizni kiriting", ru: 'Укажите дату рождения' },
+  {
+    source: "Kuryer bo'lib ishlash uchun kamida {0} yoshda bo'lishingiz kerak",
+    ru: 'Чтобы работать курьером, вам должно быть не меньше {0} лет',
+  },
+  { source: '{0} faqat avtomobilda bajariladi.', ru: '{0}: только на автомобиле.' },
   {
     source: "Tanlangan o'rindiq hozirgina band qilindi — boshqa joy tanlang",
     ru: 'Выбранное место только что заняли — выберите другое',

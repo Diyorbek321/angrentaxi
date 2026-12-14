@@ -1,4 +1,32 @@
 import { intercityBetaActive, normalizeBetaPhone } from './intercity-beta';
+
+export interface CourierSettings {
+  courierFootMaxKm: number;
+  courierBicycleMaxKm: number;
+  courierMotoMaxKm: number;
+  courierMinAge: number;
+}
+
+const COURIER_SETTING_DEFAULTS: CourierSettings = {
+  courierFootMaxKm: 2,
+  courierBicycleMaxKm: 5,
+  courierMotoMaxKm: 12,
+  courierMinAge: 18,
+};
+
+/** Ustun yo'q (eski baza/mock) bo'lsa standart qiymat. */
+function toCourierSettings(settings: Partial<PlatformSettings>): CourierSettings {
+  const pick = (key: keyof CourierSettings): number => {
+    const value = Number(settings[key]);
+    return Number.isFinite(value) && value > 0 ? value : COURIER_SETTING_DEFAULTS[key];
+  };
+  return {
+    courierFootMaxKm: pick('courierFootMaxKm'),
+    courierBicycleMaxKm: pick('courierBicycleMaxKm'),
+    courierMotoMaxKm: pick('courierMotoMaxKm'),
+    courierMinAge: pick('courierMinAge'),
+  };
+}
 import { BadRequestException, Injectable, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -325,6 +353,21 @@ export class SettingsService {
     };
     await this.settingsRepository.update(settings.id, update);
     return toShiftPassSettings({ ...settings, ...update });
+  }
+
+  /** Mashinasiz kuryerlar (migr 059): transport bo'yicha masofa va yosh. */
+  async getCourierSettings(): Promise<CourierSettings> {
+    return toCourierSettings(await this.getOrCreate());
+  }
+
+  async updateCourierSettings(changes: Partial<CourierSettings>): Promise<CourierSettings> {
+    const settings = await this.getOrCreate();
+    const update = Object.fromEntries(
+      Object.entries(changes).filter(([key, value]) => value !== undefined && key in COURIER_SETTING_DEFAULTS),
+    ) as Partial<PlatformSettings>;
+    if (Object.keys(update).length === 0) return toCourierSettings(settings);
+    await this.settingsRepository.update(settings.id, update);
+    return toCourierSettings({ ...settings, ...update });
   }
 
   /** Platforma STIR'i — `principal_type = 'platform'` fiskal yozuvlari uchun. */

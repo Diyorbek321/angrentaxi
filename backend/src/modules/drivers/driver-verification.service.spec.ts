@@ -101,6 +101,7 @@ function requirement(
     kind: DriverVerificationKind.VEHICLE_PHOTO,
     serviceType: null,
     vehicleType: null,
+    transports: null,
     cadenceDays: 30,
     graceDays: 0,
     isRequired: true,

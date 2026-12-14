@@ -20,12 +20,14 @@ class LocationPingGate {
     double? idleSpeedThreshold,
   })  : _movingInterval = movingInterval ?? AppConfig.locationPingInterval,
         _idleInterval = idleInterval ?? AppConfig.locationIdlePingInterval,
-        _idleSpeedThreshold =
+        idleSpeedThreshold =
             idleSpeedThreshold ?? AppConfig.locationIdleSpeedThreshold;
 
   final Duration _movingInterval;
   final Duration _idleInterval;
-  final double _idleSpeedThreshold;
+  /// O'zgaruvchan: piyoda kuryer 1.5 m/s dan sekin yuradi — u uchun
+  /// chegara pasaytiriladi, aks holda marker faqat 15 s da bir siljiydi.
+  double idleSpeedThreshold;
 
   DateTime? _lastEmitAt;
 
@@ -40,7 +42,7 @@ class LocationPingGate {
       return true;
     }
 
-    final idle = speedMetersPerSecond.abs() < _idleSpeedThreshold;
+    final idle = speedMetersPerSecond.abs() < idleSpeedThreshold;
     final interval = idle ? _idleInterval : _movingInterval;
 
     if (now.difference(last) < interval) return false;

@@ -1,5 +1,6 @@
 'use client';
 
+import { courierTransportLabel } from '@/lib/courier';
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { CheckCircle, Pencil, Shield, ShieldOff, Wallet } from 'lucide-react';
@@ -280,6 +281,11 @@ export default function DriverDetailPage() {
                 <KeyValue label={m.profile.phone}>
                   <span className="num">{formatPhone(driver.phone)}</span>
                 </KeyValue>
+                {driver.courierTransport && (
+                  <KeyValue label={t().drivers.courier.column}>
+                    {courierTransportLabel(driver.courierTransport)}
+                  </KeyValue>
+                )}
                 <KeyValue label={m.profile.car}>
                   {driver.carModel || '—'}
                   {driver.carColor ? ` · ${driver.carColor}` : ''}

@@ -70,6 +70,11 @@ export class DriverVerificationRequirement {
   @Column({ name: 'vehicle_type', type: 'varchar', length: 30, nullable: true })
   vehicleType: VehicleType | null;
 
+  // Qaysi kuryer transportlariga tegishli (migr 059). NULL — hammaga.
+  // Masalan mashina rasmlari `{car}`, guvohnoma `{car,moto}`.
+  @Column({ type: 'varchar', length: 16, array: true, nullable: true })
+  transports: string[] | null;
+
   // Necha kunda bir qayta yuborilishi kerak. `0` = bir martalik (muddatsiz),
   // `7` = haftalik, `30` = oylik. Tasdiqlangan paytda `valid_until` shu
   // qiymatdan hisoblanadi.

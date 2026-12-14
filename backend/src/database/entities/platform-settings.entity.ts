@@ -375,6 +375,42 @@ export class PlatformSettings {
   @Column({ name: 'intercity_abuse_window_days', type: 'int', default: 30 })
   intercityAbuseWindowDays: number;
 
+  // Mashinasiz kuryerlar (migr 059): olish nuqtasigacha va yetkazish
+  // masofasining yuqori chegarasi, km. Mashina — cheklovsiz.
+  @Column({
+    name: 'courier_foot_max_km',
+    type: 'decimal',
+    precision: 5,
+    scale: 1,
+    default: 2,
+    transformer: { to: (value: number) => value, from: (value: string) => parseFloat(value) },
+  })
+  courierFootMaxKm: number;
+
+  @Column({
+    name: 'courier_bicycle_max_km',
+    type: 'decimal',
+    precision: 5,
+    scale: 1,
+    default: 5,
+    transformer: { to: (value: number) => value, from: (value: string) => parseFloat(value) },
+  })
+  courierBicycleMaxKm: number;
+
+  @Column({
+    name: 'courier_moto_max_km',
+    type: 'decimal',
+    precision: 5,
+    scale: 1,
+    default: 12,
+    transformer: { to: (value: number) => value, from: (value: string) => parseFloat(value) },
+  })
+  courierMotoMaxKm: number;
+
+  // Kuryer ro'yxatdan o'tishida minimal yosh (biznes qarori: 18).
+  @Column({ name: 'courier_min_age', type: 'int', default: 18 })
+  courierMinAge: number;
+
   @UpdateDateColumn()
   updatedAt: Date;
 }

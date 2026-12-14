@@ -4,6 +4,7 @@ import { In, Repository } from 'typeorm';
 import { Driver } from '../../database/entities/driver.entity';
 import { Order, OrderStatus, ServiceType } from '../../database/entities/order.entity';
 import { resolveDriverServiceTypes } from './driver-capabilities';
+import { CourierTransport, effectiveTransport, transportCanServe } from './courier-transport';
 import { DRIVER_SERVICE_CATALOG, driverServiceLabel } from './driver-service-catalog';
 import {
   DriverVerificationService,
@@ -109,6 +110,15 @@ export class DriverServicesService {
     const removed = current.filter((serviceType) => !next.includes(serviceType));
     await this.assertNoActiveOrders(driver.id, removed);
 
+    // Piyoda/velosiped/moto kuryer odam ham, yuk ham tashimaydi.
+    const transport = effectiveTransport(driver.courierTransport);
+    const forbidden = next.filter((serviceType) => !transportCanServe(transport, serviceType));
+    if (forbidden.length > 0) {
+      throw new BadRequestException(
+        `${forbidden.map(driverServiceLabel).join(', ')} faqat avtomobilda bajariladi.`,
+      );
+    }
+
     if (next.includes(ServiceType.TAXI) && !current.includes(ServiceType.TAXI)) {
       await this.legalGate?.assertCanEnableTaxi(driver, now);
     }
@@ -147,8 +157,12 @@ export class DriverServicesService {
     // Funksiya o'chiq bo'lsa "Shaharlararo" katalogda ko'rinmaydi — haydovchi
     // yoqib, hech qachon ishlamaydigan tugmaga qarab o'tirmasin.
     const intercityOffered = await this.isIntercityOffered();
+    // Mashinasiz kuryer katalogida taksi/yuk/shaharlararo umuman yo'q.
+    const transport = effectiveTransport(driver.courierTransport);
     const catalog = DRIVER_SERVICE_CATALOG.filter(
-      (entry) => intercityOffered || entry.serviceType !== ServiceType.INTERCITY,
+      (entry) =>
+        (intercityOffered || entry.serviceType !== ServiceType.INTERCITY) &&
+        (transport === CourierTransport.CAR || transportCanServe(transport, entry.serviceType)),
     );
 
     const options: DriverServiceOption[] = [];

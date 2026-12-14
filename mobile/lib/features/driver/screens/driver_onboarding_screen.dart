@@ -4,11 +4,13 @@ import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/auth/auth_provider.dart';
 import 'package:angren_taxi/features/driver/driver_provider.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
+import 'package:angren_taxi/shared/models/courier_transport.dart';
 import 'package:angren_taxi/shared/models/driver_document.dart';
 import 'package:angren_taxi/shared/widgets/app_button.dart';
 import 'package:angren_taxi/shared/widgets/app_skeleton.dart';
 import 'package:angren_taxi/shared/widgets/error_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
@@ -53,6 +55,17 @@ List<(DriverDocumentType, String, IconData)> get _kDriverDocumentTypes => [
         Icons.directions_car_filled_outlined,
       ),
     ];
+
+/// Piyoda va velosiped kuryerdan faqat pasport (guvohnoma/texpasport yo'q);
+/// selfi va velosiped rasmi tasdiqlangach tekshiruv ekranida so'raladi.
+List<(DriverDocumentType, String, IconData)> _documentTypesFor(
+  CourierTransport? transport,
+) {
+  if (transport == null || transport.needsLicence) return _kDriverDocumentTypes;
+  return _kDriverDocumentTypes
+      .where((entry) => entry.$1 == DriverDocumentType.passport)
+      .toList();
+}
 
 // Gatekeeper shown right after a driver-flavor login, before the map/home
 // screen. A fresh account has no driver profile yet, so this decides between:
@@ -140,6 +153,14 @@ class _ApplicationFormState extends State<_ApplicationForm> {
   final _carNumberController = TextEditingController();
   final _carYearController = TextEditingController();
 
+  // Taksi haydovchi (false) yoki kuryer (true).
+  bool _courier = false;
+  CourierTransport? _transport;
+  DateTime? _birthDate;
+  String? _localError;
+
+  static const int _minCourierAge = 18;
+
   @override
   void dispose() {
     _carModelController.dispose();
@@ -148,11 +169,58 @@ class _ApplicationFormState extends State<_ApplicationForm> {
     super.dispose();
   }
 
+  /// Mashina maydonlari: taksi haydovchi yoki mashinadagi kuryer.
+  bool get _showCarFields =>
+      !_courier || _transport == CourierTransport.car;
+
+  bool get _showMotoFields => _courier && _transport == CourierTransport.moto;
+
+  Future<void> _pickBirthDate() async {
+    final now = DateTime.now();
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _birthDate ?? DateTime(now.year - 20, now.month, now.day),
+      firstDate: DateTime(now.year - 80),
+      lastDate: now,
+      initialDatePickerMode: DatePickerMode.year,
+      helpText: context.l10n.courierBirthDate,
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _birthDate = picked;
+      _localError = null;
+    });
+  }
+
+  String? _validateCourier() {
+    final l10n = context.l10n;
+    if (_transport == null) return l10n.courierChooseTransport;
+    if (_birthDate == null) return l10n.courierBirthDateRequired;
+    if (fullYearsSince(_birthDate!, DateTime.now()) < _minCourierAge) {
+      return l10n.courierTooYoung;
+    }
+    return null;
+  }
+
   Future<void> _submit(DriverProvider driverProvider) async {
+    if (_courier) {
+      final problem = _validateCourier();
+      if (problem != null) {
+        HapticFeedback.mediumImpact();
+        setState(() => _localError = problem);
+        return;
+      }
+    }
+    setState(() => _localError = null);
+    final withVehicle = _showCarFields || _showMotoFields;
     final ok = await driverProvider.applyAsDriver(
-      carModel: _carModelController.text.trim(),
-      carNumber: _carNumberController.text.trim(),
-      carYear: int.tryParse(_carYearController.text.trim()),
+      carModel: withVehicle ? _carModelController.text.trim() : null,
+      carNumber: withVehicle ? _carNumberController.text.trim() : null,
+      carYear: _showCarFields
+          ? int.tryParse(_carYearController.text.trim())
+          : null,
+      courierTransport: _courier ? _transport : null,
+      birthDate: _courier ? _birthDate : null,
     );
     if (!ok || !mounted) return;
     await widget.onSubmitted();
@@ -163,18 +231,36 @@ class _ApplicationFormState extends State<_ApplicationForm> {
     return Consumer2<DriverProvider, AuthProvider>(
       builder: (context, driverProvider, auth, _) {
         final isLoading = driverProvider.state == DriverProviderState.loading;
+        final l10n = context.l10n;
+        final phone = auth.currentUser?.phone ?? '';
+        final error = _localError ??
+            (driverProvider.state == DriverProviderState.error
+                ? driverProvider.error
+                : null);
         return SingleChildScrollView(
           padding: const EdgeInsets.all(kSpace4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: kSpace4),
-              const ExcludeSemantics(
-                child: Icon(Icons.local_taxi, color: kPrimary, size: 48),
+              ExcludeSemantics(
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 220),
+                  child: Icon(
+                    _courier
+                        ? (_transport?.icon ?? Icons.delivery_dining_rounded)
+                        : Icons.local_taxi,
+                    key: ValueKey(_courier ? _transport : 'taxi'),
+                    color: kPrimary,
+                    size: 48,
+                  ),
+                ),
               ),
               const SizedBox(height: kSpace4),
               Text(
-                context.l10n.drvApplicationTitle,
+                _courier
+                    ? l10n.courierApplicationTitle
+                    : l10n.drvApplicationTitle,
                 style: const TextStyle(
                   fontSize: kFontH1,
                   fontWeight: FontWeight.w800,
@@ -183,47 +269,108 @@ class _ApplicationFormState extends State<_ApplicationForm> {
               ),
               const SizedBox(height: kSpace2),
               Text(
-                context.l10n.drvApplicationIntro(auth.currentUser?.phone ?? ''),
+                _courier
+                    ? l10n.courierApplicationIntro(phone)
+                    : l10n.drvApplicationIntro(phone),
                 style: const TextStyle(color: kInkMuted, fontSize: kFontBody),
               ),
-              const SizedBox(height: kSpace6),
-              TextField(
-                controller: _carModelController,
-                decoration: InputDecoration(
-                  labelText: context.l10n.drvCarModelField,
-                  hintText: context.l10n.drvCarModelHint,
-                  prefixIcon: const Icon(Icons.directions_car_outlined),
-                  border: const OutlineInputBorder(),
+              const SizedBox(height: kSpace5),
+              _RoleToggle(
+                courier: _courier,
+                onChanged: (courier) => setState(() {
+                  _courier = courier;
+                  _localError = null;
+                }),
+              ),
+              AnimatedSize(
+                duration: const Duration(milliseconds: 240),
+                curve: Curves.easeOutCubic,
+                alignment: Alignment.topCenter,
+                child: _courier
+                    ? _CourierSection(
+                        transport: _transport,
+                        birthDate: _birthDate,
+                        onTransport: (t) => setState(() {
+                          _transport = t;
+                          _localError = null;
+                        }),
+                        onPickBirthDate: _pickBirthDate,
+                      )
+                    : const SizedBox(width: double.infinity),
+              ),
+              const SizedBox(height: kSpace5),
+              AnimatedSize(
+                duration: const Duration(milliseconds: 240),
+                curve: Curves.easeOutCubic,
+                alignment: Alignment.topCenter,
+                child: Column(
+                  children: [
+                    if (_showCarFields) ...[
+                      TextField(
+                        controller: _carModelController,
+                        decoration: InputDecoration(
+                          labelText: l10n.drvCarModelField,
+                          hintText: l10n.drvCarModelHint,
+                          prefixIcon: const Icon(Icons.directions_car_outlined),
+                          border: const OutlineInputBorder(),
+                        ),
+                      ),
+                      const SizedBox(height: kSpace4),
+                    ],
+                    if (_showMotoFields) ...[
+                      TextField(
+                        key: const ValueKey('courier_moto_model'),
+                        controller: _carModelController,
+                        decoration: InputDecoration(
+                          labelText: l10n.courierMotoModel,
+                          hintText: l10n.courierMotoModelHint,
+                          prefixIcon: const Icon(Icons.two_wheeler_outlined),
+                          border: const OutlineInputBorder(),
+                        ),
+                      ),
+                      const SizedBox(height: kSpace4),
+                    ],
+                    if (_showCarFields || _showMotoFields) ...[
+                      TextField(
+                        controller: _carNumberController,
+                        textCapitalization: TextCapitalization.characters,
+                        decoration: InputDecoration(
+                          labelText: l10n.drvPlateNumber,
+                          hintText: l10n.drvPlateHint,
+                          prefixIcon: const Icon(Icons.pin_outlined),
+                          border: const OutlineInputBorder(),
+                        ),
+                      ),
+                      const SizedBox(height: kSpace4),
+                    ],
+                    if (_showCarFields)
+                      TextField(
+                        controller: _carYearController,
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                          labelText: l10n.drvCarYearField,
+                          hintText: l10n.drvCarYearHint,
+                          prefixIcon:
+                              const Icon(Icons.calendar_today_outlined),
+                          border: const OutlineInputBorder(),
+                          helperText: l10n.drvCarYearHelper,
+                        ),
+                      ),
+                    if (_courier &&
+                        (_transport == CourierTransport.foot ||
+                            _transport == CourierTransport.bicycle))
+                      _InfoNote(
+                        text: _transport == CourierTransport.foot
+                            ? l10n.courierFootDocsInfo
+                            : l10n.courierBicycleDocsInfo,
+                      ),
+                  ],
                 ),
               ),
-              const SizedBox(height: kSpace4),
-              TextField(
-                controller: _carNumberController,
-                textCapitalization: TextCapitalization.characters,
-                decoration: InputDecoration(
-                  labelText: context.l10n.drvPlateNumber,
-                  hintText: context.l10n.drvPlateHint,
-                  prefixIcon: const Icon(Icons.pin_outlined),
-                  border: const OutlineInputBorder(),
-                ),
-              ),
-              const SizedBox(height: kSpace4),
-              TextField(
-                controller: _carYearController,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: context.l10n.drvCarYearField,
-                  hintText: context.l10n.drvCarYearHint,
-                  prefixIcon: const Icon(Icons.calendar_today_outlined),
-                  border: const OutlineInputBorder(),
-                  helperText: context.l10n.drvCarYearHelper,
-                ),
-              ),
-              if (driverProvider.state == DriverProviderState.error &&
-                  driverProvider.error != null)
+              if (error != null)
                 Padding(
                   padding: const EdgeInsets.only(top: kSpace3),
-                  child: InlineErrorWidget(message: driverProvider.error!),
+                  child: InlineErrorWidget(message: error),
                 ),
               const SizedBox(height: kSpace6),
               // Ariza akkauntni QAYTARIB BO'LMAS darajada haydovchiga
@@ -232,7 +379,7 @@ class _ApplicationFormState extends State<_ApplicationForm> {
               const _RoleChangeWarning(),
               const SizedBox(height: kSpace4),
               AppButton(
-                label: context.l10n.drvSubmitApplication,
+                label: l10n.drvSubmitApplication,
                 isLoading: isLoading,
                 onPressed: () => _submit(driverProvider),
               ),
@@ -245,7 +392,7 @@ class _ApplicationFormState extends State<_ApplicationForm> {
                 child: TextButton(
                   onPressed: () => context.read<AuthProvider>().logout(),
                   child: Text(
-                    context.l10n.drvLogout,
+                    l10n.drvLogout,
                     style: const TextStyle(
                       color: kErrorDeep,
                       fontWeight: FontWeight.w700,
@@ -257,6 +404,269 @@ class _ApplicationFormState extends State<_ApplicationForm> {
           ),
         );
       },
+    );
+  }
+}
+
+/// "Taksi haydovchi" / "Kuryer" — ikki katta karta, bittasi tanlangan.
+class _RoleToggle extends StatelessWidget {
+  const _RoleToggle({required this.courier, required this.onChanged});
+
+  final bool courier;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: _ChoiceCard(
+            key: const ValueKey('drv_role_taxi'),
+            icon: Icons.local_taxi_rounded,
+            title: l10n.drvRoleTaxi,
+            subtitle: l10n.drvRoleTaxiHint,
+            selected: !courier,
+            onTap: () => onChanged(false),
+          ),
+        ),
+        const SizedBox(width: kSpace3),
+        Expanded(
+          child: _ChoiceCard(
+            key: const ValueKey('drv_role_courier'),
+            icon: Icons.delivery_dining_rounded,
+            title: l10n.drvRoleCourier,
+            subtitle: l10n.drvRoleCourierHint,
+            selected: courier,
+            onTap: () => onChanged(true),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Kuryer: transport (2×2) va tug'ilgan sana.
+class _CourierSection extends StatelessWidget {
+  const _CourierSection({
+    required this.transport,
+    required this.birthDate,
+    required this.onTransport,
+    required this.onPickBirthDate,
+  });
+
+  final CourierTransport? transport;
+  final DateTime? birthDate;
+  final ValueChanged<CourierTransport> onTransport;
+  final VoidCallback onPickBirthDate;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tiles = [
+      for (final t in CourierTransport.values)
+        _ChoiceCard(
+          key: ValueKey('courier_transport_${t.apiValue}'),
+          icon: t.icon,
+          title: t.label(l10n),
+          subtitle: t.hint(l10n),
+          selected: transport == t,
+          compact: true,
+          onTap: () => onTransport(t),
+        ),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: kSpace5),
+        Text(
+          l10n.courierChooseTransport,
+          style: const TextStyle(
+            fontSize: kFontTitle,
+            fontWeight: FontWeight.w800,
+            color: kInk,
+          ),
+        ),
+        const SizedBox(height: kSpace3),
+        for (var row = 0; row < tiles.length; row += 2) ...[
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: tiles[row]),
+                const SizedBox(width: kSpace3),
+                Expanded(child: tiles[row + 1]),
+              ],
+            ),
+          ),
+          if (row + 2 < tiles.length) const SizedBox(height: kSpace3),
+        ],
+        const SizedBox(height: kSpace5),
+        Semantics(
+          button: true,
+          label: l10n.courierBirthDate,
+          child: InkWell(
+            key: const ValueKey('courier_birth_date'),
+            borderRadius: BorderRadius.circular(kRadiusSm),
+            onTap: onPickBirthDate,
+            child: InputDecorator(
+              decoration: InputDecoration(
+                labelText: l10n.courierBirthDate,
+                helperText: l10n.courierBirthDateHint,
+                prefixIcon: const Icon(Icons.cake_outlined),
+                suffixIcon: const Icon(Icons.expand_more_rounded),
+                border: const OutlineInputBorder(),
+              ),
+              child: Text(
+                birthDate == null
+                    ? l10n.courierBirthDatePick
+                    : MaterialLocalizations.of(context)
+                        .formatMediumDate(birthDate!),
+                style: TextStyle(
+                  color: birthDate == null ? kInkSubtle : kInk,
+                  fontSize: kFontBody,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ChoiceCard extends StatelessWidget {
+  const _ChoiceCard({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.selected,
+    required this.onTap,
+    this.compact = false,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final bool selected;
+  final VoidCallback onTap;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(kRadiusMd),
+          onTap: () {
+            HapticFeedback.selectionClick();
+            onTap();
+          },
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOut,
+            constraints: const BoxConstraints(minHeight: kMinTapTarget),
+            padding: EdgeInsets.all(compact ? kSpace3 : kSpace4),
+            decoration: BoxDecoration(
+              color: selected ? kMintTint : kSurface,
+              borderRadius: BorderRadius.circular(kRadiusMd),
+              border: Border.all(
+                color: selected ? kPrimary : kLine,
+                width: selected ? 2 : 1,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    ExcludeSemantics(
+                      child: AnimatedScale(
+                        scale: selected ? 1.12 : 1,
+                        duration: const Duration(milliseconds: 180),
+                        child: Icon(icon, color: kPrimary, size: 26),
+                      ),
+                    ),
+                    const Spacer(),
+                    ExcludeSemantics(
+                      child: AnimatedOpacity(
+                        opacity: selected ? 1 : 0,
+                        duration: const Duration(milliseconds: 180),
+                        child: const Icon(
+                          Icons.check_circle_rounded,
+                          color: kPrimary,
+                          size: 20,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: kSpace2),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: kFontBody,
+                    color: kInk,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  style: const TextStyle(
+                    color: kInkMuted,
+                    fontSize: kFontCaption,
+                    height: 1.3,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _InfoNote extends StatelessWidget {
+  const _InfoNote({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(kSpace3),
+      decoration: BoxDecoration(
+        color: kInfoLight,
+        borderRadius: BorderRadius.circular(kRadiusSm),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const ExcludeSemantics(
+            child: Icon(Icons.verified_user_outlined,
+                color: kInfoDeep, size: 20),
+          ),
+          const SizedBox(width: kSpace2),
+          Expanded(
+            child: Text(
+              text,
+              style: const TextStyle(
+                color: kInk,
+                fontSize: kFontCaption + 1,
+                height: 1.35,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -425,7 +835,8 @@ class _DriverDocumentsSectionState extends State<_DriverDocumentsSection> {
       builder: (context, driverProvider, _) {
         return Column(
           children: [
-            for (final entry in _kDriverDocumentTypes)
+            for (final entry in _documentTypesFor(
+                driverProvider.driver?.courierTransport))
               Padding(
                 padding: const EdgeInsets.only(bottom: kSpace3),
                 child: _DriverDocumentRow(

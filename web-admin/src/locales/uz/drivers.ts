@@ -204,4 +204,25 @@ export const drivers = {
       regionHint: 'Zakaz faqat shu va unga chegaradosh hududlarda taklif qilinadi',
     },
   },
+  courier: {
+    column: 'Transport',
+    taxi: 'Taksi',
+    transports: { foot: 'Piyoda', bicycle: 'Velosiped', moto: 'Moped / moto', car: 'Mashina (kuryer)' } as Record<
+      'foot' | 'bicycle' | 'moto' | 'car',
+      string
+    >,
+    settingsTitle: 'Kuryerlar: transport cheklovlari',
+    settingsHint:
+      'Piyoda, velosiped va moto kuryerga shu masofadan uzoq buyurtma (restorangacha ham, yetkazish ham) taklif qilinmaydi. Mashina — cheklovsiz.',
+    footLabel: 'Piyoda, km',
+    bicycleLabel: 'Velosiped, km',
+    motoLabel: 'Moped / moto, km',
+    minAgeLabel: 'Minimal yosh',
+    minAgeHint: 'Ro‘yxatdan o‘tishda tekshiriladi',
+    range: (min: number, max: number) => `${min} dan ${max} gacha bo‘lsin`,
+    orderError: 'Piyoda ≤ velosiped ≤ moto bo‘lishi kerak',
+    loadError: 'Kuryer sozlamalari yuklanmadi',
+    saved: 'Saqlandi',
+    savedDescription: 'Yangi cheklovlar keyingi qidiruvdan boshlab ishlaydi.',
+  },
 };

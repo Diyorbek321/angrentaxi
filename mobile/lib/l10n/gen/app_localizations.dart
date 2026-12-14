@@ -251,7 +251,7 @@ abstract class AppLocalizations {
   /// No description provided for @authWrongAppStaff.
   ///
   /// In uz, this message translates to:
-  /// **'Bu raqam bilan bu ilovaga kirib bo\'lmaydi. Admin hisobi faqat boshqaruv panelida ishlaydi; xodim va sotuvchi taksini yo\'lovchi ilovasidan chaqiradi.'**
+  /// **'Bu raqam xodim hisobi — haydovchi ilovasida ishlamaydi. Boshqaruv panelidan yoki yo\'lovchi ilovasidan foydalaning.'**
   String get authWrongAppStaff;
 
   /// No description provided for @cardsActionFailed.
@@ -391,6 +391,126 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Yuborish'**
   String get commonSend;
+
+  /// No description provided for @courierApplicationIntro.
+  ///
+  /// In uz, this message translates to:
+  /// **'{phone} raqami bilan kuryer sifatida ariza bering. Admin tasdiqlagach buyurtmalar kela boshlaydi.'**
+  String courierApplicationIntro(String phone);
+
+  /// No description provided for @courierApplicationTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kuryer bo\'lish'**
+  String get courierApplicationTitle;
+
+  /// No description provided for @courierBicycleDocsInfo.
+  ///
+  /// In uz, this message translates to:
+  /// **'Guvohnoma kerak emas: pasport, selfi va velosipedning bitta rasmi yetarli.'**
+  String get courierBicycleDocsInfo;
+
+  /// No description provided for @courierBirthDate.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tug\'ilgan sana'**
+  String get courierBirthDate;
+
+  /// No description provided for @courierBirthDateHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kuryer kamida 18 yoshda bo\'lishi kerak'**
+  String get courierBirthDateHint;
+
+  /// No description provided for @courierBirthDatePick.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sanani tanlang'**
+  String get courierBirthDatePick;
+
+  /// No description provided for @courierBirthDateRequired.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tug\'ilgan sanangizni tanlang'**
+  String get courierBirthDateRequired;
+
+  /// No description provided for @courierChooseTransport.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nimada yetkazasiz?'**
+  String get courierChooseTransport;
+
+  /// No description provided for @courierFootDocsInfo.
+  ///
+  /// In uz, this message translates to:
+  /// **'Transport hujjati kerak emas: pasport va selfi yetarli.'**
+  String get courierFootDocsInfo;
+
+  /// No description provided for @courierMotoModel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Moped / mototsikl modeli'**
+  String get courierMotoModel;
+
+  /// No description provided for @courierMotoModelHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Masalan: Honda Dio'**
+  String get courierMotoModelHint;
+
+  /// No description provided for @courierTooYoung.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kuryer bo\'lish uchun kamida 18 yoshda bo\'lishingiz kerak'**
+  String get courierTooYoung;
+
+  /// No description provided for @courierTransportBicycle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Velosiped'**
+  String get courierTransportBicycle;
+
+  /// No description provided for @courierTransportBicycleHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Elektrovelosiped ham, ~5 km'**
+  String get courierTransportBicycleHint;
+
+  /// No description provided for @courierTransportCar.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mashina'**
+  String get courierTransportCar;
+
+  /// No description provided for @courierTransportCarHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Masofa cheklovi yo\'q'**
+  String get courierTransportCarHint;
+
+  /// No description provided for @courierTransportFoot.
+  ///
+  /// In uz, this message translates to:
+  /// **'Piyoda'**
+  String get courierTransportFoot;
+
+  /// No description provided for @courierTransportFootHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yaqin manzillar, ~2 km'**
+  String get courierTransportFootHint;
+
+  /// No description provided for @courierTransportMoto.
+  ///
+  /// In uz, this message translates to:
+  /// **'Moped / moto'**
+  String get courierTransportMoto;
+
+  /// No description provided for @courierTransportMotoHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'~12 km, guvohnoma kerak'**
+  String get courierTransportMotoHint;
 
   /// No description provided for @drvAbout.
   ///
@@ -2167,6 +2287,30 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Qayta yuklash'**
   String get drvReupload;
+
+  /// No description provided for @drvRoleCourier.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kuryer'**
+  String get drvRoleCourier;
+
+  /// No description provided for @drvRoleCourierHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ovqat, market va posilka yetkazish'**
+  String get drvRoleCourierHint;
+
+  /// No description provided for @drvRoleTaxi.
+  ///
+  /// In uz, this message translates to:
+  /// **'Taksi haydovchi'**
+  String get drvRoleTaxi;
+
+  /// No description provided for @drvRoleTaxiHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yo\'lovchi tashish, mashina kerak'**
+  String get drvRoleTaxiHint;
 
   /// No description provided for @drvRouteToCargo.
   ///

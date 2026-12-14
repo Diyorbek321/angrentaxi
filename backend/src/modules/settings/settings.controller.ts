@@ -10,6 +10,7 @@ import { UpdateVendorSettlementDto } from './dto/update-vendor-settlement.dto';
 import { UpdateShiftPassSettingsDto } from './dto/update-shift-pass-settings.dto';
 import { UpdateWalletTopupDto } from './dto/update-wallet-topup.dto';
 import { UpdateIntercitySettingsDto } from './dto/update-intercity-settings.dto';
+import { UpdateCourierSettingsDto } from './dto/update-courier-settings.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import { PermissionsGuard } from '../auth/permissions.guard';
@@ -131,6 +132,21 @@ export class SettingsController {
   @ApiOperation({ summary: 'Enable/disable intercity rides (admin only)' })
   async updateIntercity(@Body() dto: UpdateIntercitySettingsDto) {
     return this.settingsService.updateIntercitySettings(dto);
+  }
+
+  /** Mashinasiz kuryerlar (migr 059): transport bo'yicha masofa va yosh. */
+  @Get('couriers')
+  @Roles(UserRole.MANAGER, UserRole.ADMIN)
+  @ApiOperation({ summary: 'Courier transport limits (foot/bicycle/moto max km, min age)' })
+  async getCouriers() {
+    return this.settingsService.getCourierSettings();
+  }
+
+  @Patch('couriers')
+  @Roles(UserRole.ADMIN)
+  @ApiOperation({ summary: 'Update courier transport limits (admin only)' })
+  async updateCouriers(@Body() dto: UpdateCourierSettingsDto) {
+    return this.settingsService.updateCourierSettings(dto);
   }
 
   /** Hamyonni Payme/Click orqali to'ldirish — docs/LEGAL-COMPLIANCE.md §11. */

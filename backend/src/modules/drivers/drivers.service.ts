@@ -1,3 +1,6 @@
+import { COURIER_START_SERVICES, courierCanCarry, effectiveTransport } from './courier-transport';
+import { fullYearsBetween } from './driver-legal-eligibility';
+import { SettingsService } from '../settings/settings.service';
 import {
   BadRequestException,
   ConflictException,
@@ -153,6 +156,8 @@ export class DriversService implements OnModuleInit {
     @Optional() private readonly termsGate?: LegalAcceptanceService,
     // Vaqtincha to'xtatish (migratsiya 050). Ixtiyoriy — qo'lda yig'iladigan spec'lar.
     @Optional() private readonly suspensionGate?: SuspensionGate,
+    // Kuryer minimal yoshi (migr 059). Ixtiyoriy — qo'lda yig'iladigan spec'lar.
+    @Optional() private readonly settingsService?: SettingsService,
   ) {}
 
   onModuleInit(): void {
@@ -194,8 +199,15 @@ export class DriversService implements OnModuleInit {
       throw new BadRequestException('This account type cannot apply to become a driver');
     }
 
+    const courierTransport = dto.courierTransport ?? null;
+    if (courierTransport) {
+      await this.assertCourierAge(dto.birthDate);
+    }
+
     const driver = await this.driverRepository.save({
       userId,
+      courierTransport,
+      ...(dto.birthDate && { birthDate: dto.birthDate }),
       carModel: dto.carModel ?? null,
       carNumber: dto.carNumber ?? null,
       licensePlate: dto.licensePlate ?? null,
@@ -206,7 +218,9 @@ export class DriversService implements OnModuleInit {
       // yoqish tasdiqlangan material talab qiladi, material esa faqat mavjud
       // profilga yuklanadi. Keyingi o'zgarish `PATCH /drivers/me/services`
       // orqali, tekshiruv darvozasidan o'tib bo'ladi.
-      serviceTypes: [...DEFAULT_DRIVER_SERVICE_TYPES],
+      // Kuryer esa talab yo'q yetkazish xizmatlaridan (posilka, market)
+      // boshlaydi; ovqat termosumka rasmidan keyin yoqiladi.
+      serviceTypes: courierTransport ? [...COURIER_START_SERVICES] : [...DEFAULT_DRIVER_SERVICE_TYPES],
       rating: 5.0,
       isOnline: false,
       currentLocation: null,
@@ -223,6 +237,22 @@ export class DriversService implements OnModuleInit {
     await this.usersService.updateStatus(userId, UserStatus.PENDING);
 
     return driver;
+  }
+
+  /** Kuryer arizasi: tug'ilgan sana majburiy va yosh chegarasidan kam emas. */
+  private async assertCourierAge(birthDate: string | undefined): Promise<void> {
+    if (!birthDate) {
+      throw new BadRequestException("Tug'ilgan sanangizni kiriting");
+    }
+    const minAge = (await this.settingsService?.getCourierSettings())?.courierMinAge ?? 18;
+    const age = fullYearsBetween(birthDate, new Date());
+    if (age === null || age < minAge) {
+      throw codedBadRequest(
+        ERROR_CODES.courierTooYoung,
+        `Kuryer bo'lib ishlash uchun kamida ${minAge} yoshda bo'lishingiz kerak`,
+        { details: { minAge } },
+      );
+    }
   }
 
   async findByUserId(userId: string): Promise<Driver | null> {
@@ -675,7 +705,16 @@ export class DriversService implements OnModuleInit {
       // haydovchi geo-to'plamda qolib ketgan bo'lsa ham nomzod bo'lmaydi.
       const drivers = await this.driverRepository.find({
         where: { id: In(hits.map((h) => h.driverId)), user: { status: UserStatus.ACTIVE } },
-        select: ['id', 'userId', 'approvedTariffTier', 'serviceTypes', 'vehicleType', 'amenities', 'taxiLicenceRegion'],
+        select: [
+          'id',
+          'userId',
+          'approvedTariffTier',
+          'serviceTypes',
+          'vehicleType',
+          'amenities',
+          'taxiLicenceRegion',
+          'courierTransport',
+        ],
       });
       const byId = new Map(drivers.map((d) => [d.id, d]));
 
@@ -702,6 +741,19 @@ export class DriversService implements OnModuleInit {
             return [];
           }
           if (!driverMatchesCapabilities(driver, capabilities)) {
+            return [];
+          }
+          // Piyoda kuryerga 4 km narida turgan restoran yoki katta posilka
+          // taklif qilinmaydi (`courier-transport.ts`).
+          if (
+            capabilities?.serviceType !== undefined &&
+            !courierCanCarry(
+              effectiveTransport(driver.courierTransport),
+              capabilities.serviceType,
+              hit.distanceKm,
+              capabilities.delivery,
+            )
+          ) {
             return [];
           }
           return [

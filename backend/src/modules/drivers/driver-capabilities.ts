@@ -2,6 +2,7 @@ import { ServiceType } from '../../database/entities/order.entity';
 import { VehicleType } from '../../database/entities/tariff.entity';
 import { driverProvidesTripOptions } from '../orders/trip-options';
 import { isPickupAllowedForLicence } from '../../common/regions/uz-regions';
+import { DeliveryTransportFilter, effectiveTransport, transportCanServe } from './courier-transport';
 
 /**
  * Haydovchi imkoniyatlari — "bu haydovchi shu buyurtmani BAJARA OLADIMI?"
@@ -37,6 +38,10 @@ export interface DriverCapabilityFilter {
   // beriladi. Haydovchi litsenziyasi shu yoki qo'shni hududga tegishli
   // bo'lishi kerak (common/regions). `null`/`undefined` = cheklov yo'q.
   pickupRegion?: string | null;
+  // Yetkazish masofasi, posilka o'lchami va transport chegaralari —
+  // piyoda/velosiped/moto kuryer uchun (`courierCanCarry`). Kuryergacha
+  // masofa geo-qidiruvdan keladi, shuning uchun tekshiruv `getNearbyDrivers` da.
+  delivery?: DeliveryTransportFilter | null;
 }
 
 /** Haydovchidan imkoniyat tekshiruvi uchun kerak bo'ladigan minimal shakl. */
@@ -45,6 +50,7 @@ export interface DriverCapabilities {
   vehicleType?: VehicleType | null;
   amenities?: string[] | null;
   taxiLicenceRegion?: string | null;
+  courierTransport?: string | null;
 }
 
 /**
@@ -84,6 +90,15 @@ export function driverMatchesCapabilities(
   if (
     filter.serviceType !== undefined &&
     !resolveDriverServiceTypes(driver.serviceTypes).includes(filter.serviceType)
+  ) {
+    return false;
+  }
+
+  // Piyoda/velosiped/moto — hech qachon odam yoki yuk tashimaydi (xizmat
+  // ro'yxati buzilgan bo'lsa ham).
+  if (
+    filter.serviceType !== undefined &&
+    !transportCanServe(effectiveTransport(driver.courierTransport), filter.serviceType)
   ) {
     return false;
   }

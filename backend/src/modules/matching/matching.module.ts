@@ -9,6 +9,7 @@ import { NotificationsModule } from '../notifications/notifications.module';
 import { UsersModule } from '../users/users.module';
 import { TariffsModule } from '../tariffs/tariffs.module';
 import { RoutingModule } from '../routing/routing.module';
+import { SettingsModule } from '../settings/settings.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { RoutingModule } from '../routing/routing.module';
     UsersModule,
     TariffsModule,
     RoutingModule,
+    SettingsModule,
   ],
   providers: [MatchingService],
   exports: [MatchingService],

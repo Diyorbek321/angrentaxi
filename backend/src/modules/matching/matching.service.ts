@@ -1,3 +1,5 @@
+import { SettingsService } from '../settings/settings.service';
+import { CourierTransportLimits, DEFAULT_COURIER_LIMITS } from '../drivers/courier-transport';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { randomUUID } from 'crypto';
@@ -64,6 +66,10 @@ interface DriverQueue {
   // SEARCH_RADIUS_STEPS_KM dagi joriy qadam. Faqat oshadi: kichik radiusdagi
   // nomzodlar tugagandagina keyingisiga o'tiladi. Eski navbatlarda yo'q — 0.
   radiusStepIndex?: number;
+  // Mashinasiz kuryer filtri (migr 059): olish → topshirish to'g'ri chiziq
+  // masofasi (km) va posilka o'lchami. Eski navbatlarda yo'q — cheklanmaydi.
+  deliveryKm?: number | null;
+  parcelSize?: string | null;
 }
 
 /** Bitta haydovchiga taklif muddati. */
@@ -163,6 +169,8 @@ export class MatchingService {
     // Hamyon rejimi filtri (docs/LEGAL-COMPLIANCE.md §14). Global modul;
     // ixtiyoriy faqat qo'lda yig'iladigan spec'lar uchun.
     @Optional() private readonly vendorCash?: VendorCashService,
+    // Kuryer transporti chegaralari (migr 059). Ixtiyoriy — qo'lda yig'iladigan spec'lar.
+    @Optional() private readonly settingsService?: SettingsService,
   ) {}
 
   /**
@@ -243,7 +251,10 @@ export class MatchingService {
 
     // Get pickup coordinates from PostGIS
     const locationResult = await this.orderRepository.query(
-      `SELECT ST_X(pickup_location::geometry) as lng, ST_Y(pickup_location::geometry) as lat FROM orders WHERE id = $1`,
+      `SELECT ST_X(pickup_location::geometry) as lng, ST_Y(pickup_location::geometry) as lat,
+              CASE WHEN dropoff_address IS NULL THEN NULL
+                   ELSE ST_Distance(pickup_location::geography, dropoff_location::geography) / 1000.0 END AS delivery_km
+         FROM orders WHERE id = $1`,
       [orderId],
     );
 
@@ -252,7 +263,12 @@ export class MatchingService {
       return;
     }
 
-    const { lat, lng } = locationResult[0] as { lat: number; lng: number };
+    const { lat, lng, delivery_km: deliveryKmRaw } = locationResult[0] as {
+      lat: number;
+      lng: number;
+      delivery_km: number | string | null;
+    };
+    const deliveryKm = deliveryKmRaw == null ? null : Number(deliveryKmRaw);
 
     // Gate matching by the tariff's tier — e.g. a Biznes ride shouldn't be
     // offered to a driver only approved up to Start. Cargo tariffs/drivers
@@ -307,6 +323,8 @@ export class MatchingService {
       pickupRegion: capabilities.pickupRegion ?? null,
       payVendor: payVendorOf(order),
       radiusStepIndex: 0,
+      deliveryKm: Number.isFinite(deliveryKm) ? deliveryKm : null,
+      parcelSize: parcelSizeOf(order),
     };
 
     // ⚠️ Navbat (deadline bilan) SEARCHING bilan DARHOL saqlanadi — bundan
@@ -608,6 +626,22 @@ export class MatchingService {
     }
   }
 
+  /** Transport chegaralari (admin sozlaydi); xatoda — standart qiymatlar. */
+  private async courierLimits(): Promise<CourierTransportLimits> {
+    try {
+      const settings = await this.settingsService?.getCourierSettings();
+      if (!settings) return DEFAULT_COURIER_LIMITS;
+      return {
+        footMaxKm: settings.courierFootMaxKm,
+        bicycleMaxKm: settings.courierBicycleMaxKm,
+        motoMaxKm: settings.courierMotoMaxKm,
+      };
+    } catch (err) {
+      this.logger.warn(`Courier limits unavailable, using defaults: ${(err as Error).message}`);
+      return DEFAULT_COURIER_LIMITS;
+    }
+  }
+
   /** Nearby drivers who are eligible, haven't refused, and aren't holding another order's offer. */
   private async findFreshCandidates(queue: DriverQueue, radiusKm: number): Promise<NearbyDriver[]> {
     const candidates = await this.driversService.getNearbyDrivers(
@@ -623,6 +657,11 @@ export class MatchingService {
         vehicleType: queue.vehicleType ?? null,
         tripOptions: queue.tripOptions ?? [],
         pickupRegion: queue.pickupRegion ?? null,
+        delivery: {
+          deliveryKm: queue.deliveryKm ?? null,
+          parcelSize: queue.parcelSize ?? null,
+          limits: await this.courierLimits(),
+        },
       },
     );
 
@@ -1009,4 +1048,11 @@ export class MatchingService {
     await this.redis.del(this.queueKey(orderId));
     await this.redis.srem(MatchingService.ACTIVE_SET_KEY, orderId);
   }
+}
+
+/** Posilka o'lchami (`orders/parcel.ts`) — faqat posilka buyurtmasida. */
+function parcelSizeOf(order: Pick<Order, 'serviceType' | 'details'>): string | null {
+  if (order.serviceType !== ServiceType.PARCEL) return null;
+  const size = (order.details as Record<string, unknown> | null)?.size;
+  return typeof size === 'string' ? size : null;
 }

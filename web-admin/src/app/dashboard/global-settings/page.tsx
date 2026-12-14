@@ -37,6 +37,7 @@ import {
   validateSafetyPolicy,
 } from '@/lib/safety-policy-settings';
 import { IntercitySettingsCard } from '@/components/intercity/IntercitySettingsCard';
+import { CourierSettingsCard } from '@/components/drivers/CourierSettingsCard';
 import { t } from '@/locales';
 
 const EMPTY_FORM: GlobalSettings = {
@@ -338,6 +339,8 @@ export default function GlobalSettingsPage() {
 
             {/* O'z endpointi va saqlash tugmasi bor — umumiy formaning "dirty" holatiga kirmaydi. */}
             <IntercitySettingsCard />
+
+            <CourierSettingsCard />
 
             <Card padding="none">
               <CardHeader title={m.maintenanceTitle} divider />

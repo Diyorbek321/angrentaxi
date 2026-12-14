@@ -114,35 +114,40 @@ async function seed(): Promise<void> {
     // chiqa olmay qolardi (`DriverVerificationService#computeBlockDeadline`).
     await queryRunner.query(`
       INSERT INTO driver_verification_requirements
-        (code, label, hint, kind, service_type, vehicle_type, cadence_days, grace_days, is_required, is_active, sort_order)
+        (code, label, hint, kind, service_type, vehicle_type, cadence_days, grace_days, is_required, is_active, sort_order, transports)
       VALUES
         -- Mavjud 4 ta KYC hujjati: bir martalik, muddatsiz.
-        ('license_front',        'Haydovchilik guvohnomasi (old tomon)',  'Ism-familiya va amal qilish muddati o''qilsin', 'document', NULL, NULL, 0,  7, true, true, 10),
-        ('license_back',         'Haydovchilik guvohnomasi (orqa tomon)', 'Toifalar ko''rinsin',                           'document', NULL, NULL, 0,  7, true, true, 20),
-        ('passport',             'Pasport',                               'Rasmli sahifa to''liq tushsin',                 'document', NULL, NULL, 0,  7, true, true, 30),
-        ('vehicle_registration', 'Texnik pasport',                        'Davlat raqami va egasi ko''rinsin',             'document', NULL, NULL, 0,  7, true, true, 40),
+        ('license_front',        'Haydovchilik guvohnomasi (old tomon)',  'Ism-familiya va amal qilish muddati o''qilsin', 'document', NULL, NULL, 0,  7, true, true, 10, '{car,moto}'),
+        ('license_back',         'Haydovchilik guvohnomasi (orqa tomon)', 'Toifalar ko''rinsin',                           'document', NULL, NULL, 0,  7, true, true, 20, '{car,moto}'),
+        ('passport',             'Pasport',                               'Rasmli sahifa to''liq tushsin',                 'document', NULL, NULL, 0,  7, true, true, 30, NULL),
+        ('vehicle_registration', 'Texnik pasport',                        'Davlat raqami va egasi ko''rinsin',             'document', NULL, NULL, 0,  7, true, true, 40, '{car,moto}'),
 
         -- Davriy ko'rik — migratsiya 017 bilan AYNAN bir xil (biznes
         -- qoidasi u yerda yozilgan): mashina 30 kunda, selfi 3 kunda,
         -- muddat o'tsa 1 kun muhlat.
-        ('selfie',                    'Selfi',                    'Yuzingiz aniq ko''rinsin, ko''zoynak va niqobsiz', 'selfie', NULL, NULL, 3, 1, true, true, 5),
-        ('vehicle_photo_front',       'Avtomobil old tomondan',   'Davlat raqami ko''rinsin',                   'vehicle_photo', NULL, NULL, 30, 1, true, true, 50),
-        ('vehicle_photo_back',        'Avtomobil orqa tomondan',  'Davlat raqami ko''rinsin',                   'vehicle_photo', NULL, NULL, 30, 1, true, true, 60),
-        ('vehicle_photo_left',        'Avtomobil chap tomondan',  'Mashina to''liq tushsin',                    'vehicle_photo', NULL, NULL, 30, 1, true, true, 70),
-        ('vehicle_photo_right',       'Avtomobil o''ng tomondan', 'Mashina to''liq tushsin',                    'vehicle_photo', NULL, NULL, 30, 1, true, true, 80),
-        ('vehicle_photo_front_seats', 'Old o''rindiqlar',         'Eshikni ochib, ikkala o''rindiq ko''rinsin', 'vehicle_photo', NULL, NULL, 30, 1, true, true, 90),
-        ('vehicle_photo_rear_seats',  'Orqa o''rindiqlar',        'Eshikni ochib, butun o''rindiq ko''rinsin',  'vehicle_photo', NULL, NULL, 30, 1, true, true, 92),
-        ('vehicle_photo_trunk',       'Bagaj',                    'Bagajni ochib, ichi to''liq ko''rinsin',     'vehicle_photo', NULL, NULL, 30, 1, true, true, 94),
+        ('selfie',                    'Selfi',                    'Yuzingiz aniq ko''rinsin, ko''zoynak va niqobsiz', 'selfie', NULL, NULL, 3, 1, true, true, 5, NULL),
+        ('vehicle_photo_front',       'Avtomobil old tomondan',   'Davlat raqami ko''rinsin',                   'vehicle_photo', NULL, NULL, 30, 1, true, true, 50, '{car}'),
+        ('vehicle_photo_back',        'Avtomobil orqa tomondan',  'Davlat raqami ko''rinsin',                   'vehicle_photo', NULL, NULL, 30, 1, true, true, 60, '{car}'),
+        ('vehicle_photo_left',        'Avtomobil chap tomondan',  'Mashina to''liq tushsin',                    'vehicle_photo', NULL, NULL, 30, 1, true, true, 70, '{car}'),
+        ('vehicle_photo_right',       'Avtomobil o''ng tomondan', 'Mashina to''liq tushsin',                    'vehicle_photo', NULL, NULL, 30, 1, true, true, 80, '{car}'),
+        ('vehicle_photo_front_seats', 'Old o''rindiqlar',         'Eshikni ochib, ikkala o''rindiq ko''rinsin', 'vehicle_photo', NULL, NULL, 30, 1, true, true, 90, '{car}'),
+        ('vehicle_photo_rear_seats',  'Orqa o''rindiqlar',        'Eshikni ochib, butun o''rindiq ko''rinsin',  'vehicle_photo', NULL, NULL, 30, 1, true, true, 92, '{car}'),
+        ('vehicle_photo_trunk',       'Bagaj',                    'Bagajni ochib, ichi to''liq ko''rinsin',     'vehicle_photo', NULL, NULL, 30, 1, true, true, 94, '{car}'),
 
         -- Faqat furgon uchun: vehicle_type = van bo'lgani uchun bu qator
         -- yengil avtomobil haydovchisining ro'yxatida UMUMAN ko'rinmaydi.
-        ('vehicle_photo_cargo_bay', 'Yuk bo''limi', 'Bo''sh holatda, eshigi ochiq', 'vehicle_photo', NULL, 'van', 30, 5, true, true, 100),
+        ('vehicle_photo_cargo_bay', 'Yuk bo''limi', 'Bo''sh holatda, eshigi ochiq', 'vehicle_photo', NULL, 'van', 30, 5, true, true, 100, '{car}'),
 
         -- Faqat OVQAT yetkazish uchun: service_type = food. Bu qator aynan
         -- xizmat turi darvozasini ishlatadi — haydovchi «Ovqat yetkazish» ni
         -- yoqmoqchi bo'lsa, avval shu foto tasdiqlangan bo'lishi kerak
         -- (DriverVerificationService#findUnmetRequirementsForServiceType).
-        ('thermal_bag_photo', 'Termo-sumka fotosi', 'Sumka ochiq holatda, ichki qismi ko''rinsin', 'vehicle_photo', 'food', NULL, 30, 5, true, true, 110);
+        ('thermal_bag_photo', 'Termo-sumka fotosi', 'Sumka ochiq holatda, ichki qismi ko''rinsin', 'vehicle_photo', 'food', NULL, 30, 5, true, true, 110, NULL),
+
+        -- Mashinasiz kuryerlar (migr 059 bilan bir xil).
+        ('bicycle_photo',    'Velosiped',                    'Velosiped to''liq tushsin, yoningizda turgan holda', 'vehicle_photo', NULL, NULL, 90, 5, true, true, 52, '{bicycle}'),
+        ('moto_photo_front', 'Moped/mototsikl old tomondan', 'Davlat raqami ko''rinsin',                          'vehicle_photo', NULL, NULL, 30, 5, true, true, 54, '{moto}'),
+        ('moto_photo_side',  'Moped/mototsikl yon tomondan', 'Transport to''liq tushsin',                         'vehicle_photo', NULL, NULL, 30, 5, true, true, 56, '{moto}');
     `);
 
     console.log('Driver verification requirements created: 4 KYC + 5 vehicle photos + 1 van-only + 1 food-only');

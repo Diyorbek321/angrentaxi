@@ -106,4 +106,8 @@ class AppConfig {
   /// Shu tezlikdan past bo'lsa (m/s), haydovchi turgan deb hisoblanadi.
   /// 1.5 m/s ≈ 5.4 km/soat — piyoda yurish tezligi.
   static const double locationIdleSpeedThreshold = 1.5;
+
+  /// Piyoda kuryer: ~1.4 km/soatdan sekin — turgan. Oddiy yurish (~1.3 m/s)
+  /// "harakatda" hisoblanadi va mijoz uni har 4 s da ko'radi.
+  static const double locationIdleSpeedThresholdFoot = 0.4;
 }

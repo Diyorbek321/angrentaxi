@@ -62,6 +62,7 @@ interface RequirementRow extends Record<string, unknown> {
   kind: DriverVerificationKind;
   serviceType: ServiceType | null;
   vehicleType: VehicleType | null;
+  transports?: string[] | null;
   cadenceDays: number;
   graceDays: number;
   isRequired: boolean;
@@ -504,6 +505,41 @@ describe('DriverServicesService', () => {
       await expect(service.updateForUser('user-1', [ServiceType.FOOD], NOW)).resolves.toMatchObject({
         enabled: [ServiceType.FOOD],
       });
+    });
+  });
+
+  describe('mashinasiz kuryer (migr 059)', () => {
+    const bike = { courierTransport: 'bicycle', serviceTypes: [ServiceType.PARCEL, ServiceType.MARKET] };
+
+    it('katalogda taksi, yuk va shaharlararo yo\'q', async () => {
+      const { service } = buildHarness({ driver: bike });
+      const summary = await service.getForUser('user-1', NOW);
+      const offered = summary.options.map((option) => option.serviceType);
+      expect(offered).not.toContain(ServiceType.TAXI);
+      expect(offered).not.toContain(ServiceType.CARGO);
+      expect(offered).not.toContain(ServiceType.INTERCITY);
+      expect(offered).toContain(ServiceType.FOOD);
+    });
+
+    it('taksini yoqishga urinish rad etiladi', async () => {
+      const { service, driverRepo } = buildHarness({ driver: bike });
+      await expect(
+        service.updateForUser('user-1', [ServiceType.PARCEL, ServiceType.TAXI], NOW),
+      ).rejects.toThrow('faqat avtomobilda');
+      expect(driverRepo.save).not.toHaveBeenCalled();
+    });
+
+    it('mashina rasmi velosipedchidan ovqatni yoqishda so\'ralmaydi, termosumka esa so\'raladi', async () => {
+      const { service } = buildHarness({
+        driver: bike,
+        requirements: [
+          requirement({ code: 'vehicle_photo_front', serviceType: ServiceType.FOOD, transports: ['car'] }),
+          requirement({ code: 'thermal_bag_photo', serviceType: ServiceType.FOOD }),
+        ],
+      });
+      const summary = await service.getForUser('user-1', NOW);
+      const food = summary.options.find((option) => option.serviceType === ServiceType.FOOD);
+      expect(food?.missingRequirements).toEqual(['thermal_bag_photo']);
     });
   });
 });

@@ -1,5 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsInt, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
+import { IsEnum, IsISO8601, IsInt, IsOptional, IsString, Max, MaxLength, Min } from 'class-validator';
+import { CourierTransport } from '../courier-transport';
 import { VehicleType } from '../../../database/entities/tariff.entity';
 
 export class CreateDriverDto {
@@ -40,6 +41,21 @@ export class CreateDriverDto {
   @IsOptional()
   @IsEnum(VehicleType)
   vehicleType?: VehicleType;
+
+  @ApiPropertyOptional({
+    enum: CourierTransport,
+    description:
+      "Kuryer sifatida ariza: foot | bicycle | moto | car. Bo'sh — taksi haydovchi " +
+      "(eski oqim). Berilsa profil posilka + market bilan boshlanadi va tug'ilgan sana majburiy.",
+  })
+  @IsOptional()
+  @IsEnum(CourierTransport)
+  courierTransport?: CourierTransport;
+
+  @ApiPropertyOptional({ example: '2000-05-17', description: "Tug'ilgan sana (YYYY-MM-DD) — kuryer uchun majburiy" })
+  @IsOptional()
+  @IsISO8601({ strict: true })
+  birthDate?: string;
 
   // ⚠️ `serviceTypes` ATAYLAB YO'Q — yangi profil doim `['taxi']` dan
   // boshlanadi. Sabab tovuq-tuxum muammosi: xizmat turini yoqish tasdiqlangan

@@ -1,0 +1,33 @@
+{
+  "drvRoleTaxi": "Taksi haydovchi",
+  "drvRoleTaxiHint": "Yo'lovchi tashish, mashina kerak",
+  "drvRoleCourier": "Kuryer",
+  "drvRoleCourierHint": "Ovqat, market va posilka yetkazish",
+  "courierApplicationTitle": "Kuryer bo'lish",
+  "courierApplicationIntro": "{phone} raqami bilan kuryer sifatida ariza bering. Admin tasdiqlagach buyurtmalar kela boshlaydi.",
+  "@courierApplicationIntro": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "courierChooseTransport": "Nimada yetkazasiz?",
+  "courierTransportFoot": "Piyoda",
+  "courierTransportFootHint": "Yaqin manzillar, ~2 km",
+  "courierTransportBicycle": "Velosiped",
+  "courierTransportBicycleHint": "Elektrovelosiped ham, ~5 km",
+  "courierTransportMoto": "Moped / moto",
+  "courierTransportMotoHint": "~12 km, guvohnoma kerak",
+  "courierTransportCar": "Mashina",
+  "courierTransportCarHint": "Masofa cheklovi yo'q",
+  "courierBirthDate": "Tug'ilgan sana",
+  "courierBirthDateHint": "Kuryer kamida 18 yoshda bo'lishi kerak",
+  "courierBirthDatePick": "Sanani tanlang",
+  "courierBirthDateRequired": "Tug'ilgan sanangizni tanlang",
+  "courierTooYoung": "Kuryer bo'lish uchun kamida 18 yoshda bo'lishingiz kerak",
+  "courierFootDocsInfo": "Transport hujjati kerak emas: pasport va selfi yetarli.",
+  "courierBicycleDocsInfo": "Guvohnoma kerak emas: pasport, selfi va velosipedning bitta rasmi yetarli.",
+  "courierMotoModel": "Moped / mototsikl modeli",
+  "courierMotoModelHint": "Masalan: Honda Dio"
+}

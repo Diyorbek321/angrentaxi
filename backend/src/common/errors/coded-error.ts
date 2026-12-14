@@ -74,6 +74,8 @@ export const ERROR_CODES = {
   intercitySeatsUnavailable: 'INTERCITY_SEATS_UNAVAILABLE',
   /** Tanlangan aniq o'rindiq hozirgina boshqa yo'lovchiga ketdi — 409 (058). */
   intercitySeatTaken: 'INTERCITY_SEAT_TAKEN',
+  /** Kuryer arizasi: yosh chegarasidan kichik (059) — 400, `details.minAge`. */
+  courierTooYoung: 'COURIER_TOO_YOUNG',
   /**
    * Yo'lovchi oxirgi kunlarda ko'p kech bekor qilgan / kelmagan — band
    * vaqtincha yopiq (naqd pilot himoyasi, 058). 409, `details.count/limit/windowDays`.

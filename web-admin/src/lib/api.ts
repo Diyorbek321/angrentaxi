@@ -194,6 +194,8 @@ export interface Driver {
   carNumber: string;
   carColor?: string;
   licenseNumber?: string;
+  /** Kuryer transporti (migr 059): foot | bicycle | moto | car. `null` — taksi haydovchi. */
+  courierTransport?: CourierTransport | null;
   /**
    * NOT returned by GET /drivers or /drivers/:id — the driver profile entity
    * has no createdAt. Registration date lives on the nested `user`; read it
@@ -861,3 +863,5 @@ export const adsApi = {
   /** `<img src>` uchun — backend'da ochiq, proksi orqali shu origin'dan. */
   imageUrl: (id: string) => `${API_PROXY_BASE_URL}/ads/${id}/image`,
 };
+
+export type CourierTransport = 'foot' | 'bicycle' | 'moto' | 'car';

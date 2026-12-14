@@ -92,7 +92,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get authWrongAppStaff =>
-      'Bu raqam bilan bu ilovaga kirib bo\'lmaydi. Admin hisobi faqat boshqaruv panelida ishlaydi; xodim va sotuvchi taksini yo\'lovchi ilovasidan chaqiradi.';
+      'Bu raqam xodim hisobi — haydovchi ilovasida ishlamaydi. Boshqaruv panelidan yoki yo\'lovchi ilovasidan foydalaning.';
 
   @override
   String cardsActionFailed(String reason) {
@@ -171,6 +171,71 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get commonSend => 'Yuborish';
+
+  @override
+  String courierApplicationIntro(String phone) {
+    return '$phone raqami bilan kuryer sifatida ariza bering. Admin tasdiqlagach buyurtmalar kela boshlaydi.';
+  }
+
+  @override
+  String get courierApplicationTitle => 'Kuryer bo\'lish';
+
+  @override
+  String get courierBicycleDocsInfo =>
+      'Guvohnoma kerak emas: pasport, selfi va velosipedning bitta rasmi yetarli.';
+
+  @override
+  String get courierBirthDate => 'Tug\'ilgan sana';
+
+  @override
+  String get courierBirthDateHint => 'Kuryer kamida 18 yoshda bo\'lishi kerak';
+
+  @override
+  String get courierBirthDatePick => 'Sanani tanlang';
+
+  @override
+  String get courierBirthDateRequired => 'Tug\'ilgan sanangizni tanlang';
+
+  @override
+  String get courierChooseTransport => 'Nimada yetkazasiz?';
+
+  @override
+  String get courierFootDocsInfo =>
+      'Transport hujjati kerak emas: pasport va selfi yetarli.';
+
+  @override
+  String get courierMotoModel => 'Moped / mototsikl modeli';
+
+  @override
+  String get courierMotoModelHint => 'Masalan: Honda Dio';
+
+  @override
+  String get courierTooYoung =>
+      'Kuryer bo\'lish uchun kamida 18 yoshda bo\'lishingiz kerak';
+
+  @override
+  String get courierTransportBicycle => 'Velosiped';
+
+  @override
+  String get courierTransportBicycleHint => 'Elektrovelosiped ham, ~5 km';
+
+  @override
+  String get courierTransportCar => 'Mashina';
+
+  @override
+  String get courierTransportCarHint => 'Masofa cheklovi yo\'q';
+
+  @override
+  String get courierTransportFoot => 'Piyoda';
+
+  @override
+  String get courierTransportFootHint => 'Yaqin manzillar, ~2 km';
+
+  @override
+  String get courierTransportMoto => 'Moped / moto';
+
+  @override
+  String get courierTransportMotoHint => '~12 km, guvohnoma kerak';
 
   @override
   String get drvAbout => 'Dastur haqida';
@@ -1172,6 +1237,18 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get drvReupload => 'Qayta yuklash';
+
+  @override
+  String get drvRoleCourier => 'Kuryer';
+
+  @override
+  String get drvRoleCourierHint => 'Ovqat, market va posilka yetkazish';
+
+  @override
+  String get drvRoleTaxi => 'Taksi haydovchi';
+
+  @override
+  String get drvRoleTaxiHint => 'Yo\'lovchi tashish, mashina kerak';
 
   @override
   String get drvRouteToCargo => 'Yukka yo\'l';

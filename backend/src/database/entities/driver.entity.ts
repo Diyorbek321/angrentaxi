@@ -10,6 +10,7 @@ import {
 import { User } from './user.entity';
 import { ServiceType } from './order.entity';
 import { VehicleType } from './tariff.entity';
+import type { CourierTransport } from '../../modules/drivers/courier-transport';
 
 /**
  * Haydovchining soliq maqomi (PQ-247, Soliq kodeksi 465/470). `null` — maqom
@@ -122,6 +123,11 @@ export class Driver {
   // bu aynan tuzatilayotgan nuqson (furgon buyurtmasi sedanga ketishi).
   @Column({ name: 'vehicle_type', type: 'varchar', nullable: true })
   vehicleType: VehicleType | null;
+
+  // Kuryer transporti (migr 059): foot | bicycle | moto | car. `null` —
+  // mashina (barcha eski haydovchilar). `modules/drivers/courier-transport.ts`.
+  @Column({ name: 'courier_transport', type: 'varchar', length: 16, nullable: true })
+  courierTransport: CourierTransport | null;
 
   // Haydovchi qabul qiladigan xizmat turlari (taxi/cargo/food/market).
   //

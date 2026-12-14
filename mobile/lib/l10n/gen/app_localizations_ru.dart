@@ -92,7 +92,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get authWrongAppStaff =>
-      'С этим номером в это приложение не войти. Аккаунт администратора работает только в панели управления; сотрудники и продавцы вызывают такси через приложение пассажира.';
+      'Это аккаунт сотрудника — в приложении водителя он не работает. Используйте панель управления или приложение пассажира.';
 
   @override
   String cardsActionFailed(String reason) {
@@ -170,6 +170,71 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get commonSend => 'Отправить';
+
+  @override
+  String courierApplicationIntro(String phone) {
+    return 'Подайте заявку курьера с номера $phone. После одобрения администратором начнут поступать заказы.';
+  }
+
+  @override
+  String get courierApplicationTitle => 'Стать курьером';
+
+  @override
+  String get courierBicycleDocsInfo =>
+      'Права не нужны: достаточно паспорта, селфи и одного фото велосипеда.';
+
+  @override
+  String get courierBirthDate => 'Дата рождения';
+
+  @override
+  String get courierBirthDateHint => 'Курьеру должно быть не меньше 18 лет';
+
+  @override
+  String get courierBirthDatePick => 'Выберите дату';
+
+  @override
+  String get courierBirthDateRequired => 'Выберите дату рождения';
+
+  @override
+  String get courierChooseTransport => 'На чём доставляете?';
+
+  @override
+  String get courierFootDocsInfo =>
+      'Документы на транспорт не нужны: достаточно паспорта и селфи.';
+
+  @override
+  String get courierMotoModel => 'Модель мопеда / мотоцикла';
+
+  @override
+  String get courierMotoModelHint => 'Например: Honda Dio';
+
+  @override
+  String get courierTooYoung =>
+      'Чтобы стать курьером, вам должно быть не меньше 18 лет';
+
+  @override
+  String get courierTransportBicycle => 'Велосипед';
+
+  @override
+  String get courierTransportBicycleHint => 'Электровелосипед тоже, ~5 км';
+
+  @override
+  String get courierTransportCar => 'Автомобиль';
+
+  @override
+  String get courierTransportCarHint => 'Без ограничения расстояния';
+
+  @override
+  String get courierTransportFoot => 'Пешком';
+
+  @override
+  String get courierTransportFootHint => 'Ближние адреса, ~2 км';
+
+  @override
+  String get courierTransportMoto => 'Мопед / мото';
+
+  @override
+  String get courierTransportMotoHint => '~12 км, нужны права';
 
   @override
   String get drvAbout => 'О приложении';
@@ -1171,6 +1236,18 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drvReupload => 'Загрузить заново';
+
+  @override
+  String get drvRoleCourier => 'Курьер';
+
+  @override
+  String get drvRoleCourierHint => 'Доставка еды, продуктов и посылок';
+
+  @override
+  String get drvRoleTaxi => 'Водитель такси';
+
+  @override
+  String get drvRoleTaxiHint => 'Перевозка пассажиров, нужен автомобиль';
 
   @override
   String get drvRouteToCargo => 'Путь к грузу';

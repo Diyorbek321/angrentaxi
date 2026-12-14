@@ -1,5 +1,6 @@
 'use client';
 
+import { courierTransportLabel } from '@/lib/courier';
 import { useRouter } from 'next/navigation';
 import { Car } from 'lucide-react';
 import { Avatar } from '@/components/ui/Avatar';
@@ -55,7 +56,12 @@ function buildColumns(): DataTableColumn<Driver>[] {
       hideBelow: 'xl',
       cell: (d) => (
         <span className="whitespace-nowrap">
-          {d.carModel || '—'}
+          {courierTransportLabel(d.courierTransport) && (
+            <span className="mr-1 rounded-full bg-surface-2 px-2 py-0.5 text-xs font-medium text-ink">
+              {courierTransportLabel(d.courierTransport)}
+            </span>
+          )}
+          {d.carModel || (d.courierTransport ? '' : '—')}
           {d.carColor && <span className="text-muted"> · {d.carColor}</span>}
         </span>
       ),

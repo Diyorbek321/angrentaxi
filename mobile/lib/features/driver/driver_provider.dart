@@ -16,6 +16,7 @@ import 'package:angren_taxi/features/driver/legal/legal_rejection.dart';
 import 'package:angren_taxi/features/driver/wallet/wallet_error_messages.dart';
 import 'package:angren_taxi/features/driver/wallet/wallet_messages.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
+import 'package:angren_taxi/shared/models/courier_transport.dart';
 import 'package:angren_taxi/shared/models/driver.dart';
 import 'package:angren_taxi/shared/models/driver_bonus_progress.dart';
 import 'package:angren_taxi/shared/models/driver_document.dart';
@@ -192,6 +193,14 @@ class DriverProvider extends ChangeNotifier {
 
   /// Joylashuv yuborish ritmini boshqaradi (harakatda tez, turganda sekin).
   final LocationPingGate _pingGate = LocationPingGate();
+
+  /// Piyoda kuryer sekin yuradi — "turgan" chegarasi unga moslanadi.
+  void _applyTransportPingRhythm() {
+    _pingGate.idleSpeedThreshold =
+        _driver?.courierTransport == CourierTransport.foot
+            ? AppConfig.locationIdleSpeedThresholdFoot
+            : AppConfig.locationIdleSpeedThreshold;
+  }
 
   DriverProviderState get state => _state;
   String? get error => _error;
@@ -418,6 +427,7 @@ class DriverProvider extends ChangeNotifier {
       final response = await _apiClient.get(ApiEndpoints.driverProfile);
       final data = response.data as Map<String, dynamic>;
       _driver = Driver.fromJson(data['data'] as Map<String, dynamic>);
+      _applyTransportPingRhythm();
       notifyListeners();
     } catch (e, st) {
       CrashReporting.reportHandled(e, st, 'DriverProvider.loadProfile');
@@ -434,6 +444,7 @@ class DriverProvider extends ChangeNotifier {
       final data = response.data as Map<String, dynamic>;
       final driverJson = data['data'] as Map<String, dynamic>;
       _driver = Driver.fromJson(driverJson);
+      _applyTransportPingRhythm();
       _onboardingStatus = _driver!.userStatus == 'pending'
           ? DriverOnboardingStatus.pendingApproval
           : DriverOnboardingStatus.approved;
@@ -449,6 +460,8 @@ class DriverProvider extends ChangeNotifier {
     String? carNumber,
     String? licensePlate,
     int? carYear,
+    CourierTransport? courierTransport,
+    DateTime? birthDate,
   }) async {
     _setState(DriverProviderState.loading);
     try {
@@ -461,6 +474,9 @@ class DriverProvider extends ChangeNotifier {
           if (licensePlate != null && licensePlate.isNotEmpty)
             'licensePlate': licensePlate,
           if (carYear != null) 'carYear': carYear,
+          if (courierTransport != null)
+            'courierTransport': courierTransport.apiValue,
+          if (birthDate != null) 'birthDate': isoDate(birthDate),
         },
       );
       _onboardingStatus = DriverOnboardingStatus.pendingApproval;
@@ -1455,3 +1471,17 @@ DriverProvider buildDriverProvider() => DriverProvider(
       locationService: sl<LocationService>(),
       localStorage: sl<LocalStorage>(),
     );
+
+/// `YYYY-MM-DD` — backend `birthDate` (Postgres `date`).
+String isoDate(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+/// To'liq yillar (tug'ilgan kun aynan bugun bo'lsa — hisoblanadi).
+int fullYearsSince(DateTime birth, DateTime now) {
+  var years = now.year - birth.year;
+  if (now.month < birth.month ||
+      (now.month == birth.month && now.day < birth.day)) {
+    years -= 1;
+  }
+  return years;
+}

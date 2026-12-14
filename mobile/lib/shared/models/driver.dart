@@ -1,3 +1,4 @@
+import 'package:angren_taxi/shared/models/courier_transport.dart';
 import 'package:angren_taxi/shared/models/trip_option.dart';
 import 'package:equatable/equatable.dart';
 
@@ -21,6 +22,7 @@ class Driver extends Equatable {
     this.carYear,
     this.approvedTariffTier = 1,
     this.amenities = const [],
+    this.courierTransport,
     String? userId,
   }) : userId = userId ?? id;
 
@@ -46,6 +48,12 @@ class Driver extends Equatable {
   // Safar opsiyalari: haydovchi taklif qila oladigan qo'shimchalar (bola
   // o'rindig'i, hayvon, ...). Matching faqat shularga mos safarni yuboradi.
   final List<TripOption> amenities;
+  // Kuryer transporti (migr 059). `null` — taksi haydovchi (mashina).
+  final CourierTransport? courierTransport;
+
+  /// Mashinasiz kuryer: piyoda, velosiped yoki moto.
+  bool get isCarless =>
+      courierTransport != null && courierTransport != CourierTransport.car;
   // From the nested `user` object on GET /drivers/me — 'pending' means this
   // driver applied but hasn't been approved by an admin/manager yet.
   final String? userStatus;
@@ -98,6 +106,7 @@ class Driver extends Equatable {
       carYear: json['carYear'] as int?,
       amenities: TripOption.listFromApi(json['amenities']),
       approvedTariffTier: (json['approvedTariffTier'] as int?) ?? 1,
+      courierTransport: CourierTransport.fromApi(json['courierTransport']),
       userId: (json['userId'] as String?) ?? (user?['id'] as String?),
     );
   }
@@ -120,6 +129,7 @@ class Driver extends Equatable {
         'userStatus': userStatus,
         'carYear': carYear,
         'approvedTariffTier': approvedTariffTier,
+        'courierTransport': courierTransport?.apiValue,
         'userId': userId,
       };
 
@@ -142,6 +152,7 @@ class Driver extends Equatable {
     int? carYear,
     int? approvedTariffTier,
     List<TripOption>? amenities,
+    CourierTransport? courierTransport,
     String? userId,
   }) {
     return Driver(
@@ -163,6 +174,7 @@ class Driver extends Equatable {
       carYear: carYear ?? this.carYear,
       approvedTariffTier: approvedTariffTier ?? this.approvedTariffTier,
       amenities: amenities ?? this.amenities,
+      courierTransport: courierTransport ?? this.courierTransport,
       userId: userId ?? this.userId,
     );
   }
@@ -190,5 +202,6 @@ class Driver extends Equatable {
         approvedTariffTier,
         userId,
         amenities,
+        courierTransport,
       ];
 }
