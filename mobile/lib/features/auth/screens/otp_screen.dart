@@ -7,6 +7,7 @@ import 'package:angren_taxi/features/auth/auth_provider.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/utils/formatters.dart';
 import 'package:angren_taxi/shared/widgets/app_button.dart';
+import 'package:angren_taxi/shared/widgets/app_empty_state.dart';
 import 'package:angren_taxi/shared/widgets/error_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -164,6 +165,12 @@ class _OtpScreenState extends State<OtpScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const AppStateIllustration(
+          icon: Icons.sms_rounded,
+          size: 64,
+          iconSize: 30,
+        ),
+        const SizedBox(height: kSpace4),
         Text(
           context.l10n.shOtpHeading,
           style: const TextStyle(
@@ -201,21 +208,30 @@ class _OtpScreenState extends State<OtpScreen> {
       length: 6,
       controller: _otpController,
       keyboardType: TextInputType.number,
-      animationType: AnimationType.fade,
       pinTheme: PinTheme(
         shape: PinCodeFieldShape.box,
         borderRadius: BorderRadius.circular(kRadiusSm),
         fieldHeight: kControlHeight,
         fieldWidth: kMinTapTarget,
-        activeFillColor: kSurface,
-        // Tanlangan katak — kPrimary chegara (yorug' fonda 5.38:1),
-        // mint chegara oq ustida atigi 2.12:1 berardi.
-        selectedFillColor: kMintTint,
-        inactiveFillColor: kSurface2,
-        activeColor: kPrimary,
-        selectedColor: kPrimary,
-        inactiveColor: kSurface2,
+        // Bo'sh katak — OQ yuza + ko'rinadigan chegara (ilgari kSurface2
+        // fon ustida kSurface2 katak deyarli ko'rinmasdi).
+        inactiveFillColor: kSurface,
+        inactiveColor: kLineStrong,
+        // Kursor turgan katak — qalin qora chegara (fokus 3:1 dan yuqori).
+        selectedFillColor: kSurface,
+        selectedColor: kInk,
+        selectedBorderWidth: 2,
+        // To'ldirilgan katak — brend sarig'i tinti, qora raqam.
+        activeFillColor: kMintTint,
+        activeColor: kInk,
+        borderWidth: 1.5,
       ),
+      textStyle: const TextStyle(
+        fontSize: kFontH2,
+        fontWeight: FontWeight.w800,
+        color: kInk,
+      ),
+      animationType: AnimationType.scale,
       enableActiveFill: true,
       // Katakchalar ORTIDAGI yashirin matn maydoni mavzudan `filled` fonni
       // olib, 6 katakni birlashtiruvchi kulrang yo'lak chizardi.

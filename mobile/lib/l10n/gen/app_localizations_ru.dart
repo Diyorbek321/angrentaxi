@@ -2995,6 +2995,20 @@ class AppLocalizationsRu extends AppLocalizations {
   String get paxEnterAddress => 'Введите адрес';
 
   @override
+  String get paxEtaHeroAlmost => 'Почти на месте';
+
+  @override
+  String get paxEtaHeroAlmostCaption => 'Готовьтесь выходить';
+
+  @override
+  String get paxEtaHeroCaption => 'Водитель в пути';
+
+  @override
+  String paxEtaHeroMinutes(int minutes) {
+    return '$minutes мин';
+  }
+
+  @override
   String get paxExtras => 'Пожелания';
 
   @override

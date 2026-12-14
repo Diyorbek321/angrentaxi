@@ -570,7 +570,7 @@ class _TxnRow extends StatelessWidget {
     // like settled money.
     final amountColor = txn.isPending
         ? agSubtle
-        : (txn.isCredit ? agGreenText : agText);
+        : (txn.isCredit ? kSuccessDeep : agText);
 
     final sign = txn.isCredit ? '+' : '−';
     final when = Formatters.formatDateTime(txn.createdAt);
@@ -598,7 +598,7 @@ class _TxnRow extends StatelessWidget {
           children: [
             _RowIcon(
               icon: icon,
-              color: txn.isCredit && !txn.isPending ? agGreenText : agSubtle,
+              color: txn.isCredit && !txn.isPending ? kSuccessDeep : agSubtle,
             ),
             const SizedBox(width: kSpace3),
             Expanded(

@@ -22,12 +22,13 @@ SS = 4  # silliq chet uchun ichki kattalashtirish
 OUT = Path(__file__).resolve().parent.parent / "assets" / "map"
 
 # Ranglar `lib/core/config/app_theme.dart` va eski ikonalardan.
-MINT = (0x1F, 0xCA, 0x8E, 255)
-MINT_INK = (0x06, 0x23, 0x1A, 255)
-PRIMARY = (0x0C, 0x7A, 0x4D, 255)
+# 2026-12-14 brend: sariq-qora (app_theme.dart 1c). Nomlar tarixiy.
+MINT = (0xF5, 0xC5, 0x18, 255)
+MINT_INK = (0x17, 0x18, 0x1A, 255)
+PRIMARY = (0x17, 0x18, 0x1A, 255)
 DANGER = (0xE5, 0x49, 0x4E, 255)
 ME_BLUE = (0x1D, 0x4E, 0xD8, 255)
-INK = (0x0F, 0x1B, 0x22, 255)
+INK = (0x17, 0x18, 0x1A, 255)
 WHITE = (255, 255, 255, 255)
 
 
@@ -105,7 +106,7 @@ def car():
 
 
 def pickup():
-    # 32 dp: olish nuqtasi — yashil halqa.
+    # 32 dp: olish nuqtasi — qora halqa.
     c = Canvas(32, 32)
     cx = cy = 16
     c.shadow_circle(cx, cy, 12.5)
@@ -168,7 +169,7 @@ POI_COLORS = {
     "education": (0xB8, 0x7A, 0x12, 255),
     "shop": (0x7A, 0x52, 0xC2, 255),
     "fuel": (0x4F, 0x62, 0x6C, 255),
-    "bank": PRIMARY,
+    "bank": (0x0C, 0x7A, 0x4D, 255),
     "transport": ME_BLUE,
     "civic": (0x5B, 0x6B, 0x73, 255),
 }

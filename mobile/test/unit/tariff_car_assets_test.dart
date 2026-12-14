@@ -25,21 +25,22 @@ import 'package:flutter_test/flutter_test.dart';
 /// Fayl nomi → kuzov rangi. Kuzov — tarifni ajratadigan yagona rang,
 /// shuning uchun bog'lanish shu yerda yozib qo'yiladi.
 const Map<String, Color> _bodyColor = {
-  'car_econom': kPrimary, // #0C7A4D
-  'car_comfort': kInk, // #0F1B22
-  'car_business': kPrimaryPressed, // #084F32
-  'car_van': kInkMuted, // #5A6C75
+  // 2026-12-14 brend: sariq-qora. Tejamkor — klassik sariq taksi.
+  'car_econom': kCta, // #F5C518
+  'car_comfort': kInk, // #17181A
+  'car_business': kInkGradientEnd, // #33353A grafit
+  'car_van': kInkMuted, // #5E6268
 };
 
-/// Oyna ranglari old→orqa yorug'likdan to'qqa boradi. `#6FE4B8` —
-/// `kMintSoft` tokeni; `#CFEDE0` va `#9FE3C6` esa app_theme.dart da
-/// token EMAS, shuning uchun ular Dart kodiga ko'chirilmaydi va faqat
-/// SVG ichida, shu yerdagi ro'yxatda qoladi.
-const Set<String> _glass = {'#CFEDE0', '#9FE3C6', '#6FE4B8'};
+/// Oyna ranglari old→orqa yorug'likdan to'qqa boradi (neytral shisha);
+/// `#FFE27A` — fara/stop chiroqlari (`kMintSoft`). Shisha tonlari
+/// app_theme.dart da token EMAS, shuning uchun ular faqat SVG ichida va
+/// shu yerdagi ro'yxatda qoladi.
+const Set<String> _glass = {'#E6EEF5', '#C9D6E0', '#A9BBC8', '#FFE27A'};
 
 /// G'ildirak: shina `kInk`, markaz `kSurface3`.
-const String _tyre = '#0F1B22';
-const String _hub = '#E2EBEC';
+const String _tyre = '#17181A';
+const String _hub = '#E5E5E1';
 
 String _hex(Color c) =>
     '#${c.toARGB32().toRadixString(16).substring(2).toUpperCase()}';
@@ -143,9 +144,9 @@ void main() {
         final svg = await loadSvg(name);
 
         // Soya ishlatilmagani uchun chuqurlikni faqat shu farq beradi.
-        expect(svg, contains('fill="#CFEDE0"'),
+        expect(svg, contains('fill="#E6EEF5"'),
             reason: '$name.svg: old oyna toni yo\'q');
-        expect(svg, contains('fill="#6FE4B8"'),
+        expect(svg, contains('fill="#A9BBC8"'),
             reason: '$name.svg: orqa/eng to\'q ton yo\'q');
       }
     });

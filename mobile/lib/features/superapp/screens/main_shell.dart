@@ -1,6 +1,8 @@
 import 'dart:ui';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_haptics.dart';
+import 'package:angren_taxi/core/config/app_motion.dart';
 import 'package:angren_taxi/core/push/push_tap_router.dart';
 import 'package:angren_taxi/features/legal/legal_acceptance_gate.dart';
 import 'package:angren_taxi/features/superapp/screens/cart_screen.dart';
@@ -25,8 +27,8 @@ import 'package:provider/provider.dart';
 // TANLANGAN TAB UCHTA MUSTAQIL SIGNAL bilan farqlanadi — rang yolg'iz
 // yetarli emas:
 //   1. SHAKL  — to'ldirilgan ikonka (tanlanmaganda kontur);
-//   2. YUZA   — ikonka ortida `agTint` tabletka;
-//   3. RANG   — `kPrimary`.
+//   2. YUZA   — ikonka ortida brend SARIQ tabletka (markazdan kengayadi);
+//   3. RANG   — qora ikonka sariq ustida (10.90:1), qora yorliq.
 //
 // RANG QOIDASI. Tanlanmagan holatda IKONKA `kInkSubtle` (3.67:1 — WCAG
 // 1.4.11 grafik element uchun 3:1 dan yuqori), YORLIQ esa `kInkMuted`
@@ -57,10 +59,10 @@ class _SuperappShellState extends State<SuperappShell> {
   }
 
   List<_TabDef> _tabs(BuildContext context) => [
-        _TabDef(context.l10n.saTabHome, Icons.home_outlined, Icons.home_rounded),
-        _TabDef(context.l10n.saTabOrders, Icons.receipt_long_outlined, Icons.receipt_long_rounded),
-        _TabDef(context.l10n.saCart, Icons.shopping_bag_outlined, Icons.shopping_bag_rounded),
-        _TabDef(context.l10n.saTabProfile, Icons.person_outline_rounded, Icons.person_rounded),
+        _TabDef(context.l10n.saTabHome, AppIcons.home, AppIcons.homeFill),
+        _TabDef(context.l10n.saTabOrders, AppIcons.orders, AppIcons.ordersFill),
+        _TabDef(context.l10n.saCart, AppIcons.bag, AppIcons.bagFill),
+        _TabDef(context.l10n.saTabProfile, AppIcons.user, AppIcons.userFill),
       ];
 
   /// Savat tabining indeksi — nishon faqat shu elementga qo'yiladi.
@@ -195,7 +197,7 @@ class _NavItem extends StatelessWidget {
     // Tanlanmagan YORLIQ esa `kInkMuted` (agSubtle, 5.47:1). 11px matnni
     // `kInkSubtle` bilan yozish qoidabuzarlik bo'lardi — yorliqlar doim
     // ko'rinadigan navda esa aynan matn eng ko'p o'qiladigan qism.
-    final iconColor = active ? agPrimary : agMuted;
+    final iconColor = active ? agOnCta : agMuted;
     final labelColor = active ? agPrimary : agSubtle;
 
     return Semantics(
@@ -226,22 +228,29 @@ class _NavItem extends StatelessWidget {
                 clipBehavior: Clip.none,
                 alignment: Alignment.center,
                 children: [
+                  // Tanlanganda tabletka markazdan kengayib, sariqqa
+                  // to'ladi; ikonka yengil "sakraydi" (prujina).
                   AnimatedContainer(
-                    duration: kDurationFast,
-                    curve: kEaseStandard,
-                    width: _pillWidth,
+                    duration: AppMotion.duration(context, AppMotion.slow),
+                    curve: AppMotion.emphasized,
+                    width: active ? _pillWidth : _pillHeight,
                     height: _pillHeight,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       // Tabletka — uchinchi signal (yuza). Tanlanmaganda
                       // butunlay shaffof, ya'ni nav tinch qoladi.
-                      color: active ? agTint : Colors.transparent,
+                      color: active ? kCta : Colors.transparent,
                       borderRadius: BorderRadius.circular(kRadiusFull),
                     ),
-                    child: Icon(
-                      active ? tab.activeIcon : tab.icon,
-                      color: iconColor,
-                      size: 23,
+                    child: AnimatedScale(
+                      scale: active ? 1.0 : 0.92,
+                      duration: AppMotion.duration(context, AppMotion.slow),
+                      curve: AppMotion.spring,
+                      child: Icon(
+                        active ? tab.activeIcon : tab.icon,
+                        color: iconColor,
+                        size: 23,
+                      ),
                     ),
                   ),
                   if (badge != null)

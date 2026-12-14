@@ -25,6 +25,7 @@ import 'package:angren_taxi/shared/utils/formatters.dart';
 import 'package:angren_taxi/shared/widgets/adaptive_map_panel.dart';
 import 'package:angren_taxi/shared/widgets/ag_map_fab.dart';
 import 'package:angren_taxi/shared/widgets/ag_option_chips.dart';
+import 'package:angren_taxi/shared/widgets/animated_price.dart';
 import 'package:angren_taxi/shared/widgets/ag_route_panel.dart';
 import 'package:angren_taxi/shared/widgets/ag_tariff_card.dart';
 import 'package:angren_taxi/shared/widgets/app_empty_state.dart';
@@ -816,7 +817,7 @@ class _TariffSelectScreenState extends State<TariffSelectScreen> {
                         height: 24,
                         child: CircularProgressIndicator(
                           strokeWidth: 2.5,
-                          valueColor: AlwaysStoppedAnimation<Color>(kOnPrimary),
+                          valueColor: AlwaysStoppedAnimation<Color>(kOnCta),
                         ),
                       )
                     // NIMAGA `FittedBox`, `Flexible` EMAS.
@@ -846,7 +847,7 @@ class _TariffSelectScreenState extends State<TariffSelectScreen> {
                               style: const TextStyle(
                                 fontSize: kFontH3,
                                 fontWeight: FontWeight.w800,
-                                color: kOnPrimary,
+                                color: kOnCta,
                               ),
                             ),
                             if (price != null) ...[
@@ -856,34 +857,20 @@ class _TariffSelectScreenState extends State<TariffSelectScreen> {
                                   width: 5,
                                   height: 5,
                                   decoration: BoxDecoration(
-                                    color: kOnPrimary.withValues(alpha: 0.7),
+                                    color: kOnCta.withValues(alpha: 0.7),
                                     shape: BoxShape.circle,
                                   ),
                                 ),
                               ),
                               const SizedBox(width: kSpace2),
                               // Tarif almashtirilganda narx sakramaydi —
-                              // eskisi o'chib, yangisi paydo bo'ladi.
-                              AnimatedSwitcher(
-                                duration: kDurationBase,
-                                transitionBuilder: (child, anim) =>
-                                    FadeTransition(
-                                  opacity: anim,
-                                  child: SizeTransition(
-                                    sizeFactor: anim,
-                                    axis: Axis.horizontal,
-                                    child: child,
-                                  ),
-                                ),
-                                child: Text(
-                                  Formatters.formatPrice(price),
-                                  key: ValueKey(price),
-                                  maxLines: 1,
-                                  style: const TextStyle(
-                                    fontSize: kFontH3,
-                                    fontWeight: FontWeight.w800,
-                                    color: kOnPrimary,
-                                  ),
+                              // eski narxdan yangisiga sanab o'tadi.
+                              AnimatedPrice(
+                                amount: price,
+                                style: const TextStyle(
+                                  fontSize: kFontH3,
+                                  fontWeight: FontWeight.w800,
+                                  color: kOnCta,
                                 ),
                               ),
                             ],

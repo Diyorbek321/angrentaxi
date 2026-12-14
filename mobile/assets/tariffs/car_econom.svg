@@ -15,18 +15,18 @@
            L89 19 L106 21.5 C110 22 112 25 112 29 L112 34 Q112 37 109 37
            L98 37 A10 10 0 0 0 78 37 L42 37 A10 10 0 0 0 22 37
            L11 37 Q8 37 8 34 Z"
-        fill="#0C7A4D"/>
+        fill="#F5C518"/>
 
   <!-- Oynalar old→orqa yorug'likdan to'qqa boradi: yassi siluetda
        chuqurlikni faqat shu farq beradi, soya ishlatilmaydi. -->
-  <path d="M42 17 L49.5 10 L61 10 L61 17 Z" fill="#CFEDE0"/>
-  <path d="M64 10 L76 10 L83 17 L64 17 Z" fill="#6FE4B8"/>
+  <path d="M42 17 L49.5 10 L61 10 L61 17 Z" fill="#E6EEF5"/>
+  <path d="M64 10 L76 10 L83 17 L64 17 Z" fill="#A9BBC8"/>
 
-  <rect x="9" y="24" width="6" height="4" rx="1.6" fill="#6FE4B8"/>
-  <rect x="105" y="25.5" width="5.5" height="3.5" rx="1.5" fill="#6FE4B8"/>
+  <rect x="9" y="24" width="6" height="4" rx="1.6" fill="#FFE27A"/>
+  <rect x="105" y="25.5" width="5.5" height="3.5" rx="1.5" fill="#FFE27A"/>
 
-  <circle cx="32" cy="37" r="8.5" fill="#0F1B22"/>
-  <circle cx="32" cy="37" r="3.4" fill="#E2EBEC"/>
-  <circle cx="88" cy="37" r="8.5" fill="#0F1B22"/>
-  <circle cx="88" cy="37" r="3.4" fill="#E2EBEC"/>
+  <circle cx="32" cy="37" r="8.5" fill="#17181A"/>
+  <circle cx="32" cy="37" r="3.4" fill="#E5E5E1"/>
+  <circle cx="88" cy="37" r="8.5" fill="#17181A"/>
+  <circle cx="88" cy="37" r="3.4" fill="#E5E5E1"/>
 </svg>

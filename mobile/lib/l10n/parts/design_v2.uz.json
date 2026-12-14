@@ -1,0 +1,13 @@
+{
+  "paxEtaHeroMinutes": "{minutes} daq",
+  "@paxEtaHeroMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "paxEtaHeroCaption": "Haydovchi yo'lda",
+  "paxEtaHeroAlmost": "Yetib kelyapti",
+  "paxEtaHeroAlmostCaption": "Chiqishga tayyorlaning"
+}

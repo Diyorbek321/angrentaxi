@@ -9,6 +9,7 @@
 // Testlar ATAYLAB ma'lumot darajasida yozilgan (manzil, narx, holat nomi,
 // dona soni) — ya'ni ular kartaning ichki tuzilishi o'zgarsa ham
 // yashil qoladi, lekin yo'lovchi ko'radigan FAKT yo'qolsa qizaradi.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
 import 'package:angren_taxi/core/socket/socket_service.dart';
@@ -354,7 +355,7 @@ void main() {
 
     await pumpOrders(tester);
 
-    expect(find.byIcon(Icons.local_shipping_rounded), findsOneWidget);
+    expect(find.byIcon(AppIcons.cargo), findsOneWidget);
     expect(find.textContaining('Yuk ·'), findsOneWidget);
   });
 
@@ -440,10 +441,10 @@ void main() {
     expect(find.text('3 ta mahsulot'), findsOneWidget); // market
 
     // Farq FAQAT ikonkada — to'rttasi ham bittadan.
-    expect(find.byIcon(Icons.local_taxi_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.local_shipping_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.restaurant_rounded), findsOneWidget);
-    expect(find.byIcon(Icons.storefront_rounded), findsOneWidget);
+    expect(find.byIcon(AppIcons.taxi), findsOneWidget);
+    expect(find.byIcon(AppIcons.cargo), findsOneWidget);
+    expect(find.byIcon(AppIcons.food), findsOneWidget);
+    expect(find.byIcon(AppIcons.market), findsOneWidget);
   });
 
   testWidgets(

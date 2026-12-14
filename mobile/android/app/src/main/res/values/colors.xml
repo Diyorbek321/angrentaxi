@@ -4,7 +4,9 @@
          oyna foni: u ko'rinadigan har qanday lahzada (sahifa o'tishi, xarita
          platform view'i ulanishi, klaviatura o'lchami o'zgarishi) ekran
          QORA emas, ilova fonida qoladi. -->
-    <color name="app_background">#FFF4F7F8</color>
-    <!-- kPrimary — bildirishnoma aksenti. -->
-    <color name="notification_accent">#FF0C7A4D</color>
+    <color name="app_background">#FFF5F5F3</color>
+    <!-- kPrimary — bildirishnoma aksenti (sariq-qora brend: qora). -->
+    <color name="notification_accent">#FF17181A</color>
+    <!-- kCta — kirish ekrani foni (ikonka va BootSplash bilan bir xil). -->
+    <color name="brand_yellow">#FFF5C518</color>
 </resources>

@@ -46,14 +46,14 @@ class LoadingWidget extends StatelessWidget {
                   gradient: kGradientCta,
                   boxShadow: [
                     BoxShadow(
-                      color: kPrimary.withValues(alpha: 0.32),
+                      color: kCtaShadow.withValues(alpha: 0.38),
                       blurRadius: 16,
                       offset: const Offset(0, 6),
                     ),
                   ],
                 ),
-                // kGradientCta ustidagi ikona — har doim kOnPrimary (5.38:1).
-                child: Icon(icon, color: kOnPrimary, size: 28),
+                // kGradientCta ustidagi ikona — har doim kOnCta (qora, 10.90:1).
+                child: Icon(icon, color: kOnCta, size: 28),
               ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(
                     begin: 1,
                     end: 1.08,

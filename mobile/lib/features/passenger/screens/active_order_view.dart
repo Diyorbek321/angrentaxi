@@ -1,4 +1,5 @@
 import 'package:angren_taxi/core/config/app_haptics.dart';
+import 'package:angren_taxi/core/config/app_motion.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/location/location_service.dart';
@@ -186,6 +187,28 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
       oldWidget.driverLocation.removeListener(_onDriverMoved);
       widget.driverLocation.addListener(_onDriverMoved);
     }
+    final previous = oldWidget.order.status;
+    final current = widget.order.status;
+    if (previous != current) _onStatusChanged(previous, current);
+  }
+
+  /// Safarning katta lahzalari telefon orqali ham SEZILADI — yo'lovchi
+  /// ekranga qaramay turgan bo'lishi mumkin (cho'ntakda, stol ustida).
+  ///
+  /// Faqat ijobiy, oldinga siljish o'tishlari: bekor qilish va xatolar
+  /// o'z joyida (bekor qilish oynasi, `AppHaptics.warning`) ishlanadi.
+  void _onStatusChanged(OrderStatus previous, OrderStatus current) {
+    final foundDriver = previous == OrderStatus.searching &&
+        (current == OrderStatus.driverAssigned ||
+            current == OrderStatus.driverEnRoute);
+    if (foundDriver) {
+      AppHaptics.success();
+    } else if (current == OrderStatus.driverArrived) {
+      // "Chiqing" — eng muhim signal, eng sezilarli zarba.
+      AppHaptics.heavy();
+    } else if (current == OrderStatus.inProgress) {
+      AppHaptics.impact();
+    }
   }
 
   @override
@@ -356,71 +379,84 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
 
     return AdaptiveMapPanel(
       layered: true,
-      child: Column(
-        key: _panelContentKey,
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // Holat nishoni qisqarishi mumkin, SOS tugmasi esa YO'Q —
-              // u qat'iy 48dp tegish maydoniga ega bo'lishi shart.
-              // (Tor yon panelda — 360dp — bu qator toshib ketardi.)
-              Flexible(child: _buildStatusChip(order.status)),
-              const SizedBox(width: kSpace2),
-              _buildSosButton(order),
+      // Kontent o'zgarsa (qidiruv → haydovchi kartasi → kutish bloki) panel
+      // sakramaydi, yumshoq o'sadi/qisqaradi. O'lchanadigan `Column`
+      // (`_panelContentKey`) ichkarida darhol haqiqiy balandligini oladi —
+      // kamera hisobi animatsiyani kutmaydi.
+      child: AnimatedSize(
+        duration: AppMotion.duration(context, AppMotion.slow),
+        curve: AppMotion.emphasized,
+        alignment: Alignment.topCenter,
+        child: Column(
+          key: _panelContentKey,
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // Holat nishoni qisqarishi mumkin, SOS tugmasi esa YO'Q —
+                // u qat'iy 48dp tegish maydoniga ega bo'lishi shart.
+                // (Tor yon panelda — 360dp — bu qator toshib ketardi.)
+                Flexible(child: _buildStatusChip(order.status)),
+                const SizedBox(width: kSpace2),
+                _buildSosButton(order),
+              ],
+            ),
+            // Qidiruv — o'z SHAKLIGA ega holat (radar, vaqt, bo'sh haydovchilar),
+            // haydovchi kartasi yoki ETA bilan adashtirilmaydi.
+            if (order.status == OrderStatus.searching) ...[
+              const SizedBox(height: kSpace3),
+              AgSurfaceCard(
+                padding: const EdgeInsets.all(kSpace3),
+                child: SearchingStatusCard(
+                  startedAt: widget.searchStartedAt,
+                  nearbyFreeDrivers: widget.nearbyFreeDrivers,
+                  onRefreshNearby: widget.onRefreshNearby,
+                ),
+              ),
             ],
-          ),
-          // Qidiruv — o'z SHAKLIGA ega holat (radar, vaqt, bo'sh haydovchilar),
-          // haydovchi kartasi yoki ETA bilan adashtirilmaydi.
-          if (order.status == OrderStatus.searching) ...[
+            _buildEtaBanner(order),
+            // ⚠️ ETA BANNERI O'RNIGA TUSHADI. Haydovchi yetib kelgach ETA
+            // yo'qoladi (sanaydigan narsa qolmaydi) va aynan o'sha joyda
+            // kutish bloki paydo bo'ladi — yo'lovchining ko'zi allaqachon
+            // shu nuqtada.
+            _buildWaitingBlock(order),
+            _buildMeterBlock(order),
             const SizedBox(height: kSpace3),
+            // Posilka: qabul qiluvchiga aytiladigan topshirish kodi — haydovchi
+            // usiz yakunlay olmaydi, shuning uchun haydovchi kartasidan yuqorida.
+            // Qaytarish yo'lida kod endi kerak emas — o'rnida qaytarish kartasi.
+            if (order.isParcel && order.isReturning) ...[
+              ParcelReturnCard(
+                order: order,
+                returnFeePercent: widget.returnFeePercent,
+                busy: widget.isBusy,
+                onConfirm: widget.onConfirmReturned,
+              ),
+              const SizedBox(height: kSpace2),
+            ] else if (order.isParcel && order.deliveryPin != null) ...[
+              ParcelPinCard(pin: order.deliveryPin!),
+              const SizedBox(height: kSpace2),
+            ],
+            if (order.driver != null) ...[
+              _DriverCardEntrance(
+                // Haydovchi almashsa (qayta tayinlash) — lahza yana o'ynaydi.
+                key: ValueKey('driver-card-${order.driver!.id}'),
+                child: AgSurfaceCard(child: _buildDriverInfo(order)),
+              ),
+              const SizedBox(height: kSpace2),
+            ],
             AgSurfaceCard(
               padding: const EdgeInsets.all(kSpace3),
-              child: SearchingStatusCard(
-                startedAt: widget.searchStartedAt,
-                nearbyFreeDrivers: widget.nearbyFreeDrivers,
-                onRefreshNearby: widget.onRefreshNearby,
-              ),
+              child: _buildRouteInfo(order),
             ),
-          ],
-          _buildEtaBanner(order),
-          // ⚠️ ETA BANNERI O'RNIGA TUSHADI. Haydovchi yetib kelgach ETA
-          // yo'qoladi (sanaydigan narsa qolmaydi) va aynan o'sha joyda
-          // kutish bloki paydo bo'ladi — yo'lovchining ko'zi allaqachon
-          // shu nuqtada.
-          _buildWaitingBlock(order),
-          _buildMeterBlock(order),
-          const SizedBox(height: kSpace3),
-          // Posilka: qabul qiluvchiga aytiladigan topshirish kodi — haydovchi
-          // usiz yakunlay olmaydi, shuning uchun haydovchi kartasidan yuqorida.
-          // Qaytarish yo'lida kod endi kerak emas — o'rnida qaytarish kartasi.
-          if (order.isParcel && order.isReturning) ...[
-            ParcelReturnCard(
-              order: order,
-              returnFeePercent: widget.returnFeePercent,
-              busy: widget.isBusy,
-              onConfirm: widget.onConfirmReturned,
-            ),
+            const SizedBox(height: kSpace3),
+            _buildActions(order),
             const SizedBox(height: kSpace2),
-          ] else if (order.isParcel && order.deliveryPin != null) ...[
-            ParcelPinCard(pin: order.deliveryPin!),
-            const SizedBox(height: kSpace2),
+            _buildCancelButton(order),
           ],
-          if (order.driver != null) ...[
-            AgSurfaceCard(child: _buildDriverInfo(order)),
-            const SizedBox(height: kSpace2),
-          ],
-          AgSurfaceCard(
-            padding: const EdgeInsets.all(kSpace3),
-            child: _buildRouteInfo(order),
-          ),
-          const SizedBox(height: kSpace3),
-          _buildActions(order),
-          const SizedBox(height: kSpace2),
-          _buildCancelButton(order),
-        ],
+        ),
       ),
     );
   }
@@ -431,10 +467,12 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
     final tone = switch (status) {
       // Qidiruv — oddiy, kutilgan holat; ogohlantirish (⚠) belgisi
       // yo'lovchini bekorga xavotirga solardi.
-      OrderStatus.searching => AppStatusTone.info,
+      // Jarayondagi holatlar — brend sarig'i (ko'k "info" ilovaning
+      // sariq-qora tilidan begona edi).
+      OrderStatus.searching => AppStatusTone.brand,
       OrderStatus.driverAssigned ||
       OrderStatus.driverEnRoute =>
-        AppStatusTone.info,
+        AppStatusTone.brand,
       OrderStatus.driverArrived ||
       OrderStatus.inProgress ||
       OrderStatus.completed =>
@@ -442,9 +480,32 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
       OrderStatus.cancelled => AppStatusTone.danger,
       _ => AppStatusTone.neutral,
     };
+    // Holat almashganda nishon "sakrab" emas, yangi holat ko'tarilib
+    // chiqadi — ko'z o'zgarishni sezadi, lekin diqqat o'g'irlanmaydi.
     return Align(
       alignment: Alignment.centerLeft,
-      child: AppStatusBadge(label: status.label, tone: tone),
+      child: AnimatedSwitcher(
+        duration: AppMotion.duration(context, AppMotion.base),
+        switchInCurve: AppMotion.spring,
+        switchOutCurve: AppMotion.exit,
+        layoutBuilder: (current, previous) => Stack(
+          alignment: Alignment.centerLeft,
+          children: [...previous, if (current != null) current],
+        ),
+        transitionBuilder: (child, animation) => FadeTransition(
+          opacity: animation,
+          child: ScaleTransition(
+            scale: Tween<double>(begin: 0.85, end: 1).animate(animation),
+            alignment: Alignment.centerLeft,
+            child: child,
+          ),
+        ),
+        child: AppStatusBadge(
+          key: ValueKey(status),
+          label: status.label,
+          tone: tone,
+        ),
+      ),
     );
   }
 
@@ -741,52 +802,118 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
     );
   }
 
+  /// Haydovchi kelayotganda panelning MARKAZI: katta "N daq" va qaysi
+  /// mashinani kutish kerakligi. Yo'lovchi bu ekranga eng ko'p qaraydi —
+  /// va unga kerak bo'lgan yagona savol "qachon?". Ilgari bu kichik
+  /// nishondagi oddiy jumla edi.
   Widget _buildEtaContent(Order order) {
     final etaMinutes = _etaMinutesToPickup(order);
     if (etaMinutes == null) return const SizedBox.shrink();
 
-    final text = etaMinutes < 1
-        ? context.l10n.paxDriverAlmostThere
-        : context.l10n.paxDriverEta(etaMinutes);
+    final l10n = context.l10n;
+    final almost = etaMinutes < 1;
+    final value = almost ? l10n.paxEtaHeroAlmost : l10n.paxEtaHeroMinutes(etaMinutes);
+    final caption = almost ? l10n.paxEtaHeroAlmostCaption : l10n.paxEtaHeroCaption;
+    final driver = order.driver;
+    final car = driver == null
+        ? ''
+        : '${driver.carColor} ${driver.carModel}'.trim();
 
     return Padding(
-      padding: const EdgeInsets.only(top: kSpace2),
-      child: Align(
-        alignment: Alignment.centerLeft,
+      padding: const EdgeInsets.only(top: kSpace3),
+      child: Semantics(
+        container: true,
+        liveRegion: true,
+        label: almost ? l10n.paxDriverAlmostThere : l10n.paxDriverEta(etaMinutes),
+        excludeSemantics: true,
         child: Container(
-          padding: const EdgeInsets.symmetric(
-              horizontal: kSpace3, vertical: kSpace2),
+          padding: const EdgeInsets.fromLTRB(kSpace4, kSpace3, kSpace4, kSpace3),
           decoration: BoxDecoration(
-            // Mint tinted yuza — ustidagi matn/ikona kPrimary (5.38:1).
-            color: kMintTint,
-            borderRadius: BorderRadius.circular(kRadiusSm),
+            gradient: kGradientMint,
+            borderRadius: BorderRadius.circular(kRadiusLg),
           ),
           child: Row(
-            mainAxisSize: MainAxisSize.min,
             children: [
-              const ExcludeSemantics(
-                child:
-                    Icon(Icons.access_time_rounded, size: 16, color: kPrimary),
-              ),
-              const SizedBox(width: kSpace1 + 2),
-              Flexible(
-                child: Text(
-                  text,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: kFontLabel,
-                    color: kPrimary,
-                  ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Daqiqa o'zgarganda raqam pastdan "aylanib" keladi —
+                    // ko'z yangilanganini sezadi.
+                    AnimatedSwitcher(
+                      duration: AppMotion.duration(context, AppMotion.slow),
+                      switchInCurve: AppMotion.emphasized,
+                      transitionBuilder: (child, animation) => FadeTransition(
+                        opacity: animation,
+                        child: SlideTransition(
+                          position: Tween<Offset>(
+                            begin: const Offset(0, 0.4),
+                            end: Offset.zero,
+                          ).animate(animation),
+                          child: child,
+                        ),
+                      ),
+                      layoutBuilder: (current, previous) => Stack(
+                        alignment: Alignment.centerLeft,
+                        children: [...previous, if (current != null) current],
+                      ),
+                      child: Text(
+                        value,
+                        key: ValueKey(value),
+                        maxLines: 1,
+                        style: const TextStyle(
+                          fontSize: kFontDisplay,
+                          fontWeight: FontWeight.w800,
+                          color: kOnMint,
+                          height: 1.1,
+                          fontFeatures: [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      caption,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: kFontLabel,
+                        fontWeight: FontWeight.w600,
+                        color: kOnMint,
+                      ),
+                    ),
+                  ],
                 ),
               ),
+              if (car.isNotEmpty) ...[
+                const SizedBox(width: kSpace3),
+                Flexible(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      const Icon(Icons.local_taxi_rounded, size: 28, color: kOnMint),
+                      const SizedBox(height: 2),
+                      Text(
+                        car,
+                        maxLines: 2,
+                        textAlign: TextAlign.end,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: kFontLabel,
+                          fontWeight: FontWeight.w600,
+                          color: kOnMint,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ],
           ),
         ),
       ),
     );
   }
+
 
   // --------------------------------------------------------------------
   // KUTISH BLOKI — YO'LOVCHI TOMONI.
@@ -1004,20 +1131,26 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
     final driver = order.driver!;
     return Row(
       children: [
-        // ATAYLAB SAQLANADI: haydovchi avatarining mint gradient halqasi —
-        // sof dekorativ, ma'no tashimaydi.
-        const ExcludeSemantics(
-          child: Padding(
-            padding: EdgeInsets.all(2.5),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: kGradientMint,
-              ),
-              child: CircleAvatar(
-                radius: 24,
-                backgroundColor: kSurface,
-                child: Icon(Icons.person_rounded, color: kPrimary, size: 26),
+        // Avatar: brend sarig'i ustida ism harfi (baho ekrani bilan bir xil).
+        // Ilgari kulrang "odamcha" ikonasi turardi va gradient halqa
+        // avatar bilan bir o'lchamda bo'lgani uchun ko'rinmasdi.
+        ExcludeSemantics(
+          child: Container(
+            width: 52,
+            height: 52,
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: kGradientMint,
+            ),
+            alignment: Alignment.center,
+            child: Text(
+              driver.name.trim().isEmpty
+                  ? '?'
+                  : driver.name.trim()[0].toUpperCase(),
+              style: const TextStyle(
+                fontSize: kFontH2,
+                fontWeight: FontWeight.w800,
+                color: kOnMint,
               ),
             ),
           ),
@@ -1049,8 +1182,17 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
                   // bilan topadi (bir xil oq Cobalt'lar ko'p). Ilgari u
                   // kulrang mayda matn ichida edi; endi raqam lavhasiga
                   // o'xshash, eng ko'zga tashlanadigan element.
+                  //
+                  // Tor ekranda (360dp, katta shrift) uzun raqam reyting bilan
+                  // sig'masdi — lavha kesilmaydi, butunligicha kichrayadi.
                   if (driver.carNumber.isNotEmpty) ...[
-                    _PlateBadge(number: driver.carNumber),
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: _PlateBadge(number: driver.carNumber),
+                      ),
+                    ),
                     const SizedBox(width: kSpace3),
                   ],
                   const ExcludeSemantics(
@@ -1187,6 +1329,75 @@ class _PlateBadge extends StatelessWidget {
           letterSpacing: 0.5,
           fontFeatures: [FontFeature.tabularFigures()],
         ),
+      ),
+    );
+  }
+}
+
+
+/// "Haydovchi topildi" lahzasi: karta pastdan ko'tarilib, yengil prujina
+/// bilan joyiga tushadi. Yo'lovchi kutgan eng muhim xabar — u oddiy qator
+/// bo'lib paydo bo'lmasligi kerak.
+///
+/// Faqat BIR MARTA o'ynaydi (birinchi qurilishda); keyingi qayta qurishlar
+/// (ETA, joylashuv yangilanishi) uni qayta boshlamaydi. Harakat kamaytirilgan
+/// bo'lsa — animatsiyasiz.
+class _DriverCardEntrance extends StatefulWidget {
+  const _DriverCardEntrance({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<_DriverCardEntrance> createState() => _DriverCardEntranceState();
+}
+
+class _DriverCardEntranceState extends State<_DriverCardEntrance>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 520),
+  );
+
+  late final Animation<double> _fade = CurvedAnimation(
+    parent: _controller,
+    curve: const Interval(0, 0.5, curve: Curves.easeOut),
+  );
+
+  late final Animation<double> _scale = Tween<double>(begin: 0.92, end: 1)
+      .animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutBack));
+
+  late final Animation<Offset> _slide = Tween<Offset>(
+    begin: const Offset(0, 0.25),
+    end: Offset.zero,
+  ).animate(CurvedAnimation(parent: _controller, curve: AppMotion.emphasized));
+
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (AppMotion.reduced(context)) {
+      _controller.value = 1;
+    } else {
+      _controller.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FadeTransition(
+      opacity: _fade,
+      child: SlideTransition(
+        position: _slide,
+        child: ScaleTransition(scale: _scale, child: widget.child),
       ),
     );
   }

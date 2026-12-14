@@ -3005,6 +3005,20 @@ class AppLocalizationsUz extends AppLocalizations {
   String get paxEnterAddress => 'Manzilni kiriting';
 
   @override
+  String get paxEtaHeroAlmost => 'Yetib kelyapti';
+
+  @override
+  String get paxEtaHeroAlmostCaption => 'Chiqishga tayyorlaning';
+
+  @override
+  String get paxEtaHeroCaption => 'Haydovchi yo\'lda';
+
+  @override
+  String paxEtaHeroMinutes(int minutes) {
+    return '$minutes daq';
+  }
+
+  @override
   String get paxExtras => 'Qo\'shimcha';
 
   @override

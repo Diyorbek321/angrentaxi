@@ -729,7 +729,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
                 // ular orasida silliq o'ta oladi. (Gradient ↔ tekis rang
                 // o'tishi sakrab ko'rinardi.)
                 //
-                // Oflayn: to'q yashil CTA gradienti (oq matn 5.38:1).
+                // Oflayn: sariq CTA gradienti (qora matn 10.90:1).
                 // Onlayn: to'q "ink" gradient — harakat endi "to'xtatish".
                 // Bloklangan: tekis `kPrimaryDisabled` + `kInkMuted` yozuv
                 // (4.88:1) — tugma bosilmasligi ko'rinib turadi.
@@ -746,10 +746,10 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
               child: AnimatedSwitcher(
                 duration: kDurationBase,
                 child: isLoading
-                    ? const AdaptiveProgress(
-                        key: ValueKey('loading'),
+                    ? AdaptiveProgress(
+                        key: const ValueKey('loading'),
                         size: 22,
-                        color: kOnPrimary,
+                        color: isOnline ? kOnPrimary : kOnCta,
                       )
                     : Text(
                         isOnline
@@ -761,7 +761,9 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
                           // yozuv 64dp tugma ichida yo'qolib ketadi.
                           fontSize: kFontH3,
                           fontWeight: FontWeight.w800,
-                          color: canToggle ? kOnPrimary : kInkMuted,
+                          color: canToggle
+                              ? (isOnline ? kOnPrimary : kOnCta)
+                              : kInkMuted,
                         ),
                       ),
               ),

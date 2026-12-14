@@ -1,5 +1,6 @@
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
+import 'package:angren_taxi/shared/widgets/app_empty_state.dart';
 import 'package:flutter/material.dart';
 
 // ============================================================================
@@ -21,7 +22,11 @@ class AppErrorState extends StatelessWidget {
     this.onRetry,
     this.retryLabel,
     this.compact = false,
+    this.icon,
   });
+
+  /// Illyustratsiyadagi ikonka (standart — "bulut uzildi").
+  final IconData? icon;
 
   final String message;
   final String? title;
@@ -44,20 +49,11 @@ class AppErrorState extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              ExcludeSemantics(
-                child: Container(
-                  width: iconBox,
-                  height: iconBox,
-                  decoration: const BoxDecoration(
-                    color: kErrorLight,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.error_outline_rounded,
-                    size: compact ? 30 : 40,
-                    color: kError,
-                  ),
-                ),
+              AppStateIllustration(
+                icon: icon ?? Icons.cloud_off_rounded,
+                size: iconBox,
+                iconSize: compact ? 30 : 40,
+                tone: AppStateTone.error,
               ),
               SizedBox(height: compact ? kSpace3 : kSpace5),
               Text(

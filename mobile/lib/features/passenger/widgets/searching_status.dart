@@ -181,7 +181,7 @@ class _SearchingStatusCardState extends State<SearchingStatusCard>
 }
 
 /// Pulslanuvchi radar halqasi: markazda mashina, atrofida kengayib so'nuvchi
-/// to'lqin. 1.8 s, past amplituda — "tizim ishlayapti" belgisi, diqqat
+/// ikki to'lqin. 1.8 s, past amplituda — "tizim ishlayapti" belgisi, diqqat
 /// tortuvchi emas.
 class _Radar extends StatelessWidget {
   const _Radar({required this.pulse});
@@ -189,6 +189,20 @@ class _Radar extends StatelessWidget {
   final Animation<double> pulse;
 
   static const double _size = 48;
+
+  /// Kengayib so'nuvchi halqa; [t] — 0..1 bosqich.
+  static Widget _wave(double t) {
+    final eased = Curves.easeOut.transform(t);
+    final diameter = _size * (0.55 + 0.45 * eased);
+    return Container(
+      width: diameter,
+      height: diameter,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: kCtaShadow.withValues(alpha: 0.30 * (1 - t)),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -198,18 +212,14 @@ class _Radar extends StatelessWidget {
       child: AnimatedBuilder(
         animation: pulse,
         builder: (context, child) {
+          // Ikki to'lqin yarim davr farq bilan: biri so'nayotganda keyingisi
+          // tug'iladi — radar hech qachon "bo'sh" turmaydi.
           final t = pulse.value;
           return Stack(
             alignment: Alignment.center,
             children: [
-              Container(
-                width: _size * (0.55 + 0.45 * t),
-                height: _size * (0.55 + 0.45 * t),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: kPrimary.withValues(alpha: 0.22 * (1 - t)),
-                ),
-              ),
+              _wave(t),
+              _wave((t + 0.5) % 1),
               child!,
             ],
           );
@@ -217,8 +227,8 @@ class _Radar extends StatelessWidget {
         child: Container(
           width: _size * 0.55,
           height: _size * 0.55,
-          decoration: const BoxDecoration(shape: BoxShape.circle, color: kPrimary),
-          child: const Icon(Icons.local_taxi_rounded, size: 16, color: kOnPrimary),
+          decoration: const BoxDecoration(shape: BoxShape.circle, color: kCta),
+          child: const Icon(Icons.local_taxi_rounded, size: 16, color: kOnCta),
         ),
       ),
     );

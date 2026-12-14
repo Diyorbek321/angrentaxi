@@ -35,24 +35,29 @@ enum AppStatusTone {
 
   /// Ma'nosiz / arxiv / noaniq.
   neutral,
+
+  /// Jarayondagi asosiy oqim (qidiruv, haydovchi yo'lda) — brend sarig'i.
+  brand,
 }
 
 extension AppStatusToneStyle on AppStatusTone {
   Color get background => switch (this) {
-        AppStatusTone.success => kMintTint,
+        AppStatusTone.success => kSuccessLight,
         AppStatusTone.info => kInfoLight,
         AppStatusTone.warning => kWarningLight,
         AppStatusTone.danger => kErrorLight,
         AppStatusTone.neutral => kSurface2,
+        AppStatusTone.brand => kMintTint,
       };
 
   /// Matn va ikona rangi — hammasi oq/tint yuzada 4.5:1 dan yuqori.
   Color get foreground => switch (this) {
-        AppStatusTone.success => kPrimary, // 4.95:1 mint tint ustida
+        AppStatusTone.success => kSuccessDeep, // 4.95:1 yashil tint ustida
         AppStatusTone.info => kInfoDeep, // 6.70:1
         AppStatusTone.warning => kWarningDeep, // 5.02:1
         AppStatusTone.danger => kErrorDeep, // 6.47:1
-        AppStatusTone.neutral => kInkMuted, // 4.88:1
+        AppStatusTone.neutral => kInkMuted, // 5.33:1
+        AppStatusTone.brand => kInk, // 16.52:1 sariq tint ustida
       };
 
   /// Rangni ko'rmaydigan foydalanuvchi uchun ZAXIRA signal.
@@ -62,6 +67,7 @@ extension AppStatusToneStyle on AppStatusTone {
         AppStatusTone.warning => Icons.warning_amber_rounded,
         AppStatusTone.danger => Icons.cancel_rounded,
         AppStatusTone.neutral => Icons.remove_circle_outline_rounded,
+        AppStatusTone.brand => Icons.local_taxi_rounded,
       };
 }
 

@@ -22,37 +22,38 @@ export 'package:angren_taxi/core/config/app_theme.dart';
 
 // --- Brand: INTERAKTIV qatlam (to'q yashil) ---
 /// Interaktiv to'ldirish (tugma, faol holat). Oq matn bilan 5.38:1.
-const Color agPrimary = kPrimary; // #0C7A4D
-const Color agPrimaryHover = kPrimaryHover; // #0A6741
-const Color agPrimaryPressed = kPrimaryPressed; // #084F32
+const Color agPrimary = kPrimary; // #17181A
+const Color agPrimaryHover = kPrimaryHover; // #2B2D30
+const Color agPrimaryPressed = kPrimaryPressed; // #000000
 
 /// Interaktiv to'ldirish ustidagi matn — OQ.
-const Color agOnPrimary = kOnPrimary; // #FFFFFF
+const Color agOnPrimary = kOnPrimary; // #FFFFFF (qora kPrimary ustida)
+const Color agOnCta = kOnCta; // #17181A — sariq CTA/sarlavha ustida
 
 /// Yorug' fonda ma'noli yashil MATN / ikona (5.38:1).
-const Color agGreenText = kPrimary; // #0C7A4D
+const Color agGreenText = kPrimary; // #17181A (nomi tarixiy)
 
 // --- Brand: AKSENT qatlam (mint) ---
 /// ⚠️ Mint yorug' yuzada MA'NO tashimaydi (oq ustida 2.12:1).
 /// Faqat: ink matn ortidagi to'ldirish, dekorativ element, qorong'i yuza.
-const Color agMint = kMint; // #1FCA8E
-const Color agBright = kMintBright; // #27D89B
-const Color agGreen = kMintDeep; // #10A064 — aksent gradient oxiri
-const Color agTint = kMintTint; // #E6FAF2 — chip/badge foni
+const Color agMint = kMint; // #F5C518 sariq
+const Color agBright = kMintBright; // #FFD43B
+const Color agGreen = kMintDeep; // #B38600 (nomi tarixiy)
+const Color agTint = kMintTint; // #FFF7D6 — chip/badge foni
 
 /// Mint TO'LDIRISH ustidagi matn (7.84:1). Mint ustida oq ishlatmang.
-const Color agOnMint = kOnMint; // #06231A
+const Color agOnMint = kOnMint; // #17181A
 
 // --- Neutrals ---
-const Color agInk = kInk; // #0F1B22
-const Color agBg = kBackground; // #F4F7F8
+const Color agInk = kInk; // #17181A
+const Color agBg = kBackground; // #F5F5F3
 const Color agSurface = kSurface; // #FFFFFF
-const Color agSurface2 = kSurface2; // #EDF3F4
-const Color agText = kInk; // #0F1B22
-const Color agSubtle = kInkMuted; // #5A6C75 (AA 5.47:1)
-const Color agMuted = kInkSubtle; // #78888F (large/UI 3.67:1)
-const Color agDivider = kDivider; // #F1F4F6
-const Color agBorder = kLine; // #E4E9ED
+const Color agSurface2 = kSurface2; // #EFEFEC
+const Color agText = kInk; // #17181A
+const Color agSubtle = kInkMuted; // #5E6268 (AA 6.14:1)
+const Color agMuted = kInkSubtle; // #80858B (large/UI 3.72:1)
+const Color agDivider = kDivider; // #F2F2EF
+const Color agBorder = kLine; // #E7E7E3
 
 // --- Status ---
 const Color agRed = kError; // #E5484D
@@ -128,7 +129,7 @@ class _AgPrimaryButtonState extends State<AgPrimaryButton> {
   @override
   Widget build(BuildContext context) {
     final enabled = widget.onPressed != null && !widget.isLoading;
-    final fg = enabled ? agOnPrimary : kInkMuted;
+    final fg = enabled ? agOnCta : kInkMuted;
 
     return Semantics(
       button: true,
@@ -154,7 +155,7 @@ class _AgPrimaryButtonState extends State<AgPrimaryButton> {
               : widget.height,
           decoration: BoxDecoration(
             color: enabled
-                ? (_pressed ? kPrimaryPressed : null)
+                ? (_pressed ? kCtaPressed : null)
                 : kPrimaryDisabled,
             gradient: enabled && !_pressed ? agCta : null,
             borderRadius: BorderRadius.circular(kRadiusMd),

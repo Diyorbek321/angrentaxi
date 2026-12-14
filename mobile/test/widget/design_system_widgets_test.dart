@@ -11,7 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// Dizayn tizimining umumiy vidjetlari uchun testlar.
 ///
 /// Bu testlar KO'RINISHNI emas, **shartnomani** tasdiqlaydi:
-///   - interaktiv to'ldirish `kPrimary`, mint EMAS (kontrast 5.38:1 vs 2.12:1)
+///   - asosiy tugma sariq `kCta` + qora yozuv (10.90:1), oq yozuv EMAS
 ///   - holat faqat rang bilan berilmaydi (ikonka + matn ham bor)
 ///   - tegish maydonlari 48dp dan kichik emas
 ///   - yuklanish skeleton bilan, ekran o'quvchi uchun e'lon qilinadi
@@ -30,7 +30,7 @@ Widget _hostReducedMotion(Widget child) => MediaQuery(
 
 void main() {
   group('AppButton', () {
-    testWidgets('interaktiv to\'ldirish kPrimary — mint EMAS', (tester) async {
+    testWidgets('asosiy tugma sariq kCta, yozuv qora kOnCta', (tester) async {
       await tester.pumpWidget(
         _host(AppButton(label: 'Davom etish', onPressed: () {})),
       );
@@ -39,9 +39,12 @@ void main() {
       final bg = button.style!.backgroundColor!
           .resolve(<WidgetState>{});
 
-      expect(bg, kPrimary);
-      // Mint yorug' fonda oq matn bilan 2.12:1 beradi — tugmada bo'lishi mumkin emas.
-      expect(bg, isNot(kMint));
+      // Brend (2026-12-14): asosiy tugma SARIQ, yozuv QORA (10.90:1).
+      expect(bg, kCta);
+      final fg = button.style!.foregroundColor!.resolve(<WidgetState>{});
+      expect(fg, kOnCta);
+      // Sariq ustida oq matn ~1.6:1 — tugmada bo'lishi mumkin emas.
+      expect(fg, isNot(const Color(0xFFFFFFFF)));
     });
 
     testWidgets('disabled holat kPrimaryDisabled fon + kInkMuted yozuv',
@@ -62,7 +65,7 @@ void main() {
       );
     });
 
-    testWidgets('pressed holatda fon to\'qlashadi, matn oq qoladi',
+    testWidgets('pressed holatda fon to\'qlashadi, matn qora qoladi',
         (tester) async {
       await tester.pumpWidget(
         _host(AppButton(label: 'Davom etish', onPressed: () {})),
@@ -71,11 +74,11 @@ void main() {
       final button = tester.widget<ElevatedButton>(find.byType(ElevatedButton));
       expect(
         button.style!.backgroundColor!.resolve(<WidgetState>{WidgetState.pressed}),
-        kPrimaryPressed,
+        kCtaPressed,
       );
       expect(
         button.style!.foregroundColor!.resolve(<WidgetState>{WidgetState.pressed}),
-        kOnPrimary,
+        kOnCta,
       );
     });
 
@@ -122,10 +125,13 @@ void main() {
       expect(icons.length, AppStatusTone.values.length);
     });
 
-    testWidgets('success matni kPrimary — mint emas (mint tint ustida 4.95:1)',
+    testWidgets('success — yashil semantika (yashil tint ustida 4.95:1)',
         (tester) async {
-      expect(AppStatusTone.success.foreground, kPrimary);
-      expect(AppStatusTone.success.background, kMintTint);
+      expect(AppStatusTone.success.foreground, kSuccessDeep);
+      expect(AppStatusTone.success.background, kSuccessLight);
+      // Jarayondagi oqim — brend sarig'i, qora matn.
+      expect(AppStatusTone.brand.foreground, kInk);
+      expect(AppStatusTone.brand.background, kMintTint);
       expect(AppStatusTone.danger.foreground, kErrorDeep);
       expect(AppStatusTone.warning.foreground, kWarningDeep);
       expect(AppStatusTone.info.foreground, kInfoDeep);
@@ -248,15 +254,19 @@ void main() {
   });
 
   group('Token shartnomasi', () {
-    test('kPrimary interaktiv, kMint aksent — ular bir xil EMAS', () {
-      expect(kPrimary, const Color(0xFF0C7A4D));
-      expect(kMint, const Color(0xFF1FCA8E));
+    test('brend: kPrimary qora (interaktiv), kMint/kCta sariq (aksent, CTA)',
+        () {
+      expect(kPrimary, const Color(0xFF17181A));
+      expect(kMint, const Color(0xFFF5C518));
+      expect(kCta, kMint);
+      expect(kOnCta, kOnMint);
       expect(kPrimary, isNot(kMint));
     });
 
-    test('success semantikasi alohida yashil kiritmaydi', () {
-      expect(kSuccess, kMint);
-      expect(kSuccessDeep, kPrimary);
+    test('success semantikasi brenddan ALOHIDA — yashil', () {
+      expect(kSuccess, const Color(0xFF1FCA8E));
+      expect(kSuccessDeep, const Color(0xFF0C7A4D));
+      expect(kSuccess, isNot(kMint));
     });
 
     test('radius va spacing shkalalari kanonik qiymatlarda', () {

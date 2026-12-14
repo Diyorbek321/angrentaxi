@@ -1,4 +1,5 @@
 import 'package:angren_taxi/core/config/app_haptics.dart';
+import 'package:angren_taxi/core/config/app_motion.dart';
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
@@ -49,6 +50,26 @@ class _RateDriverScreenState extends State<RateDriverScreen>
   final List<AnimationController> _starControllers = [];
   final List<Animation<double>> _starScales = [];
 
+  /// "Yetib keldingiz" lahzasi: avatar prujina bilan kattalashadi, ustiga
+  /// yashil belgi tushadi. Ekran ochilganda bir marta o'ynaydi.
+  late final AnimationController _arrival = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
+  late final Animation<double> _avatarScale = CurvedAnimation(
+    parent: _arrival,
+    curve: const Interval(0, 0.6, curve: Curves.elasticOut),
+  );
+  late final Animation<double> _badgeScale = CurvedAnimation(
+    parent: _arrival,
+    curve: const Interval(0.45, 0.85, curve: Curves.easeOutBack),
+  );
+  late final Animation<double> _headerFade = CurvedAnimation(
+    parent: _arrival,
+    curve: const Interval(0.2, 0.7, curve: Curves.easeOut),
+  );
+  bool _arrivalStarted = false;
+
   /// Tanlangan tayyor summa. `null` — chaqim tanlanmagan (ixtiyoriy).
   int? _selectedTip;
 
@@ -87,7 +108,20 @@ class _RateDriverScreenState extends State<RateDriverScreen>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_arrivalStarted) return;
+    _arrivalStarted = true;
+    if (AppMotion.reduced(context)) {
+      _arrival.value = 1;
+    } else {
+      _arrival.forward();
+    }
+  }
+
+  @override
   void dispose() {
+    _arrival.dispose();
     _commentController.dispose();
     _customTipController.dispose();
     for (final c in _starControllers) {
@@ -99,14 +133,19 @@ class _RateDriverScreenState extends State<RateDriverScreen>
   void _onStarTapped(int index) {
     final newScore = index + 1;
     setState(() => _selectedScore = newScore);
+    AppHaptics.select();
+    if (AppMotion.reduced(context)) return;
 
-    // Animate all stars up to and including the tapped one.
-    for (int i = 0; i < 5; i++) {
-      if (i <= index) {
-        _starControllers[i]
-            .forward()
-            .then((_) => _starControllers[i].reverse());
-      }
+    // Yulduzlar bir vaqtda emas, chapdan o'ngga TO'LQIN bo'lib yonadi —
+    // ko'z bahoning "to'lib borishini" ko'radi.
+    for (int i = 0; i <= index; i++) {
+      Future<void>.delayed(Duration(milliseconds: 45 * i), () {
+        if (!mounted) return;
+        final controller = _starControllers[i];
+        controller.forward(from: 0).then((_) {
+          if (mounted) controller.reverse();
+        });
+      });
     }
   }
 
@@ -287,39 +326,83 @@ class _RateDriverScreenState extends State<RateDriverScreen>
                         // Avatar — mint dekorativ to'ldirish, ustidagi harf ink
                         // (7.84:1), hech qachon oq (2.12:1).
                         ExcludeSemantics(
-                          child: Container(
-                            width: 80,
-                            height: 80,
-                            decoration: const BoxDecoration(
-                              color: kMint,
-                              shape: BoxShape.circle,
-                            ),
-                            alignment: Alignment.center,
-                            child: Text(
-                              avatarLetter,
-                              style: const TextStyle(
-                                fontSize: kFontDisplay,
-                                fontWeight: FontWeight.w800,
-                                color: kOnMint,
-                              ),
+                          child: SizedBox(
+                            width: 88,
+                            height: 88,
+                            child: Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                ScaleTransition(
+                                  scale: _avatarScale,
+                                  child: Container(
+                                    width: 80,
+                                    height: 80,
+                                    decoration: const BoxDecoration(
+                                      color: kMint,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Text(
+                                      avatarLetter,
+                                      style: const TextStyle(
+                                        fontSize: kFontDisplay,
+                                        fontWeight: FontWeight.w800,
+                                        color: kOnMint,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                // "Yetib keldingiz" — safar muvaffaqiyatli
+                                // tugaganini bildiruvchi belgi.
+                                Positioned(
+                                  right: 0,
+                                  bottom: 0,
+                                  child: ScaleTransition(
+                                    scale: _badgeScale,
+                                    child: Container(
+                                      width: 30,
+                                      height: 30,
+                                      decoration: BoxDecoration(
+                                        color: kSuccessDeep,
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                          color: kBackground,
+                                          width: 3,
+                                        ),
+                                      ),
+                                      child: const Icon(
+                                        Icons.check_rounded,
+                                        size: 16,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
                         const SizedBox(height: kSpace4),
-                        Text(
-                          widget.driverName,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: kFontH1,
-                            fontWeight: FontWeight.w800,
-                            color: kInk,
+                        FadeTransition(
+                          opacity: _headerFade,
+                          child: Text(
+                            widget.driverName,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: kFontH1,
+                              fontWeight: FontWeight.w800,
+                              color: kInk,
+                            ),
                           ),
                         ),
                         const SizedBox(height: kSpace1 + 2),
-                        Text(
-                          context.l10n.paxRateHowWasTrip,
-                          style: const TextStyle(
-                              fontSize: kFontTitle, color: kInkMuted),
+                        FadeTransition(
+                          opacity: _headerFade,
+                          child: Text(
+                            context.l10n.paxRateHowWasTrip,
+                            style: const TextStyle(
+                                fontSize: kFontTitle, color: kInkMuted),
+                          ),
                         ),
                         const SizedBox(height: kSpace6),
 

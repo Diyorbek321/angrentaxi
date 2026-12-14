@@ -1904,6 +1904,17 @@
   },
   "paxEditProfile": "Ma'lumotlarni tahrirlash",
   "paxEnterAddress": "Manzilni kiriting",
+  "paxEtaHeroAlmost": "Yetib kelyapti",
+  "paxEtaHeroAlmostCaption": "Chiqishga tayyorlaning",
+  "paxEtaHeroCaption": "Haydovchi yo'lda",
+  "paxEtaHeroMinutes": "{minutes} daq",
+  "@paxEtaHeroMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "paxExtras": "Qo'shimcha",
   "paxExtrasCount": "Qo'shimcha · {count}",
   "@paxExtrasCount": {

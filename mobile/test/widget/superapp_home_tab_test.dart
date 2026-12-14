@@ -24,6 +24,7 @@
 // bilan bir xil naqsh) — hech qanday haqiqiy so'rov yo'q.
 // Navigatsiya: `/passenger/home` nomli marshrut test zaxirasiga ulanadi,
 // aks holda haqiqiy xarita ekrani ko'tarilardi.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
 import 'package:angren_taxi/core/socket/socket_service.dart';
@@ -268,7 +269,7 @@ void main() {
   /// yashiringan, lekin widget daraxtida ko'rinadi).
   Finder notifButton() => find
       .ancestor(
-        of: find.byIcon(Icons.notifications_rounded),
+        of: find.byIcon(AppIcons.bell),
         matching: find.byType(AgIconButton),
       )
       .first;

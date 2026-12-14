@@ -76,10 +76,10 @@ class SupportScreen extends StatelessWidget {
                             width: 50,
                             height: 50,
                             decoration: BoxDecoration(
-                                color: agOnPrimary.withValues(alpha: 0.22),
+                                color: agOnCta.withValues(alpha: 0.22),
                                 borderRadius: BorderRadius.circular(kRadiusMd)),
                             child: const Icon(Icons.forum_rounded,
-                                color: agOnPrimary, size: 27),
+                                color: agOnCta, size: 27),
                           ),
                           const SizedBox(width: kSpace3),
                           Expanded(
@@ -88,19 +88,19 @@ class SupportScreen extends StatelessWidget {
                               children: [
                                 Text(context.l10n.saSupportOperatorChat,
                                     style: const TextStyle(
-                                        color: agOnPrimary,
+                                        color: agOnCta,
                                         fontWeight: FontWeight.w800,
                                         fontSize: kFontTitle)),
                                 Text(context.l10n.saSupportOperatorChatSub,
                                     style: TextStyle(
-                                        color: agOnPrimary.withValues(alpha: 0.8),
+                                        color: agOnCta.withValues(alpha: 0.8),
                                         fontSize: kFontCaption,
                                         fontWeight: FontWeight.w600)),
                               ],
                             ),
                           ),
                           const Icon(Icons.arrow_forward_rounded,
-                              color: agOnPrimary, size: 24),
+                              color: agOnCta, size: 24),
                         ],
                       ),
                     ),

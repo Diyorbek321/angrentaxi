@@ -359,7 +359,7 @@ class _ScheduleRideSheetState extends State<ScheduleRideSheet> {
             style: TextStyle(
               fontSize: kFontH3,
               fontWeight: FontWeight.w800,
-              color: canConfirm ? kOnPrimary : kInkSubtle,
+              color: canConfirm ? kOnCta : kInkSubtle,
             ),
           ),
         ),

@@ -39,6 +39,6 @@ void main() {
     expect(styles, isNot(contains('parent="@android:style/Theme.Black')));
     expect(styles, contains('@color/app_background'));
     final colors = File('android/app/src/main/res/values/colors.xml').readAsStringSync();
-    expect(colors, contains('#FFF4F7F8')); // kBackground
+    expect(colors, contains('#FFF5F5F3')); // kBackground
   });
 }

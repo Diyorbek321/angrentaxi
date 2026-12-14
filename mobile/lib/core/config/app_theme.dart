@@ -40,13 +40,13 @@ import 'package:google_fonts/google_fonts.dart';
 
 /// Barcha interaktiv to'ldirishlar uchun asosiy rang.
 /// Oq matn bilan 5.38:1 — WCAG AA (oddiy matn).
-const Color kPrimary = Color(0xFF0C7A4D);
+const Color kPrimary = Color(0xFF17181A);
 
 /// Hover / focus holati. Oq matn bilan 6.93:1.
-const Color kPrimaryHover = Color(0xFF0A6741);
+const Color kPrimaryHover = Color(0xFF2B2D30);
 
 /// Bosilgan (pressed / active) holat. Oq matn bilan 9.66:1.
-const Color kPrimaryPressed = Color(0xFF084F32);
+const Color kPrimaryPressed = Color(0xFF000000);
 
 /// Qorong'i temada interaktiv to'ldirish. Oq matn 4.50:1 (AA), va
 /// qorong'i yuzalarda chegarasi ko'rinadi (#18241F ga nisbatan 3.56:1).
@@ -59,62 +59,86 @@ const Color kOnPrimary = Color(0xFFFFFFFF);
 
 /// O'chirilgan (disabled) tugma foni va yozuvi.
 /// kInkMuted `#EDF3F4` ustida 4.88:1 — AA.
-const Color kPrimaryDisabled = Color(0xFFEDF3F4);
+const Color kPrimaryDisabled = Color(0xFFEFEFEC);
 
 /// Klaviatura fokus halqasi. Oq ustida 5.38:1, fon ustida 4.99:1,
 /// `surface-2` ustida 4.79:1 — hamma joyda 3:1 dan yuqori.
 /// (Eski mint halqa oq ustida atigi 2.12:1 edi — ko'rinmas.)
-const Color kFocusRing = Color(0xFF0C7A4D);
+const Color kFocusRing = Color(0xFF17181A);
 
 /// Qorong'i temadagi fokus halqasi. `#111A17` ustida 11.37:1.
 const Color kFocusRingDark = Color(0xFF6FE4B8);
 
-// --- 1b. Aksent qatlam (mint) ---
+// --- 1c. CTA qatlami (sariq) — 2026-12-14 brend: SARIQ-QORA ---
+//
+// Ikonka va sayt sariq-qora edi, ilova ichi yashil — brend ikkiga bo'linib
+// qolgandi. Endi:
+//   · kCta (sariq) — ASOSIY harakat tugmalari ("Buyurtma", "Yuborish").
+//     Ustidagi matn HAR DOIM kOnCta (qora, 10.90:1). OQ MATN ISHLATMANG
+//     (oq sariq ustida ~1.6:1).
+//   · kPrimary (qora) — qolgan interaktiv detallar: havola, tanlangan
+//     chegara, toggle, progress. Oq ustida 17.77:1.
+//   · kMint nomi tarixiy: endi u SARIQ aksent (chip, badge, halqa).
+//   · Yashil faqat MUVAFFAQIYAT ma'nosida (kSuccess*) qoldi.
+
+/// Asosiy harakat tugmasi foni.
+const Color kCta = kMint;
+
+/// Bosilgan CTA. Qora matn bilan 9.00:1.
+const Color kCtaPressed = Color(0xFFE3B200);
+
+/// CTA ustidagi matn va ikona.
+const Color kOnCta = kOnMint;
+
+/// CTA soyasi uchun to'q sariq (sof sariq soya "kir" ko'rinadi).
+const Color kCtaShadow = Color(0xFFC99A00);
+
+// --- 1b. Aksent qatlam (sariq; nomi tarixiy — "mint") ---
 
 /// Brend minti — AKSENT. To'ldirish sifatida faqat ink matn bilan.
-const Color kMint = Color(0xFF1FCA8E);
+const Color kMint = Color(0xFFF5C518);
 
 /// Yorqin mint — gradient boshi, badge, qorong'i temada urg'u.
-const Color kMintBright = Color(0xFF27D89B);
+const Color kMintBright = Color(0xFFFFD43B);
 
 /// Chuqurroq mint — gradient oxiri, qorong'i temada matn (5.27:1).
-const Color kMintDeep = Color(0xFF10A064);
+const Color kMintDeep = Color(0xFFB38600);
 
 /// Yumshoq mint — qorong'i fonda matn/ikona. `#111A17` ustida 11.37:1.
-const Color kMintSoft = Color(0xFF6FE4B8);
+const Color kMintSoft = Color(0xFFFFE27A);
 
 /// Mint tinted yuza — chip, badge, tanlangan qator (yorug' tema).
-const Color kMintTint = Color(0xFFE6FAF2);
+const Color kMintTint = Color(0xFFFFF7D6);
 
 /// Mint tinted yuza — qorong'i tema.
-const Color kMintTintDark = Color(0xFF0E2A20);
+const Color kMintTintDark = Color(0xFF2B2410);
 
 /// Mint / mint-bright TO'LDIRISH ustidagi matn va ikona.
 /// `#1FCA8E` ustida 7.84:1, `#27D89B` ustida 9.01:1 — AA.
 /// Mint to'ldirish ustida OQ MATN ISHLATMANG (2.12:1).
-const Color kOnMint = Color(0xFF06231A);
+const Color kOnMint = Color(0xFF17181A);
 
 // ---------------------------------------------------------------------------
 // 2. NEYTRALLAR — YORUG' TEMA
 // ---------------------------------------------------------------------------
 
 /// Ilova foni (off-white).
-const Color kBackground = Color(0xFFF4F7F8);
+const Color kBackground = Color(0xFFF5F5F3);
 
 /// Karta / sheet / modal foni.
 const Color kSurface = Color(0xFFFFFFFF);
 
 /// Input to'ldirishi, skeleton, ikona konteyneri.
-const Color kSurface2 = Color(0xFFEDF3F4);
+const Color kSurface2 = Color(0xFFEFEFEC);
 
 /// Bosilgan holat, ichki blok foni.
-const Color kSurface3 = Color(0xFFE2EBEC);
+const Color kSurface3 = Color(0xFFE5E5E1);
 
 /// Chegara (border) — karta va input konturi.
-const Color kLine = Color(0xFFE4E9ED);
+const Color kLine = Color(0xFFE7E7E3);
 
 /// Kuchli chegara — ajratilgan bloklar.
-const Color kLineStrong = Color(0xFFC6D4D7);
+const Color kLineStrong = Color(0xFFCFCFC9);
 
 /// INTERAKTIV komponent chegarasi — input, tanlanadigan karta, xarita tugmasi.
 ///
@@ -135,17 +159,17 @@ const Color kLineInteractive = kInkSubtle;
 const Color kLineInteractiveDark = kInkSubtleDark;
 
 /// Karta ICHIDAGI ingichka ajratkich.
-const Color kDivider = Color(0xFFF1F4F6);
+const Color kDivider = Color(0xFFF2F2EF);
 
 /// Asosiy matn. Oq ustida 17.50:1, fon ustida 16.25:1.
-const Color kInk = Color(0xFF0F1B22);
+const Color kInk = Color(0xFF17181A);
 
 /// Ikkilamchi matn. Oq ustida 5.47:1, fon ustida 5.08:1 — AA.
-const Color kInkMuted = Color(0xFF5A6C75);
+const Color kInkMuted = Color(0xFF5E6268);
 
 /// Uchlamchi matn / placeholder / passiv ikona.
 /// Oq ustida 3.67:1, fon ustida 3.41:1 — faqat KATTA matn va UI elementlari.
-const Color kInkSubtle = Color(0xFF78888F);
+const Color kInkSubtle = Color(0xFF80858B);
 
 // ---------------------------------------------------------------------------
 // 3. NEYTRALLAR — QORONG'I TEMA
@@ -212,31 +236,25 @@ const Color kAccentVioletDark = Color(0xFFA78BFA); // qorong'i temada, 6.52:1
 
 /// Muvaffaqiyat holati (alohida yashil kiritilmaydi — brend minti).
 /// Faqat to'ldirish/ikona sifatida, ink matn bilan.
-const Color kSuccess = kMint;
+const Color kSuccess = Color(0xFF1FCA8E);
 
 /// Yorug' fondagi muvaffaqiyat MATNI. Oq ustida 5.38:1 — AA.
-const Color kSuccessDeep = kPrimary;
+const Color kSuccessDeep = Color(0xFF0C7A4D);
 
 /// Qorong'i fondagi muvaffaqiyat matni. `#111A17` ustida 11.37:1.
-const Color kSuccessOnDark = kMintSoft;
+const Color kSuccessOnDark = Color(0xFF6FE4B8);
 
-const Color kSuccessLight = kMintTint;
+const Color kSuccessLight = Color(0xFFE6FAF2);
 
 // ---------------------------------------------------------------------------
 // 5. GRADIENTLAR
 // ---------------------------------------------------------------------------
 
-/// Interaktiv CTA gradienti — OQ matn bilan ishlatiladi.
-///
-/// Gradientning ENG OCH nuqtasi (`#0C7A4D`) oq matn bilan 5.38:1,
-/// eng to'q nuqtasi (`#084F32`) 9.66:1 — butun diapazon AA'dan o'tadi.
-///
-/// ⚠️ Eski mint CTA gradienti (`#1FCA8E → #10A064`) olib tashlandi:
-/// uning eng och nuqtasida oq matn atigi 2.12:1 berardi. Mint gradientni
-/// AA'ga keltirish uchun boshini `#0C7A4D` gacha to'qlashtirish kerak edi —
-/// ya'ni u baribir mint bo'lmay qolardi.
+/// Asosiy harakat (CTA) gradienti — SARIQ, ustida faqat kOnCta (qora) matn:
+/// och nuqtada (`#FFD43B`) 12.46:1, to'q nuqtada (`#F5C518`) 10.90:1.
+/// OQ MATN QO'YILMAYDI.
 const LinearGradient kGradientCta = LinearGradient(
-  colors: [kPrimary, kPrimaryPressed],
+  colors: [kMintBright, kCta],
   begin: Alignment.topLeft,
   end: Alignment.bottomRight,
 );
@@ -247,14 +265,14 @@ const LinearGradient kGradientCta = LinearGradient(
 /// Ustidagi matn faqat `kInk`: eng och nuqtada (`#27D89B`) 9.48:1,
 /// eng to'q nuqtada (`#10A064`) 5.19:1 — ikkalasi ham AA.
 const LinearGradient kGradientMint = LinearGradient(
-  colors: [kMintBright, kMintDeep],
+  colors: [kMintBright, kCtaPressed],
   begin: Alignment.topRight,
   end: Alignment.bottomLeft,
 );
 
 /// To'q "ink" kartalar (balans, promo, referal banner) uchun gradient.
 /// Oq matn bilan eng och nuqtada 12.36:1 — AA.
-const Color kInkGradientEnd = Color(0xFF1D3A2F);
+const Color kInkGradientEnd = Color(0xFF33353A);
 
 /// `kGradientInk` ning rang ro'yxati — o'z `begin`/`end` i kerak bo'lgan
 /// joylar shu ro'yxatni ishlatadi (to'rt xil "to'q gradient oxiri" o'rniga).
@@ -377,7 +395,7 @@ final List<BoxShadow> kShadowPop = [
 /// elev-cta — asosiy tugma ostidagi mint "glow".
 final List<BoxShadow> kShadowCta = [
   BoxShadow(
-    color: kPrimary.withValues(alpha: 0.32),
+    color: kCtaShadow.withValues(alpha: 0.38),
     blurRadius: 28,
     spreadRadius: -8,
     offset: const Offset(0, 14),
@@ -572,8 +590,9 @@ ThemeData _buildTheme(Brightness brightness) {
 
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: primary,
-        foregroundColor: kOnPrimary,
+        // Asosiy tugma — brend SARIG'I, qora yozuv (1c bo'limi).
+        backgroundColor: isDark ? primary : kCta,
+        foregroundColor: isDark ? kOnPrimary : kOnCta,
         disabledBackgroundColor: disabledBg,
         disabledForegroundColor: inkMuted,
         elevation: 0,
@@ -589,8 +608,10 @@ ThemeData _buildTheme(Brightness brightness) {
       ).copyWith(
         backgroundColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.disabled)) return disabledBg;
-          if (states.contains(WidgetState.pressed)) return pressed;
-          return primary;
+          if (states.contains(WidgetState.pressed)) {
+            return isDark ? pressed : kCtaPressed;
+          }
+          return isDark ? primary : kCta;
         }),
       ),
     ),

@@ -47,8 +47,9 @@ class AppButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveBg = backgroundColor ?? kPrimary;
-    final effectiveFg = foregroundColor ?? kOnPrimary;
+    // Brend: asosiy tugma SARIQ, yozuv qora (app_theme.dart, 1c bo'limi).
+    final effectiveBg = backgroundColor ?? kCta;
+    final effectiveFg = foregroundColor ?? kOnCta;
     final enabled = isEnabled && !isLoading && onPressed != null;
 
     return Semantics(
@@ -80,13 +81,13 @@ class AppButton extends StatelessWidget {
             ),
             elevation: 0,
           ).copyWith(
-            // Bosilgan holat: fon to'qlashadi, matn oq qoladi.
+            // Bosilgan holat: fon to'qlashadi, matn o'zgarmaydi.
             backgroundColor: WidgetStateProperty.resolveWith((states) {
               if (states.contains(WidgetState.disabled)) {
                 return kPrimaryDisabled;
               }
               if (states.contains(WidgetState.pressed)) {
-                return backgroundColor == null ? kPrimaryPressed : effectiveBg;
+                return backgroundColor == null ? kCtaPressed : effectiveBg;
               }
               return effectiveBg;
             }),

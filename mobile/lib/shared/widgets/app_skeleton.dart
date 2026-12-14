@@ -13,7 +13,9 @@ import 'package:flutter_animate/flutter_animate.dart';
 // Spinner faqat: (a) tugma ichidagi inline holat, (b) shakli oldindan
 // noma'lum bo'lgan qisqa amal (masalan to'lovni tasdiqlash).
 //
-// Kontrast: skeleton `kSurface2` (#EDF3F4) fonda `kSurface3` shimmer bilan —
+// Kontrast: skeleton `kSurface3` (#E5E5E1) blok, ustidan OQ yorug'lik
+// to'lqini o'tadi (ilgari kSurface2 ustida kSurface3 — fonda deyarli
+// ko'rinmasdi va "ilova qotib qoldi" taassurotini berardi) —
 // dekorativ, ma'no tashimaydi, shuning uchun 3:1 talab qilinmaydi.
 // Ekran o'quvchilar uchun butun blok `Semantics(label: 'Yuklanmoqda')`.
 // ============================================================================
@@ -46,7 +48,7 @@ class AppSkeleton extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: kSurface2,
+        color: kSurface3,
         shape: shape,
         borderRadius:
             shape == BoxShape.circle ? null : BorderRadius.circular(radius),
@@ -59,8 +61,8 @@ class AppSkeleton extends StatelessWidget {
     if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return box;
 
     return box.animate(onPlay: (c) => c.repeat()).shimmer(
-          duration: 1600.ms,
-          color: kSurface3,
+          duration: 1400.ms,
+          color: kSurface.withValues(alpha: 0.85),
         );
   }
 }

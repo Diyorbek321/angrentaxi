@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
@@ -491,7 +492,7 @@ class _HeaderRow extends StatelessWidget {
     return Row(
       children: [
         const ExcludeSemantics(
-          child: Icon(Icons.location_on_rounded, color: agOnPrimary, size: 20),
+          child: Icon(AppIcons.pin, color: agOnCta, size: 20),
         ),
         const SizedBox(width: kSpace2),
         // `Expanded` + ellipsis: uchta boshqaruv (hamyon, qidiruv,
@@ -507,7 +508,7 @@ class _HeaderRow extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  color: agOnPrimary,
+                  color: agOnCta,
                   fontSize: kFontMicro,
                   fontWeight: FontWeight.w600,
                 ),
@@ -520,7 +521,7 @@ class _HeaderRow extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: agOnPrimary,
+                        color: agOnCta,
                         fontSize: kFontBody,
                         fontWeight: FontWeight.w800,
                       ),
@@ -528,7 +529,7 @@ class _HeaderRow extends StatelessWidget {
                   ),
                   const ExcludeSemantics(
                     child: Icon(Icons.expand_more_rounded,
-                        color: agOnPrimary, size: 16),
+                        color: agOnCta, size: 16),
                   ),
                 ],
               ),
@@ -543,19 +544,19 @@ class _HeaderRow extends StatelessWidget {
         // egallashi kerak, va bitta ekranda ikkita "maydonga o'xshagan"
         // element yonma-yon turishi foydalanuvchini ikkilantiradi.
         AgIconButton(
-          icon: Icons.search_rounded,
+          icon: AppIcons.search,
           onTap: onSearch,
           semanticsLabel: context.l10n.saSearch,
-          background: kSurface.withValues(alpha: 0.18),
-          color: agOnPrimary,
+          background: kInk.withValues(alpha: 0.08),
+          color: agOnCta,
           size: 38,
         ),
         AgIconButton(
-          icon: Icons.notifications_rounded,
+          icon: AppIcons.bell,
           onTap: onNotifs,
           semanticsLabel: context.l10n.saNotificationsTitle,
-          background: kSurface.withValues(alpha: 0.18),
-          color: agOnPrimary,
+          background: kInk.withValues(alpha: 0.08),
+          color: agOnCta,
           size: 38,
           badge: unreadCount > 0 ? '$unreadCount' : null,
         ),
@@ -590,21 +591,21 @@ class _WalletPill extends StatelessWidget {
             height: 38,
             padding: const EdgeInsets.symmetric(horizontal: kSpace3),
             decoration: BoxDecoration(
-              color: kSurface.withValues(alpha: 0.18),
+              color: kInk.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(kRadiusSm),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.account_balance_wallet_rounded,
-                    color: agOnPrimary, size: 17),
+                const Icon(AppIcons.wallet,
+                    color: agOnCta, size: 17),
                 const SizedBox(width: kSpace2),
                 Text(
                   // Yuklanmagan balans o'rniga o'ylab topilgan raqam emas,
                   // neytral chiziqcha.
                   balance == null ? '—' : Formatters.formatAmount(balance!),
                   style: const TextStyle(
-                    color: agOnPrimary,
+                    color: agOnCta,
                     fontSize: kFontLabel,
                     fontWeight: FontWeight.w800,
                   ),
@@ -657,7 +658,7 @@ class _TaxiBlock extends StatelessWidget {
                     color: agTint,
                     borderRadius: BorderRadius.circular(kRadiusXs),
                   ),
-                  child: const Icon(Icons.local_taxi_rounded,
+                  child: const Icon(AppIcons.taxi,
                       color: agGreenText, size: 20),
                 ),
                 const SizedBox(width: kSpace3),
@@ -687,7 +688,7 @@ class _TaxiBlock extends StatelessWidget {
               child: Row(
                 children: [
                   const ExcludeSemantics(
-                    child: Icon(Icons.search_rounded,
+                    child: Icon(AppIcons.search,
                         color: agGreenText, size: 22),
                   ),
                   const SizedBox(width: kSpace3),
@@ -740,11 +741,13 @@ class _SecondaryServices extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Bitta uslub: sariq doira ichida qora ikona. Ilgari har xizmat o'z
+    // rangida edi (binafsha, ko'k, to'q sariq) — brenddan "chiqib" turardi.
     final items = <(ServiceCatalogEntry, Color, VoidCallback)>[
-      (ServiceCatalogEntry.cargo, agPurple, onCargo),
-      (ServiceCatalogEntry.parcel, agPrimary, onParcel),
-      (ServiceCatalogEntry.food, agOrange, onFood),
-      (ServiceCatalogEntry.market, agBlue, onMarket),
+      (ServiceCatalogEntry.cargo, agInk, onCargo),
+      (ServiceCatalogEntry.parcel, agInk, onParcel),
+      (ServiceCatalogEntry.food, agInk, onFood),
+      (ServiceCatalogEntry.market, agInk, onMarket),
     ];
 
     return Padding(
@@ -801,7 +804,16 @@ class _SecondaryServiceTile extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ExcludeSemantics(
-              child: Icon(entry.icon, color: color, size: _kSecondaryIconSize),
+              child: Container(
+                width: _kSecondaryIconSize + kSpace4,
+                height: _kSecondaryIconSize + kSpace4,
+                decoration: const BoxDecoration(
+                  color: agTint,
+                  shape: BoxShape.circle,
+                ),
+                alignment: Alignment.center,
+                child: Icon(entry.icon, color: color, size: _kSecondaryIconSize),
+              ),
             ),
             const SizedBox(height: kSpace2),
             Text(
@@ -943,10 +955,44 @@ class _RestaurantSection extends StatelessWidget {
   Widget build(BuildContext context) {
     if (restaurants.isEmpty) {
       if (state == FoodProviderState.loading) {
-        return AppSkeletonList(
-          itemCount: 2,
-          lines: 2,
-          padding: EdgeInsets.symmetric(horizontal: context.gutter),
+        // Skeleton kartalarning AYNAN shaklida (168×168, rasm + 2 qator) —
+        // restoranlar kelganda lenta sakramaydi.
+        return AppSkeletonGroup(
+          child: SizedBox(
+            height: 168,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              physics: const NeverScrollableScrollPhysics(),
+              padding: EdgeInsets.symmetric(horizontal: context.gutter),
+              itemCount: 3,
+              separatorBuilder: (_, __) => const SizedBox(width: kSpace3),
+              itemBuilder: (_, __) => Container(
+                width: 168,
+                decoration: BoxDecoration(
+                  color: agSurface,
+                  borderRadius: BorderRadius.circular(kRadiusLg),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppSkeleton(height: 92, radius: 0),
+                    Padding(
+                      padding: EdgeInsets.all(kSpace3),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          AppSkeleton(width: 110, height: 14),
+                          SizedBox(height: kSpace2),
+                          AppSkeleton(width: 70, height: 12),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         );
       }
       if (state == FoodProviderState.error) {
@@ -959,7 +1005,7 @@ class _RestaurantSection extends StatelessWidget {
         );
       }
       return AppEmptyState(
-        icon: Icons.restaurant_rounded,
+        icon: AppIcons.food,
         title: context.l10n.saRestaurantsNotFound,
         compact: true,
       );
@@ -1017,11 +1063,13 @@ class _RestaurantCard extends StatelessWidget {
                     width: double.infinity,
                     child: CatalogImage(
                       imageUrl: r.imageUrl,
+                      // Rasm yo'q — neytral yuza (to'q sariq blok sariq
+                      // brend bilan to'qnashardi).
                       placeholder: Container(
-                        color: agOrange,
+                        color: kSurface3,
                         child: ExcludeSemantics(
-                          child: Icon(Icons.restaurant_rounded,
-                              size: 40, color: agSurface.withValues(alpha: 0.7)),
+                          child: Icon(AppIcons.food,
+                              size: 40, color: agMuted),
                         ),
                       ),
                     ),

@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/models/order.dart';
 import 'package:flutter/material.dart';
@@ -49,27 +50,27 @@ class ServiceCatalogEntry {
 
   static const ServiceCatalogEntry taxi = ServiceCatalogEntry._(
     serviceType: kServiceTypeTaxi,
-    icon: Icons.local_taxi_rounded,
+    icon: AppIcons.taxi,
   );
 
   static const ServiceCatalogEntry cargo = ServiceCatalogEntry._(
     serviceType: kServiceTypeCargo,
-    icon: Icons.local_shipping_rounded,
+    icon: AppIcons.cargo,
   );
 
   static const ServiceCatalogEntry food = ServiceCatalogEntry._(
     serviceType: kServiceTypeFood,
-    icon: Icons.restaurant_rounded,
+    icon: AppIcons.food,
   );
 
   static const ServiceCatalogEntry market = ServiceCatalogEntry._(
     serviceType: kServiceTypeMarket,
-    icon: Icons.storefront_rounded,
+    icon: AppIcons.market,
   );
 
   static const ServiceCatalogEntry parcel = ServiceCatalogEntry._(
     serviceType: kServiceTypeParcel,
-    icon: Icons.inventory_2_rounded,
+    icon: AppIcons.parcel,
   );
 
   /// ⚠️ [all] ga KIRMAYDI: shaharlararo xarita sheet'idagi chip emas — u
@@ -78,7 +79,7 @@ class ServiceCatalogEntry {
   /// buyurtmalar tarixida intercity bandi "Taksi" deb chiqmaydi.
   static const ServiceCatalogEntry intercity = ServiceCatalogEntry._(
     serviceType: kServiceTypeIntercity,
-    icon: Icons.route_rounded,
+    icon: AppIcons.intercity,
   );
 
   /// Yo'lovchi bosh ekranidagi chiplar tartibi.

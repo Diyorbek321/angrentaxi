@@ -6,6 +6,7 @@ import 'package:angren_taxi/features/legal/legal_terms_service.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/utils/validators.dart';
 import 'package:angren_taxi/shared/widgets/app_button.dart';
+import 'package:angren_taxi/shared/widgets/brand_splash.dart';
 import 'package:angren_taxi/shared/widgets/error_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -99,20 +100,8 @@ class _PhoneScreenState extends State<PhoneScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Dekorativ brend belgisi — matn uni takrorlaydi.
-        const ExcludeSemantics(
-          child: SizedBox(
-            width: 64,
-            height: 64,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: kPrimary,
-                borderRadius: BorderRadius.all(Radius.circular(kRadiusMd)),
-              ),
-              child: Icon(Icons.bolt_rounded, size: 36, color: kOnPrimary),
-            ),
-          ),
-        ),
+        // Brend belgisi — ilova ikonkasining o'zi (dekorativ, matn takrorlaydi).
+        const AppBrandMark(size: 72),
         const SizedBox(height: kSpace6),
         const Text(
           'Angren Taxi',

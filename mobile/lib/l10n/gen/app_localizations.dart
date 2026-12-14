@@ -5312,6 +5312,30 @@ abstract class AppLocalizations {
   /// **'Manzilni kiriting'**
   String get paxEnterAddress;
 
+  /// No description provided for @paxEtaHeroAlmost.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yetib kelyapti'**
+  String get paxEtaHeroAlmost;
+
+  /// No description provided for @paxEtaHeroAlmostCaption.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chiqishga tayyorlaning'**
+  String get paxEtaHeroAlmostCaption;
+
+  /// No description provided for @paxEtaHeroCaption.
+  ///
+  /// In uz, this message translates to:
+  /// **'Haydovchi yo\'lda'**
+  String get paxEtaHeroCaption;
+
+  /// No description provided for @paxEtaHeroMinutes.
+  ///
+  /// In uz, this message translates to:
+  /// **'{minutes} daq'**
+  String paxEtaHeroMinutes(int minutes);
+
   /// No description provided for @paxExtras.
   ///
   /// In uz, this message translates to:

@@ -17,6 +17,7 @@
 // (`CartScreen` sarlavhasi, `HomeTab` xizmat plitkasi), shuning uchun
 // barcha finder'lar nav paneli ostiga chegaralangan — panel daraxtdagi
 // yagona `BackdropFilter`.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
@@ -214,7 +215,7 @@ void main() {
   // uchun u yerda ham qulf bor.
 
   testWidgets(
-      'tanlangan tab kPrimary; tanlanmaganda IKONKA kInkSubtle, YORLIQ kInkMuted',
+      'tanlangan tab: qora ikonka sariqda, yorliq kPrimary; tanlanmaganda IKONKA kInkSubtle, YORLIQ kInkMuted',
       (tester) async {
     await pumpShell(tester);
 
@@ -225,14 +226,15 @@ void main() {
         .widget<Icon>(find.descendant(of: navBar, matching: find.byIcon(icon)))
         .color;
 
-    // Tanlangan (0-tab): ikonka ham, yorliq ham kPrimary.
+    // Tanlangan (0-tab): yorliq kPrimary, ikonka sariq tabletka ustida
+    // kOnCta (10.90:1).
     expect(labelColor('Asosiy'), kPrimary);
-    expect(iconColor(Icons.home_rounded), kPrimary);
+    expect(iconColor(AppIcons.homeFill), kOnCta);
 
     // Tanlanmagan: ikonka kInkSubtle (grafik element, 3.67:1 — 1.4.11 uchun
     // yetarli), YORLIQ esa kInkMuted (5.47:1). Ikkisi bir xil BO'LMASLIGI
     // kerak — kInkSubtle 11px yozuvda taqiqlangan.
-    expect(iconColor(Icons.person_outline_rounded), kInkSubtle);
+    expect(iconColor(AppIcons.user), kInkSubtle);
     expect(labelColor('Profil'), kInkMuted);
     expect(labelColor('Profil'), isNot(kInkSubtle));
 
@@ -254,7 +256,7 @@ void main() {
 
   });
 
-  testWidgets('tanlangan tab ortida agTint tabletka, tanlanmaganda shaffof',
+  testWidgets('tanlangan tab ortida sariq kCta tabletka, tanlanmaganda shaffof',
       (tester) async {
     await pumpShell(tester);
 
@@ -273,8 +275,8 @@ void main() {
       return (box.decoration! as BoxDecoration).color;
     }
 
-    expect(pill(Icons.home_rounded), kMintTint);
-    expect(pill(Icons.person_outline_rounded), Colors.transparent);
+    expect(pill(AppIcons.homeFill), kCta);
+    expect(pill(AppIcons.user), Colors.transparent);
   });
 
   testWidgets('nav pastki xavfsiz zona USTIDA turadi, uning ostida emas',

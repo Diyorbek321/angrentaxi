@@ -513,7 +513,7 @@ class _OrderOfferScreenState extends State<OrderOfferScreen>
                 : context.l10n.drvEstimatedEarnings,
             style: TextStyle(
               fontSize: kFontLabel,
-              color: kOnPrimary.withValues(alpha: 0.85),
+              color: kOnCta.withValues(alpha: 0.85),
             ),
           ),
           const SizedBox(height: kSpace1),
@@ -525,7 +525,7 @@ class _OrderOfferScreenState extends State<OrderOfferScreen>
               // "kamida …" uzunroq — tor ekranda bitta qatorga sig'sin.
               fontSize: offer.isMetered ? kFontH1 : kFontDisplay,
               fontWeight: FontWeight.w800,
-              color: kOnPrimary,
+              color: kOnCta,
               height: 1.1,
             ),
           ),

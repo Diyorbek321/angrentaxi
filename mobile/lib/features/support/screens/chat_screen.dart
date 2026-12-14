@@ -203,7 +203,7 @@ class _Composer extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(Icons.send_rounded,
-                    color: agOnPrimary, size: 20),
+                    color: agOnCta, size: 20),
               ),
             ),
           ),

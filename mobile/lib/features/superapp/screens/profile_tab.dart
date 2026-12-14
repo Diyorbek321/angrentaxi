@@ -58,14 +58,14 @@ class ProfileTab extends StatelessWidget {
                       height: 64,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: agSurface.withValues(alpha: 0.22),
+                        color: agInk.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(kRadiusLg),
                         border: Border.all(
-                            color: agSurface.withValues(alpha: 0.3), width: 2),
+                            color: agInk.withValues(alpha: 0.12), width: 2),
                       ),
                       child: Text(_initials(name),
                           style: const TextStyle(
-                              color: agOnPrimary,
+                              color: agOnCta,
                               fontWeight: FontWeight.w800,
                               fontSize: kFontH1)),
                     ),
@@ -78,12 +78,12 @@ class ProfileTab extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                  color: agOnPrimary,
+                                  color: agOnCta,
                                   fontWeight: FontWeight.w800,
                                   fontSize: kFontH2)),
                           Text(phone,
                               style: const TextStyle(
-                                  color: agOnPrimary,
+                                  color: agOnCta,
                                   fontSize: kFontLabel,
                                   fontWeight: FontWeight.w600)),
                         ],
@@ -99,7 +99,7 @@ class ProfileTab extends StatelessWidget {
                         child: const SizedBox(
                           width: kMinTapTarget,
                           height: kMinTapTarget,
-                          child: Icon(Icons.edit_rounded, color: agOnPrimary, size: 24),
+                          child: Icon(Icons.edit_rounded, color: agOnCta, size: 24),
                         ),
                       ),
                     ),
@@ -201,7 +201,7 @@ class ProfileTab extends StatelessWidget {
                               )),
                       _MenuRow(icon: Icons.redeem_rounded, label: context.l10n.saPromosTitle,
                           onTap: () => _push(context, const PromosScreen())),
-                      _MenuRow(icon: Icons.group_add_rounded, iconColor: agPurple, label: context.l10n.saInviteFriends,
+                      _MenuRow(icon: Icons.group_add_rounded, iconColor: agGreenText, label: context.l10n.saInviteFriends,
                           onTap: () => _push(context, const ReferralScreen())),
                       _MenuRow(icon: Icons.notifications_rounded, label: context.l10n.saNotificationsTitle,
                           onTap: () => _push(context, const NotificationsScreen())),
@@ -259,17 +259,17 @@ class ProfileTab extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: kSpace3),
           decoration: BoxDecoration(
-            color: agSurface.withValues(alpha: 0.16),
+            color: agInk.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(kRadiusMd),
           ),
           child: Column(
             children: [
               Text(value,
                   style: const TextStyle(
-                      color: agOnPrimary, fontWeight: FontWeight.w800, fontSize: kFontH2)),
+                      color: agOnCta, fontWeight: FontWeight.w800, fontSize: kFontH2)),
               Text(label,
                   style: const TextStyle(
-                      color: agOnPrimary, fontSize: kFontMicro, fontWeight: FontWeight.w600)),
+                      color: agOnCta, fontSize: kFontMicro, fontWeight: FontWeight.w600)),
             ],
           ),
         ),

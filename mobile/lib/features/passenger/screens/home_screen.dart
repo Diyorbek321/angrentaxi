@@ -618,7 +618,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen>
                 borderRadius: BorderRadius.circular(kRadiusSm),
               ),
               child: Icon(Icons.search_rounded,
-                  color: blocked ? kInkSubtle : kOnPrimary, size: 22),
+                  color: blocked ? kInkSubtle : kOnCta, size: 22),
             ),
             const SizedBox(width: kSpace3),
             Expanded(

@@ -56,7 +56,7 @@ import 'package:angren_taxi/features/support/support_provider.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/push_tap_host.dart';
 import 'package:angren_taxi/shared/widgets/connection_banner.dart';
-import 'package:angren_taxi/shared/widgets/loading_widget.dart';
+import 'package:angren_taxi/shared/widgets/brand_splash.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
@@ -79,7 +79,10 @@ AuthProvider _withPushBinding(AuthProvider auth, AppFlavor flavor) {
     if (now && !wasAuthenticated) {
       final push = PushNotifications.instance;
       unawaited(push.syncToken());
-      if (flavor == AppFlavor.passenger) unawaited(push.ensurePermission());
+      // Demo rejim (store skrinshotlari) — tizim ruxsat oynasi ekranni yopmasin.
+      if (flavor == AppFlavor.passenger && !AppConfig.demoMode) {
+        unawaited(push.ensurePermission());
+      }
     } else if (!now && wasAuthenticated) {
       PushNotifications.instance.forgetSentToken();
       // Chiqilgan: push bosilsa ekran kirishdan keyingi bosh ekranni kutsin.
@@ -377,8 +380,7 @@ class _AppEntryPointState extends State<_AppEntryPoint> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: LoadingWidget(),
-    );
+    // Native kirish ekranining davomi — sariq fon, o'sha belgi.
+    return const BrandSplash();
   }
 }
