@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { OsrmService } from './osrm.service';
 import { RoutingController } from './routing.controller';
+import { PlacesService } from './places/places.service';
 
 /**
  * Routing lives in its own module so both dispatch (ETA-ranked matching) and
@@ -9,7 +10,7 @@ import { RoutingController } from './routing.controller';
  */
 @Module({
   controllers: [RoutingController],
-  providers: [OsrmService],
+  providers: [OsrmService, PlacesService],
   exports: [OsrmService],
 })
 export class RoutingModule {}

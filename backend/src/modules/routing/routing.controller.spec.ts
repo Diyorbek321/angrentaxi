@@ -6,7 +6,7 @@ import { RouteQueryDto } from './dto/route-query.dto';
 
 describe('RoutingController', () => {
   const route = jest.fn();
-  const controller = new RoutingController({ route } as never);
+  const controller = new RoutingController({ route } as never, {} as never);
 
   beforeEach(() => jest.clearAllMocks());
 

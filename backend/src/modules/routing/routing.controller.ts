@@ -11,6 +11,9 @@ import { ApiBearerAuth, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swa
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { Coordinate, DrivingRoute, OsrmService } from './osrm.service';
 import { RouteQueryDto } from './dto/route-query.dto';
+import { PlacesQueryDto } from './dto/places-query.dto';
+import { PlacesService } from './places/places.service';
+import { PlaceSuggestion } from './places/places.types';
 
 /** Parses `lng,lat;lng,lat` and rejects out-of-range pairs. */
 export function parseRouteCoords(raw: string): Coordinate[] {
@@ -33,7 +36,10 @@ export function parseRouteCoords(raw: string): Coordinate[] {
 @UseGuards(JwtAuthGuard)
 @Controller('routing')
 export class RoutingController {
-  constructor(private readonly osrmService: OsrmService) {}
+  constructor(
+    private readonly osrmService: OsrmService,
+    private readonly placesService: PlacesService,
+  ) {}
 
   // Navigation re-routes on deviation and the tariff screen re-routes when a
   // stop changes, so 30/min per user is generous for a person and still caps
@@ -50,5 +56,19 @@ export class RoutingController {
       throw new NotFoundException('No route found');
     }
     return route;
+  }
+
+  // Har harf terilganda (debounce bilan) chaqiriladi — 60/min yetarli.
+  @Get('places')
+  @Throttle({ long: { limit: 60, ttl: 60000 } })
+  @ApiOperation({ summary: 'Angren ichidagi joy va ko\'chalar bo\'yicha manzil qidiruvi' })
+  @ApiOkResponse({ description: 'Mos joylar: nom, izoh, koordinata' })
+  places(@Query() query: PlacesQueryDto): PlaceSuggestion[] {
+    return this.placesService.search(query.q, {
+      lat: query.lat,
+      lng: query.lng,
+      lang: query.lang,
+      limit: query.limit,
+    });
   }
 }
