@@ -220,6 +220,13 @@ export const drivers: Messages['drivers'] = {
     minAgeHint: 'Проверяется при регистрации',
     range: (min: number, max: number) => `От ${min} до ${max}`,
     orderError: 'Должно быть: пешком ≤ велосипед ≤ мото',
+    speedTitle: 'Скорость (для ETA)',
+    speedHint:
+      'Время прибытия курьера без автомобиля считается как расстояние ÷ эта скорость (порядок предложений и время, которое видит клиент). Автомобиль — по OSRM.',
+    footSpeedLabel: 'Пешком, км/ч',
+    bicycleSpeedLabel: 'Велосипед, км/ч',
+    motoSpeedLabel: 'Мопед / мото, км/ч',
+    speedOrderError: 'Должно быть: пешком < велосипед < мото',
     loadError: 'Не удалось загрузить настройки курьеров',
     saved: 'Сохранено',
     savedDescription: 'Новые ограничения действуют со следующего поиска.',

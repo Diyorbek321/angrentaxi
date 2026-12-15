@@ -411,6 +411,38 @@ export class PlatformSettings {
   @Column({ name: 'courier_min_age', type: 'int', default: 18 })
   courierMinAge: number;
 
+  // Mashinasiz kuryer tezligi, km/soat (migr 061): ETA = masofa ÷ tezlik
+  // (`modules/drivers/courier-eta.ts`). Prod OSRM'da faqat mashina profili bor.
+  @Column({
+    name: 'courier_foot_speed_kmh',
+    type: 'decimal',
+    precision: 4,
+    scale: 1,
+    default: 4.5,
+    transformer: { to: (value: number) => value, from: (value: string) => parseFloat(value) },
+  })
+  courierFootSpeedKmh: number;
+
+  @Column({
+    name: 'courier_bicycle_speed_kmh',
+    type: 'decimal',
+    precision: 4,
+    scale: 1,
+    default: 14,
+    transformer: { to: (value: number) => value, from: (value: string) => parseFloat(value) },
+  })
+  courierBicycleSpeedKmh: number;
+
+  @Column({
+    name: 'courier_moto_speed_kmh',
+    type: 'decimal',
+    precision: 4,
+    scale: 1,
+    default: 28,
+    transformer: { to: (value: number) => value, from: (value: string) => parseFloat(value) },
+  })
+  courierMotoSpeedKmh: number;
+
   @UpdateDateColumn()
   updatedAt: Date;
 }

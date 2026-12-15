@@ -229,6 +229,8 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
     tracker.update(
       driver,
       LatLng(widget.order.pickup.lat, widget.order.pickup.lng),
+      // Mashinasiz kuryer (posilka): masofa ÷ tezlik, OSRM mashina vaqti emas.
+      speedKmh: widget.order.driver?.courierSpeedKmh,
     );
   }
 
@@ -773,16 +775,15 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
     if (tracked != null) return tracked;
 
     const distanceCalculator = Distance();
-    final distanceKm = distanceCalculator.as(
-      LengthUnit.Kilometer,
+    final distanceMeters = distanceCalculator.as(
+      LengthUnit.Meter,
       driverLocation,
       LatLng(order.pickup.lat, order.pickup.lng),
     );
-    final minutes = distanceKm *
-        PickupEtaTracker.roadFactor /
-        PickupEtaTracker.fallbackSpeedKmh *
-        60;
-    return minutes.round();
+    return PickupEtaTracker.straightLineMinutes(
+      distanceMeters,
+      speedKmh: order.driver?.courierSpeedKmh,
+    ).round();
   }
 
   /// ⚠️ ETA O'ZI OBUNA BO'LADI. Haydovchi joylashuvi `notifyListeners()`

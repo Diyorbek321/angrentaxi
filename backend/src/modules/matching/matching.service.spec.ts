@@ -228,6 +228,72 @@ describe('MatchingService (Redis-backed queue)', () => {
       );
     });
 
+    // Migr 061: prod OSRM faqat mashina profilida — piyoda kuryer vaqti
+    // masofa × 1.3 ÷ 4.5 km/soat (`courier-eta.ts`), mashina vaqti emas.
+    it('ranks a foot courier by walking time, not by the car ETA', async () => {
+      driversService.getNearbyDrivers.mockResolvedValue([
+        { ...makeDriver('walker', 0.4), courierTransport: 'foot' }, // 0.52 km ÷ 4.5 → 416 s
+        makeDriver('car', 0.9),
+      ]);
+      osrmService.durationsTo.mockResolvedValue([180]);
+
+      await service.startSearch(orderId);
+
+      // OSRM faqat mashina uchun so'raladi.
+      expect(osrmService.durationsTo.mock.calls[0][0]).toHaveLength(1);
+      expect(realtimeGateway.emitToUser).toHaveBeenCalledWith('car', 'new_order_offer', expect.anything());
+    });
+
+    it('a nearby foot courier still beats a slow car', async () => {
+      driversService.getNearbyDrivers.mockResolvedValue([
+        makeDriver('car', 0.9),
+        { ...makeDriver('walker', 0.3), courierTransport: 'foot' }, // 0.39 km ÷ 4.5 → 312 s
+      ]);
+      osrmService.durationsTo.mockResolvedValue([400]);
+
+      await service.startSearch(orderId);
+
+      expect(realtimeGateway.emitToUser).toHaveBeenCalledWith('walker', 'new_order_offer', expect.anything());
+    });
+
+    it('uses admin-configured courier speeds and skips OSRM when nobody drives a car', async () => {
+      const settingsService = {
+        getCourierSettings: jest.fn().mockResolvedValue({
+          courierFootMaxKm: 2,
+          courierBicycleMaxKm: 5,
+          courierMotoMaxKm: 12,
+          courierMinAge: 18,
+          courierFootSpeedKmh: 8,
+          courierBicycleSpeedKmh: 5, // ataylab sekin velosiped
+          courierMotoSpeedKmh: 28,
+        }),
+      };
+      service = new MatchingService(
+        orderRepository as never,
+        driversService as never,
+        realtimeGateway as never,
+        notificationsService as never,
+        usersService as never,
+        tariffsService as never,
+        osrmService as never,
+        redis as never,
+        undefined,
+        undefined,
+        settingsService as never,
+      );
+      driversService.getNearbyDrivers.mockResolvedValue([
+        { ...makeDriver('cyclist', 1), courierTransport: 'bicycle' }, // 1.3 km ÷ 5 → 936 s
+        { ...makeDriver('walker', 1.2), courierTransport: 'foot' }, // 1.56 km ÷ 8 → 702 s
+      ]);
+
+      await service.startSearch(orderId);
+
+      expect(osrmService.durationsTo).not.toHaveBeenCalled();
+      // Standart tezliklarda velosipedchi yutardi (334 s vs 1248 s) — sozlama o'qilgan.
+      expect(settingsService.getCourierSettings).toHaveBeenCalled();
+      expect(realtimeGateway.emitToUser).toHaveBeenCalledWith('walker', 'new_order_offer', expect.anything());
+    });
+
     it('when no drivers are nearby, records a queue with an empty driver list instead of offering anyone', async () => {
       driversService.getNearbyDrivers.mockResolvedValue([]);
 

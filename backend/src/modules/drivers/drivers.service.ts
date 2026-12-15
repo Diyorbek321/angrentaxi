@@ -53,6 +53,12 @@ export interface NearbyDriver {
   distanceKm: number;
   lat: number;
   lng: number;
+  /**
+   * `drivers.courier_transport` (migr 059); `null`/yo'q — mashina. Matching
+   * ETA'si shunga qarab hisoblanadi (`courier-eta.ts`). Ixtiyoriy: deploy
+   * paytida Redis navbatida qolgan eski yozuvlarda yo'q.
+   */
+  courierTransport?: string | null;
 }
 
 export interface OnlineDriverSummary {
@@ -763,6 +769,7 @@ export class DriversService implements OnModuleInit {
               distanceKm: hit.distanceKm,
               lng: hit.lng,
               lat: hit.lat,
+              courierTransport: driver.courierTransport ?? null,
             },
           ];
         })

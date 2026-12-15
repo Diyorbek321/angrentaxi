@@ -1,5 +1,6 @@
-import { SettingsService } from '../settings/settings.service';
-import { CourierTransportLimits, DEFAULT_COURIER_LIMITS } from '../drivers/courier-transport';
+import { SettingsService, courierSpeedsOf } from '../settings/settings.service';
+import { CourierTransport, CourierTransportLimits, DEFAULT_COURIER_LIMITS, effectiveTransport } from '../drivers/courier-transport';
+import { CourierTransportSpeeds, DEFAULT_COURIER_SPEEDS, courierEtaSeconds } from '../drivers/courier-eta';
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { randomUUID } from 'crypto';
@@ -207,20 +208,41 @@ export class MatchingService {
   ): Promise<NearbyDriver[]> {
     if (candidates.length < 2) return candidates;
 
-    const durations = await this.osrmService.durationsTo(
-      candidates.map((d) => [d.lng, d.lat] as const),
-      [pickupLng, pickupLat],
-    );
+    // Mashinasiz kuryer (piyoda/velosiped/moto) uchun OSRM'ning mashina vaqti
+    // yolg'on: 1 km'dagi piyoda 2 daqiqalik bo'lib, 3 km'dagi mashinadan oldin
+    // turardi. Ularning vaqti masofa ÷ transport tezligi (`courier-eta.ts`).
+    // Mashina so'ralmasa — OSRM'ga umuman bormaymiz.
+    const isCar = (d: NearbyDriver) => effectiveTransport(d.courierTransport) === CourierTransport.CAR;
+    const cars = candidates.filter(isCar);
+    const speeds = cars.length === candidates.length ? DEFAULT_COURIER_SPEEDS : await this.courierSpeeds();
 
-    if (!durations) return candidates;
+    const durations =
+      cars.length > 0
+        ? await this.osrmService.durationsTo(
+            cars.map((d) => [d.lng, d.lat] as const),
+            [pickupLng, pickupLat],
+          )
+        : [];
+
+    // Hamma nomzod mashina va router yo'q — mavjud (masofa) tartib qoladi.
+    if (!durations && cars.length === candidates.length) return candidates;
+
+    const carSeconds = new Map<NearbyDriver, number | null>(cars.map((d, i) => [d, durations?.[i] ?? null]));
 
     // A driver OSRM can't route to (unmapped street) keeps their distance
     // ranking rather than being dropped — losing a real, available driver is
-    // worse than ordering them imperfectly.
-    const scored = candidates.map((driver, i) => ({
+    // worse than ordering them imperfectly. Fallback score assumes a
+    // conservative 25 km/h city average (`CAR_FALLBACK_SPEED_KMH`).
+    const scored = candidates.map((driver) => ({
       driver,
-      // Fallback score assumes a conservative 25 km/h city average.
-      seconds: durations[i] ?? (driver.distanceKm / 25) * 3600,
+      seconds: courierEtaSeconds(
+        {
+          transport: driver.courierTransport,
+          straightKm: driver.distanceKm,
+          carSeconds: carSeconds.get(driver) ?? null,
+        },
+        speeds,
+      ),
     }));
 
     return scored
@@ -639,6 +661,17 @@ export class MatchingService {
     } catch (err) {
       this.logger.warn(`Courier limits unavailable, using defaults: ${(err as Error).message}`);
       return DEFAULT_COURIER_LIMITS;
+    }
+  }
+
+  /** Transport tezliklari (admin sozlaydi, migr 061); xatoda — standart qiymatlar. */
+  private async courierSpeeds(): Promise<CourierTransportSpeeds> {
+    try {
+      const settings = await this.settingsService?.getCourierSettings();
+      return settings ? courierSpeedsOf(settings) : DEFAULT_COURIER_SPEEDS;
+    } catch (err) {
+      this.logger.warn(`Courier speeds unavailable, using defaults: ${(err as Error).message}`);
+      return DEFAULT_COURIER_SPEEDS;
     }
   }
 

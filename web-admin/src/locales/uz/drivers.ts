@@ -221,6 +221,13 @@ export const drivers = {
     minAgeHint: 'Ro‘yxatdan o‘tishda tekshiriladi',
     range: (min: number, max: number) => `${min} dan ${max} gacha bo‘lsin`,
     orderError: 'Piyoda ≤ velosiped ≤ moto bo‘lishi kerak',
+    speedTitle: 'Tezlik (ETA uchun)',
+    speedHint:
+      'Mashinasiz kuryerning yetib kelish vaqti masofa ÷ shu tezlik bilan hisoblanadi (navbatdagi saralash va mijozga ko‘rsatiladigan vaqt). Mashina — OSRM bo‘yicha.',
+    footSpeedLabel: 'Piyoda, km/soat',
+    bicycleSpeedLabel: 'Velosiped, km/soat',
+    motoSpeedLabel: 'Moped / moto, km/soat',
+    speedOrderError: 'Piyoda < velosiped < moto bo‘lishi kerak',
     loadError: 'Kuryer sozlamalari yuklanmadi',
     saved: 'Saqlandi',
     savedDescription: 'Yangi cheklovlar keyingi qidiruvdan boshlab ishlaydi.',

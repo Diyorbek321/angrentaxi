@@ -23,6 +23,7 @@ class Driver extends Equatable {
     this.approvedTariffTier = 1,
     this.amenities = const [],
     this.courierTransport,
+    this.courierSpeedKmh,
     String? userId,
   }) : userId = userId ?? id;
 
@@ -50,6 +51,12 @@ class Driver extends Equatable {
   final List<TripOption> amenities;
   // Kuryer transporti (migr 059). `null` — taksi haydovchi (mashina).
   final CourierTransport? courierTransport;
+
+  // Mashinasiz kuryer tezligi, km/soat (migr 061) — buyurtmaning `driver`
+  // maydonida server beradi (`orders-query.service.ts`). Yo'lovchi ETA'si
+  // shu bilan hisoblanadi (masofa ÷ tezlik); `null` — mashina, ya'ni OSRM
+  // vaqti. `/drivers/me` da yo'q.
+  final double? courierSpeedKmh;
 
   /// Mashinasiz kuryer: piyoda, velosiped yoki moto.
   bool get isCarless =>
@@ -107,6 +114,7 @@ class Driver extends Equatable {
       amenities: TripOption.listFromApi(json['amenities']),
       approvedTariffTier: (json['approvedTariffTier'] as int?) ?? 1,
       courierTransport: CourierTransport.fromApi(json['courierTransport']),
+      courierSpeedKmh: _positiveOrNull(json['courierSpeedKmh']),
       userId: (json['userId'] as String?) ?? (user?['id'] as String?),
     );
   }
@@ -130,6 +138,7 @@ class Driver extends Equatable {
         'carYear': carYear,
         'approvedTariffTier': approvedTariffTier,
         'courierTransport': courierTransport?.apiValue,
+        'courierSpeedKmh': courierSpeedKmh,
         'userId': userId,
       };
 
@@ -153,6 +162,7 @@ class Driver extends Equatable {
     int? approvedTariffTier,
     List<TripOption>? amenities,
     CourierTransport? courierTransport,
+    double? courierSpeedKmh,
     String? userId,
   }) {
     return Driver(
@@ -175,6 +185,7 @@ class Driver extends Equatable {
       approvedTariffTier: approvedTariffTier ?? this.approvedTariffTier,
       amenities: amenities ?? this.amenities,
       courierTransport: courierTransport ?? this.courierTransport,
+      courierSpeedKmh: courierSpeedKmh ?? this.courierSpeedKmh,
       userId: userId ?? this.userId,
     );
   }
@@ -203,5 +214,12 @@ class Driver extends Equatable {
         userId,
         amenities,
         courierTransport,
+        courierSpeedKmh,
       ];
+
+  /// Server decimal'ni son yoki satr qilib yuborishi mumkin; 0/manfiy — yo'q.
+  static double? _positiveOrNull(Object? value) {
+    final parsed = value is num ? value.toDouble() : double.tryParse('${value ?? ''}');
+    return parsed != null && parsed.isFinite && parsed > 0 ? parsed : null;
+  }
 }

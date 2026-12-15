@@ -12,6 +12,7 @@ import {
   Injectable,
   Logger,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, In } from 'typeorm';
@@ -19,6 +20,9 @@ import { Order, OrderStatus } from '../../database/entities/order.entity';
 import { DispatchOverride } from '../../database/entities/dispatch-override.entity';
 import { UserRole } from '../../database/entities/user.entity';
 import { DriversService } from '../drivers/drivers.service';
+import { CourierTransport, effectiveTransport } from '../drivers/courier-transport';
+import { CourierTransportSpeeds, DEFAULT_COURIER_SPEEDS, courierSpeedKmh } from '../drivers/courier-eta';
+import { SettingsService, courierSpeedsOf } from '../settings/settings.service';
 import {
   IntercityContactTrip,
   redactUnrevealedDriverPhone,
@@ -52,6 +56,9 @@ export class OrdersQueryService {
     @InjectRepository(Trip)
     private readonly tripRepository: Repository<Trip>,
     private readonly driversService: DriversService,
+    // Ixtiyoriy — `SettingsService` siz yig'iladigan spec'lar uchun; unda
+    // standart tezliklar (`courier-eta.ts`).
+    @Optional() private readonly settingsService?: SettingsService,
   ) {}
 
   async getPassengerHistory(
@@ -300,6 +307,16 @@ export class OrdersQueryService {
     return { overrides, total, page, limit };
   }
 
+  /** Kuryer tezliklari (migr 061); o'qib bo'lmasa — standart (javob yiqilmasin). */
+  private async courierSpeeds(): Promise<CourierTransportSpeeds> {
+    try {
+      const settings = await this.settingsService?.getCourierSettings();
+      return settings ? courierSpeedsOf(settings) : DEFAULT_COURIER_SPEEDS;
+    } catch {
+      return DEFAULT_COURIER_SPEEDS;
+    }
+  }
+
   // The `passenger`/`driver` relations only carry raw User columns (firstName/
   // lastName, no car info or rating — that lives on the separate Driver profile
   // table). The web panels expect a flattened `name` plus the driver's car/rating,
@@ -318,6 +335,13 @@ export class OrdersQueryService {
         .filter((d): d is NonNullable<typeof d> => !!d)
         .map((d) => [d.userId, d]),
     );
+
+    // Mashinasiz kuryer bor bo'lsagina sozlama o'qiladi — taksi parki uchun
+    // qo'shimcha so'rov yo'q.
+    const hasCarlessCourier = [...profileByUserId.values()].some(
+      (d) => effectiveTransport(d.courierTransport) !== CourierTransport.CAR,
+    );
+    const speeds = hasCarlessCourier ? await this.courierSpeeds() : DEFAULT_COURIER_SPEEDS;
 
     const orderIds = orders.map((o) => o.id);
     const coordsByOrderId = new Map<
@@ -387,6 +411,10 @@ export class OrdersQueryService {
         driver.carModel = profile?.carModel ?? null;
         driver.carNumber = profile?.carNumber ?? null;
         driver.rating = profile?.rating ?? 0;
+        // Mijoz ilovasi ETA'ni shu bilan hisoblaydi (`PickupEtaTracker`):
+        // tezlik bor — masofa ÷ tezlik; `null` (mashina) — OSRM vaqti.
+        driver.courierTransport = profile?.courierTransport ?? null;
+        driver.courierSpeedKmh = courierSpeedKmh(profile?.courierTransport, speeds);
       }
 
       const coords = coordsByOrderId.get(order.id);

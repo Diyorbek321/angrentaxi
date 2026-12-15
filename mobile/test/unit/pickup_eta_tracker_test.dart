@@ -100,4 +100,40 @@ void main() {
     // 8 × 1900/2000 = 7.6.
     expect(tracker.etaMinutes, 8);
   });
+
+  // Migr 061: mashinasiz kuryer — masofa ÷ tezlik (backend `courier-eta.ts`),
+  // OSRM mashina vaqti emas.
+  group('mashinasiz kuryer (speedKmh)', () {
+    test('piyoda: yo\'l masofasi ÷ 4.5 km/soat, mashina vaqti e\'tiborsiz', () async {
+      await tracker.update(_north(2000), _pickup, speedKmh: 4.5);
+      // 2.6 km ÷ 4.5 km/soat = 34.67 daqiqa (mashina 8 daqiqa bo'lardi).
+      expect(tracker.etaMinutes, 35);
+    });
+
+    test('yaqinlashganda yo\'l masofasi mutanosib kamayadi', () async {
+      await tracker.update(_north(2000), _pickup, speedKmh: 14);
+      now = now.add(const Duration(seconds: 10));
+      await tracker.update(_north(1800), _pickup, speedKmh: 14);
+      expect(routes.calls, 1);
+      // 2.6 × 1800/2000 = 2.34 km ÷ 14 km/soat = 10.03 daqiqa.
+      expect(tracker.etaMinutes, 10);
+    });
+
+    test('marshrut kelmasa: to\'g\'ri chiziq × 1.3 ÷ tezlik', () async {
+      routes.result = null;
+      await tracker.update(_north(2000), _pickup, speedKmh: 28);
+      // 2.6 km ÷ 28 = 5.57 daqiqa.
+      expect(tracker.etaMinutes, 6);
+    });
+
+    test('null/0 tezlik — mashina (OSRM vaqti)', () async {
+      await tracker.update(_north(2000), _pickup, speedKmh: 0);
+      expect(tracker.etaMinutes, 8);
+    });
+
+    test('straightLineMinutes — server bilan bir xil formula', () {
+      expect(PickupEtaTracker.straightLineMinutes(1000, speedKmh: 4.5), closeTo(17.33, 0.01));
+      expect(PickupEtaTracker.straightLineMinutes(1000), closeTo(3.12, 0.01));
+    });
+  });
 }

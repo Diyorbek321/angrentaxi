@@ -8,7 +8,7 @@ import { apiErrorMessage, apiErrorTitle } from '@/lib/api-error';
 import { COURIER_LIMITS, validateCourierSettings, type CourierSettings } from '@/lib/courier';
 import { t } from '@/locales';
 
-/** Mashinasiz kuryerlar (migr 059): transport bo'yicha masofa va minimal yosh. */
+/** Mashinasiz kuryerlar (migr 059, 061): transport bo'yicha masofa, minimal yosh va ETA tezligi. */
 export function CourierSettingsCard() {
   const m = t();
   const cm = m.drivers.courier;
@@ -44,18 +44,44 @@ export function CourierSettingsCard() {
   if (!form || !saved) {
     return (
       <Card padding="lg">
-        <SkeletonForm fields={4} />
+        <SkeletonForm fields={7} />
       </Card>
     );
   }
 
-  const fields: { key: keyof CourierSettings; label: string; hint?: string }[] = [
+  type Field = { key: keyof CourierSettings; label: string; hint?: string };
+  const limitFields: Field[] = [
     { key: 'courierFootMaxKm', label: cm.footLabel },
     { key: 'courierBicycleMaxKm', label: cm.bicycleLabel },
     { key: 'courierMotoMaxKm', label: cm.motoLabel },
     { key: 'courierMinAge', label: cm.minAgeLabel, hint: cm.minAgeHint },
   ];
-  const isDirty = fields.some(({ key }) => form[key] !== saved[key]);
+  const speedFields: Field[] = [
+    { key: 'courierFootSpeedKmh', label: cm.footSpeedLabel },
+    { key: 'courierBicycleSpeedKmh', label: cm.bicycleSpeedLabel },
+    { key: 'courierMotoSpeedKmh', label: cm.motoSpeedLabel },
+  ];
+  const isDirty = [...limitFields, ...speedFields].some(({ key }) => form[key] !== saved[key]);
+
+  const renderFields = (fields: Field[]) => (
+    <div className="grid gap-4 sm:grid-cols-2">
+      {fields.map(({ key, label, hint }) => (
+        <Input
+          key={key}
+          label={label}
+          type="number"
+          inputMode="decimal"
+          min={COURIER_LIMITS[key].min}
+          max={COURIER_LIMITS[key].max}
+          step={COURIER_LIMITS[key].step}
+          value={String(form[key])}
+          error={errors[key]}
+          hint={hint}
+          onChange={(e) => setForm({ ...form, [key]: Number(e.target.value) })}
+        />
+      ))}
+    </div>
+  );
 
   const save = async () => {
     const found = validateCourierSettings(form);
@@ -83,23 +109,12 @@ export function CourierSettingsCard() {
       <CardHeader title={cm.settingsTitle} divider />
       <CardBody className="space-y-4 pt-4">
         <p className="text-xs text-muted">{cm.settingsHint}</p>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {fields.map(({ key, label, hint }) => (
-            <Input
-              key={key}
-              label={label}
-              type="number"
-              inputMode="decimal"
-              min={COURIER_LIMITS[key].min}
-              max={COURIER_LIMITS[key].max}
-              step={COURIER_LIMITS[key].step}
-              value={String(form[key])}
-              error={errors[key]}
-              hint={hint}
-              onChange={(e) => setForm({ ...form, [key]: Number(e.target.value) })}
-            />
-          ))}
+        {renderFields(limitFields)}
+        <div className="space-y-2 border-t border-line pt-4">
+          <h3 className="text-sm font-medium">{cm.speedTitle}</h3>
+          <p className="text-xs text-muted">{cm.speedHint}</p>
         </div>
+        {renderFields(speedFields)}
         <div className="flex items-center justify-end gap-2 border-t border-line pt-4">
           <Button
             variant="secondary"

@@ -1,10 +1,15 @@
 import { intercityBetaActive, normalizeBetaPhone } from './intercity-beta';
+import type { CourierTransportSpeeds } from '../drivers/courier-eta';
 
 export interface CourierSettings {
   courierFootMaxKm: number;
   courierBicycleMaxKm: number;
   courierMotoMaxKm: number;
   courierMinAge: number;
+  /** Transport tezligi, km/soat (migr 061) — mashinasiz kuryer ETA'si (`drivers/courier-eta.ts`). */
+  courierFootSpeedKmh: number;
+  courierBicycleSpeedKmh: number;
+  courierMotoSpeedKmh: number;
 }
 
 const COURIER_SETTING_DEFAULTS: CourierSettings = {
@@ -12,6 +17,9 @@ const COURIER_SETTING_DEFAULTS: CourierSettings = {
   courierBicycleMaxKm: 5,
   courierMotoMaxKm: 12,
   courierMinAge: 18,
+  courierFootSpeedKmh: 4.5,
+  courierBicycleSpeedKmh: 14,
+  courierMotoSpeedKmh: 28,
 };
 
 /** Ustun yo'q (eski baza/mock) bo'lsa standart qiymat. */
@@ -25,6 +33,18 @@ function toCourierSettings(settings: Partial<PlatformSettings>): CourierSettings
     courierBicycleMaxKm: pick('courierBicycleMaxKm'),
     courierMotoMaxKm: pick('courierMotoMaxKm'),
     courierMinAge: pick('courierMinAge'),
+    courierFootSpeedKmh: pick('courierFootSpeedKmh'),
+    courierBicycleSpeedKmh: pick('courierBicycleSpeedKmh'),
+    courierMotoSpeedKmh: pick('courierMotoSpeedKmh'),
+  };
+}
+
+/** Sozlamadan ETA helper'i kutadigan shakl (`drivers/courier-eta.ts`). */
+export function courierSpeedsOf(settings: CourierSettings): CourierTransportSpeeds {
+  return {
+    footSpeedKmh: settings.courierFootSpeedKmh,
+    bicycleSpeedKmh: settings.courierBicycleSpeedKmh,
+    motoSpeedKmh: settings.courierMotoSpeedKmh,
   };
 }
 import { BadRequestException, Injectable, Optional } from '@nestjs/common';
@@ -355,7 +375,7 @@ export class SettingsService {
     return toShiftPassSettings({ ...settings, ...update });
   }
 
-  /** Mashinasiz kuryerlar (migr 059): transport bo'yicha masofa va yosh. */
+  /** Mashinasiz kuryerlar (migr 059, 061): transport bo'yicha masofa, yosh va tezlik. */
   async getCourierSettings(): Promise<CourierSettings> {
     return toCourierSettings(await this.getOrCreate());
   }

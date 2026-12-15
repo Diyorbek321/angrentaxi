@@ -12,6 +12,13 @@ import 'package:latlong2/latlong.dart';
 /// [refreshDistanceMeters] da bir so'raladi (server cheklovi daqiqasiga 30).
 /// Oraliqda ETA marshrut davomiyligini haydovchi qancha yaqinlashganiga
 /// mutanosib kamaytirib topiladi.
+///
+/// MASHINASIZ KURYER (piyoda/velosiped/moto, migr 061): prod OSRM'da faqat
+/// mashina profili bor, uning `duration` i piyodaga 3–6 marta kam vaqt
+/// berardi. Shuning uchun [update] ga `speedKmh` (server beradi —
+/// `driver.courierSpeedKmh`) uzatilsa, ETA = yo'l masofasi (yoki to'g'ri
+/// chiziq × [roadFactor]) ÷ tezlik. Backend `courier-eta.ts` bilan AYNI
+/// formula — matching va mijoz ekrani bir xil vaqtni ko'radi.
 class PickupEtaTracker extends ChangeNotifier {
   PickupEtaTracker({
     required RouteService routes,
@@ -26,6 +33,7 @@ class PickupEtaTracker extends ChangeNotifier {
   static const double refreshDistanceMeters = 300;
 
   /// Marshrut kelmaganda: shahar yo'llari to'g'ri chiziqdan ~1.3 marta uzun.
+  /// Backend `COURIER_DETOUR_FACTOR` bilan bir xil.
   static const double roadFactor = 1.3;
   static const double fallbackSpeedKmh = 25;
 
@@ -46,8 +54,21 @@ class PickupEtaTracker extends ChangeNotifier {
   /// Haydovchidan olish nuqtasigacha yo'l chizig'i (kelmaguncha bo'sh).
   List<LatLng> get routePoints => _routePoints;
 
-  /// Haydovchining yangi joyi.
-  Future<void> update(LatLng driver, LatLng pickup) async {
+  /// Marshrutsiz baho (daqiqa): to'g'ri chiziq × [roadFactor] ÷ tezlik.
+  /// [speedKmh] `null` — mashina, shahar o'rtachasi [fallbackSpeedKmh].
+  static double straightLineMinutes(double straightMeters, {double? speedKmh}) =>
+      straightMeters * roadFactor / 1000 / _speedOr(speedKmh) * 60;
+
+  static double _speedOr(double? speedKmh) =>
+      speedKmh != null && speedKmh.isFinite && speedKmh > 0 ? speedKmh : fallbackSpeedKmh;
+
+  /// Mashinasiz kuryer tezligi (oxirgi [update] dagi); `null` — mashina.
+  double? _speedKmh;
+
+  /// Haydovchining yangi joyi. [speedKmh] — mashinasiz kuryer tezligi
+  /// (`driver.courierSpeedKmh`); `null` — mashina, OSRM vaqti ishlatiladi.
+  Future<void> update(LatLng driver, LatLng pickup, {double? speedKmh}) async {
+    _speedKmh = speedKmh != null && speedKmh.isFinite && speedKmh > 0 ? speedKmh : null;
     if (_needsRefresh(driver) && !_loading) {
       _loading = true;
       try {
@@ -81,11 +102,21 @@ class PickupEtaTracker extends ChangeNotifier {
     final straight = _meters(driver, pickup);
     final route = _route;
     final atQuery = _straightAtQuery;
+    final speed = _speedKmh;
+    // Marshrut bor bo'lsa — haydovchi qancha yaqinlashgani nisbati.
+    final double? progress =
+        route != null && atQuery != null && atQuery > 0 ? straight / atQuery : null;
     final double minutes;
-    if (route != null && atQuery != null && atQuery > 0) {
-      minutes = route.durationMin * (straight / atQuery);
+    if (speed != null) {
+      // Kuryer: masofa ÷ tezlik. Yo'l masofasi ham yaqinlashishga mutanosib.
+      final km = route != null && progress != null
+          ? route.distanceKm * progress
+          : straight * roadFactor / 1000;
+      minutes = km / speed * 60;
+    } else if (route != null && progress != null) {
+      minutes = route.durationMin * progress;
     } else {
-      minutes = straight * roadFactor / 1000 / fallbackSpeedKmh * 60;
+      minutes = straightLineMinutes(straight);
     }
     final eta = minutes.round().clamp(1, 999);
     if (eta == _etaMinutes) return;
