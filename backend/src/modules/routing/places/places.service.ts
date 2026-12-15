@@ -1,4 +1,8 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Place } from '../../../database/entities/place.entity';
+import { CreatePlaceDto, ManagePlacesQueryDto, UpdatePlaceDto } from '../dto/place.dto';
 import { ANGREN_PLACES } from './angren-places.data';
 import { PlaceSuggestion, RawPlace } from './places.types';
 
@@ -10,6 +14,10 @@ import { PlaceSuggestion, RawPlace } from './places.types';
  * olingan ro'yxat (`scripts/build-places.py`) bo'yicha xotirada qidiradi:
  * lotin/kirill, o'/o‘/oʻ, x/h, q/k farqlari bir xil deb olinadi va "bozor",
  * "kasalxona", "maktab" kabi so'zlar joy turiga ham mos keladi.
+ *
+ * OSM'da yo'q joylarni ("Dehqon bozori") menejer panelidan qo'shadi
+ * (`places` jadvali, migratsiya 060) — ular statik ro'yxat bilan birga
+ * qidiriladi va teng moslikda oldinga chiqadi.
  */
 
 const CYRILLIC: Record<string, string> = {
@@ -89,6 +97,8 @@ interface IndexedPlace {
   /** Barcha nomlar normallashtirilgan, bitta qatorda. */
   text: string;
   words: string[];
+  /** Admin qo'shgan joy (`places` jadvali) — OSM ro'yxatidan emas. */
+  curated: boolean;
 }
 
 export interface PlaceSearchOptions {
@@ -98,25 +108,87 @@ export interface PlaceSearchOptions {
   lang?: 'uz' | 'ru';
 }
 
+export interface ManagedPlacePage {
+  items: Place[];
+  total: number;
+  page: number;
+  limit: number;
+}
+
+/**
+ * Admin qo'shgan joyga teng moslikda beriladigan ustunlik. Kichik ATAYLAB:
+ * so'zma-so'z mos kelgan OSM joyini (30 ball) yarim mos admin joyi (22)
+ * bosib o'tmasin — faqat tenglikni va ~10 km gacha masofa farqini hal qiladi.
+ */
+const CURATED_BONUS = 10;
+
+/**
+ * Bir xil nomli admin joyi shu masofadan yaqin bo'lsa, OSM nusxasi
+ * natijadan tushiriladi — admin aniqroq nuqtani qo'ygan, ikkita bir xil
+ * qator yo'lovchini chalg'itadi.
+ */
+const DUPLICATE_RADIUS_KM = 0.3;
+
+function indexPlace(raw: RawPlace, curated: boolean): IndexedPlace {
+  const text = [raw.n, ...raw.a].map(normalizeForSearch).join(' | ');
+  return { raw, text, words: text.split(/[ |]+/).filter(Boolean), curated };
+}
+
+function toRaw(place: Place): RawPlace {
+  return {
+    n: place.name,
+    a: place.altNames ?? [],
+    k: place.kind,
+    s: place.street ?? '',
+    lat: place.lat,
+    lng: place.lng,
+  };
+}
+
+/** ILIKE uchun: foydalanuvchi yozgan `%` va `_` oddiy belgi bo'lib qolsin. */
+function likePattern(q: string): string {
+  return `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+}
+
 @Injectable()
 export class PlacesService {
-  private readonly index: IndexedPlace[];
+  private readonly logger = new Logger(PlacesService.name);
+  private readonly staticIndex: IndexedPlace[];
 
-  constructor() {
-    this.index = ANGREN_PLACES.map((raw) => {
-      const text = [raw.n, ...raw.a].map(normalizeForSearch).join(' | ');
-      return { raw, text, words: text.split(/[ |]+/).filter(Boolean) };
-    });
+  /**
+   * Admin qo'shgan faol joylar keshi.
+   *
+   * ⚠️ NEGA KESH: qidiruv har harf terilganda chaqiriladi, jadval esa
+   * o'nlab qatordan iborat va kamdan-kam o'zgaradi — har so'rovda bazaga
+   * borish isrof (`CitiesService` dagi bilan bir xil sabab). TTL bor, chunki
+   * backend bir nechta nusxada ishlashi mumkin: bir nusxadagi yozuv
+   * boshqasining keshini bekor qila olmaydi. `invalidate()` esa yozuvni
+   * qilgan nusxada darhol ta'sir qiladi.
+   */
+  private cache: { places: IndexedPlace[]; expiresAt: number } | null = null;
+  /** Bir vaqtda kelgan so'rovlar bitta o'qishni kutadi — har biri bazaga bormaydi. */
+  private loading: Promise<IndexedPlace[]> | null = null;
+
+  private static readonly CACHE_TTL_MS = 60_000;
+  /** Baza xato bersa — qisqa muddat qayta urinmaymiz (har harfda xato logi bo'lmasin). */
+  private static readonly ERROR_TTL_MS = 10_000;
+
+  constructor(
+    @InjectRepository(Place)
+    private readonly placeRepository: Repository<Place>,
+  ) {
+    this.staticIndex = ANGREN_PLACES.map((raw) => indexPlace(raw, false));
   }
 
-  search(query: string, options: PlaceSearchOptions = {}): PlaceSuggestion[] {
+  async search(query: string, options: PlaceSearchOptions = {}): Promise<PlaceSuggestion[]> {
     const q = normalizeForSearch(query);
     const tokens = q.split(' ').filter(Boolean);
     if (tokens.length === 0) return [];
     const limit = Math.min(Math.max(options.limit ?? 8, 1), 20);
+    const curated = await this.curatedPlaces();
 
     const scored: Array<{ place: IndexedPlace; score: number }> = [];
-    for (const place of this.index) {
+    for (const place of [...curated, ...this.staticIndex]) {
       const score = this.score(place, q, tokens);
       if (score <= 0) continue;
       const distanceKm =
@@ -124,10 +196,130 @@ export class PlacesService {
           ? haversineKm(options.lat, options.lng, place.raw.lat, place.raw.lng)
           : 0;
       // Masofa faqat teng mosliklar orasida tartib beradi.
-      scored.push({ place, score: score - Math.min(distanceKm, 15) });
+      scored.push({
+        place,
+        score: score - Math.min(distanceKm, 15) + (place.curated ? CURATED_BONUS : 0),
+      });
     }
     scored.sort((a, b) => b.score - a.score);
-    return scored.slice(0, limit).map(({ place }) => this.toSuggestion(place.raw, options.lang ?? 'uz'));
+
+    const picked: IndexedPlace[] = [];
+    for (const { place } of scored) {
+      if (picked.length >= limit) break;
+      if (!place.curated && curated.some((c) => isDuplicateOf(place, c))) continue;
+      picked.push(place);
+    }
+    return picked.map((place) => this.toSuggestion(place.raw, options.lang ?? 'uz'));
+  }
+
+  // ─── Boshqaruv (menejer/admin) ─────────────────────────────────────
+
+  /** Panel ro'yxati — yashirilganlari bilan, nom bo'yicha. */
+  async findAll(query: ManagePlacesQueryDto): Promise<ManagedPlacePage> {
+    const page = query.page ?? 1;
+    const limit = query.limit ?? 20;
+    const qb = this.placeRepository.createQueryBuilder('place');
+    if (query.q) {
+      qb.andWhere(
+        `(place.name ILIKE :q OR array_to_string(place.alt_names, ' ') ILIKE :q OR place.street ILIKE :q)`,
+        { q: likePattern(query.q) },
+      );
+    }
+    if (query.status) {
+      qb.andWhere('place.is_active = :active', { active: query.status === 'active' });
+    }
+    const [items, total] = await qb
+      .orderBy('place.name', 'ASC')
+      .addOrderBy('place.created_at', 'DESC')
+      .skip((page - 1) * limit)
+      .take(limit)
+      .getManyAndCount();
+    return { items, total, page, limit };
+  }
+
+  async create(dto: CreatePlaceDto): Promise<Place> {
+    const place = await this.placeRepository.save(
+      this.placeRepository.create({
+        name: dto.name,
+        altNames: dto.altNames ?? [],
+        kind: dto.kind,
+        street: dto.street ?? null,
+        lat: dto.lat,
+        lng: dto.lng,
+        isActive: dto.isActive ?? true,
+      }),
+    );
+    this.invalidate();
+    return place;
+  }
+
+  async update(id: string, dto: UpdatePlaceDto): Promise<Place> {
+    const place = await this.findByIdOrThrow(id);
+    const updated = await this.placeRepository.save({
+      ...place,
+      ...(dto.name !== undefined && { name: dto.name }),
+      ...(dto.altNames !== undefined && { altNames: dto.altNames }),
+      ...(dto.kind !== undefined && { kind: dto.kind }),
+      ...(dto.street !== undefined && { street: dto.street }),
+      ...(dto.lat !== undefined && { lat: dto.lat }),
+      ...(dto.lng !== undefined && { lng: dto.lng }),
+      ...(dto.isActive !== undefined && { isActive: dto.isActive }),
+    });
+    this.invalidate();
+    return updated;
+  }
+
+  /**
+   * Butunlay o'chirish. Yashirish uchun `isActive: false` (PATCH) bor —
+   * bu esa xato kiritilgan yoki takror qatorni yo'qotish uchun. Qatorga
+   * hech narsa bog'lanmagan: buyurtma manzilni matn va koordinata sifatida
+   * saqlaydi, joy ID sini emas — ya'ni tarix hech narsa yo'qotmaydi.
+   */
+  async remove(id: string): Promise<void> {
+    const place = await this.findByIdOrThrow(id);
+    await this.placeRepository.remove(place);
+    this.invalidate();
+  }
+
+  private async findByIdOrThrow(id: string): Promise<Place> {
+    const place = await this.placeRepository.findOne({ where: { id } });
+    if (!place) throw new NotFoundException(`Joy topilmadi: ${id}`);
+    return place;
+  }
+
+  /** Keshni bo'shatadi — har bir yozuvdan keyin. */
+  private invalidate(): void {
+    this.cache = null;
+  }
+
+  /**
+   * Faol admin joylari, kesh orqali. Baza javob bermasa — bo'sh ro'yxat:
+   * qidiruv OSM ro'yxati bilan ishlashda davom etadi, xato yuqoriga
+   * otilmaydi.
+   */
+  private async curatedPlaces(): Promise<IndexedPlace[]> {
+    if (this.cache && this.cache.expiresAt > Date.now()) return this.cache.places;
+    if (!this.loading) {
+      this.loading = this.loadCurated().finally(() => {
+        this.loading = null;
+      });
+    }
+    return this.loading;
+  }
+
+  private async loadCurated(): Promise<IndexedPlace[]> {
+    try {
+      const rows = await this.placeRepository.find({ where: { isActive: true } });
+      const places = rows.map((row) => indexPlace(toRaw(row), true));
+      this.cache = { places, expiresAt: Date.now() + PlacesService.CACHE_TTL_MS };
+      return places;
+    } catch (error) {
+      this.logger.error(
+        `Admin joylarini o'qib bo'lmadi — qidiruv faqat OSM ro'yxati bilan: ${String(error)}`,
+      );
+      this.cache = { places: [], expiresAt: Date.now() + PlacesService.ERROR_TTL_MS };
+      return [];
+    }
   }
 
   /**
@@ -160,6 +352,15 @@ export class PlacesService {
       lng: raw.lng,
     };
   }
+}
+
+function isDuplicateOf(place: IndexedPlace, curated: IndexedPlace): boolean {
+  const name = place.text.split(' | ')[0];
+  const curatedNames = curated.text.split(' | ');
+  return (
+    curatedNames.includes(name) &&
+    haversineKm(place.raw.lat, place.raw.lng, curated.raw.lat, curated.raw.lng) <= DUPLICATE_RADIUS_KM
+  );
 }
 
 function kindsForWord(token: string): string[] {

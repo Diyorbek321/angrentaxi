@@ -23,6 +23,7 @@ import { intercity } from './uz/intercity';
 import { tariffs } from './uz/tariffs';
 import { bonuses } from './uz/bonuses';
 import { legalDocs } from './uz/legalDocs';
+import { places } from './uz/places';
 
 /**
  * Admin panel lug'ati (o'zbekcha — asosiy til). Har bo'lim alohida faylda:
@@ -54,6 +55,7 @@ export const uz = {
   tariffs,
   bonuses,
   legalDocs,
+  places,
 };
 
 export type Messages = typeof uz;

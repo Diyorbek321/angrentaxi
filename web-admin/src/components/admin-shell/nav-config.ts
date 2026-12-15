@@ -11,6 +11,7 @@ import {
   History,
   Landmark,
   LayoutDashboard,
+  MapPin,
   Megaphone,
   Receipt,
   Route,
@@ -54,6 +55,7 @@ export function adminNav(): readonly NavGroup[] {
         { href: '/dashboard/driver-documents', label: n.documents, icon: FileCheck2 },
         { href: '/dashboard/tariffs', label: n.tariffs, icon: Tag },
         { href: '/dashboard/intercity', label: n.intercity, icon: Route },
+        { href: '/dashboard/places', label: n.places, icon: MapPin },
       ],
     },
     {

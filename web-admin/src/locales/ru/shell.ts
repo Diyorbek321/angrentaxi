@@ -9,6 +9,7 @@ export const shell: Messages['shell'] = {
     documents: 'Документы',
     tariffs: 'Тарифы',
     intercity: 'Междугородние',
+    places: 'Места для поиска',
     groupMarket: 'Market и Eats',
     vendors: 'Продавцы',
     moderation: 'Модерация',

@@ -43,6 +43,7 @@ import { MenuCategory } from './entities/menu-category.entity';
 import { NotificationLog } from './entities/notification-log.entity';
 import { Order } from './entities/order.entity';
 import { Otp } from './entities/otp.entity';
+import { Place } from './entities/place.entity';
 import { PlatformSettings } from './entities/platform-settings.entity';
 import { Product } from './entities/product.entity';
 import { PromoCode } from './entities/promo_code.entity';
@@ -109,6 +110,7 @@ export const ENTITIES = [
   NotificationLog,
   Order,
   Otp,
+  Place,
   PlatformSettings,
   Product,
   PromoCode,

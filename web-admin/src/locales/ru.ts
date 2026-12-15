@@ -24,6 +24,7 @@ import { intercity } from './ru/intercity';
 import { tariffs } from './ru/tariffs';
 import { bonuses } from './ru/bonuses';
 import { legalDocs } from './ru/legalDocs';
+import { places } from './ru/places';
 
 export const ru: Messages = {
   common,
@@ -51,4 +52,5 @@ export const ru: Messages = {
   tariffs,
   bonuses,
   legalDocs,
+  places,
 };

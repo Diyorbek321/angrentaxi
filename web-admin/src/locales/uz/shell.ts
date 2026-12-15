@@ -7,6 +7,7 @@ export const shell = {
     documents: 'Hujjatlar',
     tariffs: 'Tariflar',
     intercity: 'Shaharlararo',
+    places: 'Manzil joylari',
     groupMarket: 'Market va Eats',
     vendors: 'Sotuvchilar',
     moderation: 'Moderatsiya',
