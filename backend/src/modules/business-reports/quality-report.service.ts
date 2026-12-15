@@ -25,8 +25,8 @@ type Row = Record<string, number | string | null>;
 /**
  * Sifat va qo'llab-quvvatlash surati (`quality-report.types.ts`).
  *
- * Vaqt ustunlari: `ratings`, `support_*`, `sos_alerts` — `timestamp`
- * (Toshkent mahalliy), `lost_item_reports` — `timestamptz`.
+ * Vaqt ustunlari: `ratings`, `support_*` — `timestamp` (Toshkent mahalliy),
+ * `sos_alerts` (migratsiya 062) va `lost_item_reports` — `timestamptz`.
  */
 @Injectable()
 export class QualityReportService {
@@ -103,9 +103,9 @@ export class QualityReportService {
       ),
       this.one(
         `SELECT
-           (COUNT(*) FILTER (WHERE ${LOCAL('created_at')}))::int AS in_period,
+           (COUNT(*) FILTER (WHERE ${TZ('created_at')}))::int AS in_period,
            (COUNT(*) FILTER (WHERE status = 'active'))::int AS active,
-           FLOOR(EXTRACT(EPOCH FROM ${LOCAL_NOW} - MIN(created_at) FILTER (WHERE status = 'active')) / 60)::int
+           FLOOR(EXTRACT(EPOCH FROM now() - MIN(created_at) FILTER (WHERE status = 'active')) / 60)::int
              AS oldest_active_minutes
          FROM sos_alerts`,
         params,

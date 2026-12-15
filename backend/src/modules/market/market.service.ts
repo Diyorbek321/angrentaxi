@@ -117,6 +117,14 @@ const LOW_STOCK_LIST_LIMIT = 50;
 const CUSTOMER_ORDERS_DEFAULT_LIMIT = 50;
 const CUSTOMER_ORDERS_MAX_LIMIT = 100;
 
+/** `deleteProduct` natijasi: o'chirildi yoki (tarixi bor) yashirildi. */
+export interface ProductRemoval {
+  deleted: boolean;
+  hidden: boolean;
+  /** O'chirilgan mahsulot rasmi — chaqiruvchi tashlaydi; yashirilganda null. */
+  imageKey: string | null;
+}
+
 const ORDER_TRANSITIONS: Record<string, MarketOrderStatus> = {
   [MarketOrderStatus.NEW]: MarketOrderStatus.PACKING,
   [MarketOrderStatus.PACKING]: MarketOrderStatus.SHIPPED,
@@ -345,10 +353,47 @@ export class MarketService implements OnModuleInit {
   }
 
   /** O'chirilgan mahsulotning rasm kaliti — chaqiruvchi faylni tozalaydi. */
-  async deleteProduct(storeId: string, id: string): Promise<string | null> {
+  async deleteProduct(storeId: string, id: string): Promise<ProductRemoval> {
     const product = await this.getOwnedProduct(storeId, id);
-    await this.productRepo.remove(product);
-    return product.imageKey;
+    return this.removeOrHideProduct(product);
+  }
+
+  /**
+   * Mahsulotni o'chirish — tarixi bo'lsa YASHIRISH.
+   *
+   * `stock_movements.product_id` — `products` ga FK (ON DELETE NO ACTION):
+   * sotilgan yoki zaxirasi o'zgargan mahsulotni o'chirish 500 berardi.
+   * Harakatlar jurnali va eski buyurtmalar (`market_orders.items` jsonb dagi
+   * `productId`) shu mahsulotga ishora qiladi, ularni yo'qotib bo'lmaydi —
+   * shuning uchun mahsulot `hidden` bo'ladi (do'kon vitrinasidan chiqadi,
+   * sotuvchi panelida "Yashirilgan" bo'limida qoladi) va javob
+   * `{ deleted: false, hidden: true }`. Rasm o'chirilmaydi (`imageKey` null).
+   * Tarixsiz mahsulot — haqiqatan o'chiriladi.
+   */
+  private async removeOrHideProduct(product: Product): Promise<ProductRemoval> {
+    if (!(await this.productHasHistory(product.id))) {
+      try {
+        await this.productRepo.remove(product);
+        return { deleted: true, hidden: false, imageKey: product.imageKey };
+      } catch (error) {
+        // Poyga: tekshiruvdan keyin sotildi/zaxira o'zgardi — FK (23503).
+        if ((error as { code?: string } | null)?.code !== '23503') throw error;
+      }
+    }
+    if (product.status !== ProductStatus.HIDDEN) {
+      await this.productRepo.update({ id: product.id }, { status: ProductStatus.HIDDEN });
+    }
+    return { deleted: false, hidden: true, imageKey: null };
+  }
+
+  private async productHasHistory(productId: string): Promise<boolean> {
+    const movements = await this.movementRepo.count({ where: { productId }, take: 1 });
+    if (movements > 0) return true;
+    const orders = await this.orderRepo
+      .createQueryBuilder('o')
+      .where('o.items @> CAST(:needle AS jsonb)', { needle: JSON.stringify([{ productId }]) })
+      .getCount();
+    return orders > 0;
   }
 
   /** Sotuvchi paneli "Zaxira": tugagan/kam qolgan sonlari va to'ldirish ro'yxati. */
@@ -1478,12 +1523,12 @@ export class MarketService implements OnModuleInit {
   }
 
   /** O'chirilgan mahsulotning rasm kaliti — chaqiruvchi faylni tozalaydi. */
-  async adminDeleteProduct(id: string): Promise<string | null> {
+  /** Moderatsiya: vendor bilan bir xil qoida — tarixi bo'lsa yashiriladi. */
+  async adminDeleteProduct(id: string): Promise<ProductRemoval> {
     const product = await this.productRepo.findOne({ where: { id } });
     if (!product) {
       throw new NotFoundException('Product not found');
     }
-    await this.productRepo.remove(product);
-    return product.imageKey;
+    return this.removeOrHideProduct(product);
   }
 }

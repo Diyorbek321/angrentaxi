@@ -389,7 +389,8 @@ export const moderationApi = {
       '/market/admin/products',
       { params }
     ),
-  deleteProduct: (id: string) => api.delete<ApiResponse<void>>(`/market/admin/products/${id}`),
+  deleteProduct: (id: string) =>
+    api.delete<ApiResponse<{ deleted: boolean; hidden: boolean }>>(`/market/admin/products/${id}`),
   getDishes: (params: ModerationQuery) =>
     api.get<ApiResponse<{ dishes: ModeratedDish[]; total: number; page: number; limit: number }>>(
       '/food/admin/dishes',

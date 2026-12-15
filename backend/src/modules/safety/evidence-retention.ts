@@ -2,10 +2,11 @@
  * Dalillarni saqlash muddati (docs/INCIDENT-POLICY.md §6) — SQL bo'laklari.
  *
  * ⚠️ MUDDAT SQL `now()` DAN, JS `Date` DAN EMAS. `trip_messages.created_at`
- * va `sos_alerts.created_at` — `timestamp` (mintaqasiz), qiymati bazaning
- * `now()` idan yoziladi; JS sanasini parametr qilish Node mintaqasida
- * (UTC+5) talqin qilinib, chegarani 5 soatga surardi (02e002a darsi:
- * mock testlar buni ko'rmaydi — lokal bazada sinaladi).
+ * va `sos_alerts.created_at` 062 gacha `timestamp` (mintaqasiz) edi: JS
+ * sanasini parametr qilish Node mintaqasida (UTC+5) talqin qilinib,
+ * chegarani 5 soatga surardi (02e002a darsi: mock testlar buni ko'rmaydi —
+ * lokal bazada sinaladi). Endi to'rttala jadval `timestamptz`; qoida
+ * o'zgarmaydi — muddat baribir `now()` dan.
  */
 export const RETENTION_BATCH_SIZE = 1000;
 /** Bir ishga tushishda bitta jadvaldan ko'pi bilan shuncha bo'lak — cron osilib qolmasin. */

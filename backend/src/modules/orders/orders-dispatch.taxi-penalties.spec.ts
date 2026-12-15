@@ -9,7 +9,7 @@ import { OrdersDispatchService } from './orders-dispatch.service';
 describe('OrdersDispatchService — taksi jarimalari', () => {
   const minutesAgo = (m: number) => new Date(Date.now() - m * 60_000);
 
-  function build(orderOverrides: Record<string, unknown> = {}, opts: { walletBalance?: number } = {}) {
+  function build(orderOverrides: Record<string, unknown> = {}, opts: { walletBalance?: number; bonus?: number } = {}) {
     const order = {
       id: 'ride-1',
       status: OrderStatus.ACCEPTED,
@@ -27,6 +27,8 @@ describe('OrdersDispatchService — taksi jarimalari', () => {
     const manager = {
       query: jest.fn(async (sql: string) => {
         if (sql.includes('UPDATE drivers')) return [[{ driver_id: 'dp-1', balance: '0', is_online: true, was_online: true }], 1];
+        // `computeBonusBalance` — sarflanmagan bonus (BONUS_BALANCE_SQL).
+        if (sql.includes('AS bonus')) return [{ bonus: String(opts.bonus ?? 0) }];
         return [];
       }),
       createQueryBuilder: () => {
@@ -137,6 +139,27 @@ describe('OrdersDispatchService — taksi jarimalari', () => {
       const { service, saved } = build({ status: OrderStatus.ARRIVED, arrivedAt: minutesAgo(1) }, { walletBalance: 1000 });
       await service.cancelOrder('p-1', UserRole.PASSENGER, 'ride-1', undefined, { expectedFee: 3000 });
       expect(saved.map((row) => row.status)).toEqual([TransactionStatus.PENDING, TransactionStatus.PENDING]);
+    });
+
+    it("bonus jarimaga ishlatilmaydi — haqiqiy pul yetmasa qarz (PENDING), haydovchiga yechiladigan pul yo'q", async () => {
+      // 10 000 qoldiqning 8 000 i bonus: haqiqiy pul 2 000 < 3 000.
+      const { service, saved, audit } = build({}, { walletBalance: 10_000, bonus: 8_000 });
+      await service.cancelOrder('p-1', UserRole.PASSENGER, 'ride-1', undefined, { expectedFee: 3000 });
+      expect(saved).toEqual([
+        expect.objectContaining({ userId: 'p-1', type: TransactionType.DEBIT, status: TransactionStatus.PENDING }),
+        expect.objectContaining({ userId: 'driver-1', type: TransactionType.CREDIT, status: TransactionStatus.PENDING }),
+      ]);
+      expect(audit.record).toHaveBeenCalledWith(
+        expect.objectContaining({ metadata: expect.objectContaining({ status: TransactionStatus.PENDING }) }),
+        expect.anything(),
+      );
+    });
+
+    it('bonus bor, lekin haqiqiy pul jarimaga yetadi — COMPLETED', async () => {
+      // 10 000 − 7 000 bonus = 3 000 haqiqiy pul — aynan jarima.
+      const { service, saved } = build({}, { walletBalance: 10_000, bonus: 7_000 });
+      await service.cancelOrder('p-1', UserRole.PASSENGER, 'ride-1', undefined, { expectedFee: 3000 });
+      expect(saved.map((row) => row.status)).toEqual([TransactionStatus.COMPLETED, TransactionStatus.COMPLETED]);
     });
 
     it("ilova kamroq ko'rsatgan bo'lsa — 409 (qayta tasdiqlash), hech narsa yozilmaydi", async () => {

@@ -64,7 +64,8 @@ export class MarketAdminController {
   @Delete('products/:id')
   @ApiOperation({ summary: 'Remove a product (moderation — admin only)' })
   async deleteProduct(@Param('id', ParseUUIDPipe) id: string) {
-    const imageKey = await this.marketService.adminDeleteProduct(id);
+    const { deleted, hidden, imageKey } = await this.marketService.adminDeleteProduct(id);
     await this.catalogImages.discard(imageKey);
+    return { deleted, hidden };
   }
 }

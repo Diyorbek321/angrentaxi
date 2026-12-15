@@ -167,12 +167,14 @@ export class MarketVendorController {
   }
 
   @Delete('products/:id')
-  @ApiOperation({ summary: 'Delete a product' })
+  @ApiOperation({
+    summary: "Mahsulotni o'chirish — sotilgan/zaxira tarixi bo'lsa yashiriladi ({ deleted: false, hidden: true })",
+  })
   async deleteProduct(@CurrentUser() user: User, @Param('id', ParseUUIDPipe) id: string) {
     const store = await this.marketService.getStoreByOwner(user.id);
-    const imageKey = await this.marketService.deleteProduct(store.id, id);
+    const { deleted, hidden, imageKey } = await this.marketService.deleteProduct(store.id, id);
     await this.catalogImages.discard(imageKey);
-    return { deleted: true };
+    return { deleted, hidden };
   }
 
   @Put('products/:id/image')

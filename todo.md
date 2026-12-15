@@ -29,14 +29,14 @@ Oxirgi prod deploy: `045779f` (2026-11-06). Oxirgi APK: v22 (2026-11-06, `045779
 
 - [ ] **Push + deploy** — 047–053 migratsiyalar boot'da ishlaydi; keyin yangi APK (v22) yig'ib telefonda sinash: SOS, ulashish havolasi, ilova orqali qo'ng'iroq, "Muammo bor", kech bekor qilish, "chiqmadi", safar uzildi, yetkazib bo'lmadi.
 - [ ] **Panellarni brauzerda tekshirish** — hodisalar navbati, SOS ovozi, buyurtma dalillari, yangi sozlamalar.
-- [ ] **SOS/chat `created_at` timezone'siz** — vaqt 5 soat siljiydi.
+- [x] **SOS/chat `created_at` timezone'siz** — vaqt 5 soat siljiydi. *(migratsiya 062: `sos_alerts.created_at/resolved_at`, `trip_messages.created_at` → `timestamptz`, eski qiymat Toshkent deb; 7f04ce8 deployidan oldingi `created_at` lar 5 soat erta qoladi — pastdagi "Eski yozuvlar vaqti")*
 - [ ] **Karta `refund_due` qaytarish** — hozir qo'lda.
 - [ ] **To'ldirish qaytarilsa qarz tiklanmaydi** — qarz yopilib haydovchiga to'langan, keyin karta to'lovi bekor bo'lsa yo'lovchi qoldig'i manfiy, lekin yangi buyurtma darvozasi uni ko'rmaydi.
-- [ ] **Kech bekor qilish jarimasi bonusdan olinishi mumkin** — `chargeTaxiFee` sarflanadigan qoldiqni (bonus bilan) tekshiradi, haydovchiga yechiladigan pul bo'lib o'tadi.
+- [x] **Kech bekor qilish jarimasi bonusdan olinishi mumkin** — `chargeTaxiFee` sarflanadigan qoldiqni (bonus bilan) tekshiradi, haydovchiga yechiladigan pul bo'lib o'tadi. *(endi `computeRealSpendableBalance` — bonussiz; yetmasa PENDING qarz)*
 - [ ] **Kechirilgan qarz moliya hisobotida yo'q** — faqat audit jurnalida (`wallet.debt_written_off`).
 - [ ] **Hamyon ekranidagi umumiy "To'ldirish"** — hali operator yozuvi; to'lov faqat qarz oynasida.
 
-- [ ] **Sotilgan mahsulotni o'chirish 500 beradi** — `stock_movements` FK, `market.service.ts` `deleteProduct`: tushunarli xato yoki yashirishga o'tkazish kerak (eski xato).
+- [x] **Sotilgan mahsulotni o'chirish 500 beradi** — `stock_movements` FK, `market.service.ts` `deleteProduct`: tushunarli xato yoki yashirishga o'tkazish kerak (eski xato). *(tarixi bor mahsulot `hidden` bo'ladi, javob `{ deleted: false, hidden: true }`; admin moderatsiyasi ham)*
 - [ ] **Eski yozuvlar vaqti** — 7f04ce8 dan oldingi `created_at` lar 5 soat erta ko'rinadi (faqat ko'rinish, xulq buzilmaydi).
 
 ## 🚀 Yangi APK tarqalgach

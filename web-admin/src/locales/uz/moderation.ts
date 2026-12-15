@@ -7,6 +7,8 @@ export const moderation = {
   loadError: 'Moderatsiya navbatini yuklashda xatolik',
   deleted: (name: string) => `«${name}» o'chirildi`,
   deletedDesc: 'Sotuvchi katalogidan butunlay olib tashlandi.',
+  hiddenInstead: (name: string) => `«${name}» yashirildi`,
+  hiddenInsteadDesc: "Mahsulot sotilgan — buyurtmalar tarixi uchun o'chirilmadi, vitrinadan olib tashlandi.",
   deleteFailed: "O'chirishda xatolik",
   deleteAria: (name: string) => `${name} — o'chirish`,
   delete: "O'chirish",

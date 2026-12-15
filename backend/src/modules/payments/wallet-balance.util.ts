@@ -273,6 +273,23 @@ export async function computeBonusBalance(
 }
 
 /**
+ * Haqiqiy (bonussiz) sarflanadigan qoldiq: `max(0, spendable − bonus)`.
+ *
+ * Pul HAYDOVCHIGA yechib olinadigan bo'lib o'tadigan yo'lovchi to'lovlari
+ * (qarzni yopish, kech bekor qilish / kelmaslik jarimasi) shu bilan
+ * tekshiriladi: promo/referal bonusi platforma pulidir, u jarima orqali
+ * haydovchining naqd puliga aylanmasligi kerak (todo: "Kech bekor qilish
+ * jarimasi bonusdan olinishi mumkin"). `lockWalletForUpdate` dan KEYIN.
+ */
+export async function computeRealSpendableBalance(
+  manager: Pick<EntityManager, 'getRepository' | 'query'>,
+  userId: string,
+): Promise<number> {
+  const spendable = await computeSpendableBalance(manager.getRepository(Transaction), userId);
+  return Math.max(0, spendable - (await computeBonusBalance(manager, userId)));
+}
+
+/**
  * Yechib olish mumkin bo'lgan qoldiq — BITTA so'rovda ikki cheklov:
  *
  *  · Karta to'ldirish ushlovi (security review #3a): karta orqali

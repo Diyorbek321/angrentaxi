@@ -15,8 +15,7 @@ import { WalletDebtCloseMode } from './dto/close-wallet-debt.dto';
 import { MoneyContext } from './money-context';
 import { OrderPayoutRelease, releaseOrderPayoutWithin } from './order-payout-release';
 import {
-  computeBonusBalance,
-  computeSpendableBalance,
+  computeRealSpendableBalance,
   lockWalletForUpdate,
   syncDriverBalanceColumn,
 } from './wallet-balance.util';
@@ -264,9 +263,8 @@ export class WalletDebtService {
     else await effect();
   }
 
-  private async realBalance(manager: EntityManager, userId: string): Promise<number> {
-    const spendable = await computeSpendableBalance(manager.getRepository(Transaction), userId);
-    return Math.max(0, spendable - (await computeBonusBalance(manager, userId)));
+  private realBalance(manager: EntityManager, userId: string): Promise<number> {
+    return computeRealSpendableBalance(manager, userId);
   }
 
   private async assertWithinLimit(role: UserRole, debts: readonly OpenWalletDebt[]): Promise<void> {

@@ -128,16 +128,18 @@ export default function ModerationPage() {
     if (!deleteTarget) return;
     setDeleting(true);
     try {
+      // Sotilgan mahsulot o'chirilmaydi, yashiriladi (buyurtma/zaxira tarixi).
+      let hidden = false;
       if (deleteTarget.kind === 'products') {
-        await moderationApi.deleteProduct(deleteTarget.id);
+        hidden = Boolean((await moderationApi.deleteProduct(deleteTarget.id)).data?.data?.hidden);
       } else {
         await moderationApi.deleteDish(deleteTarget.id);
       }
       // Reload from the server: the next page's item fills the gap.
       await load();
       toast({
-        title: mo.deleted(deleteTarget.name),
-        description: mo.deletedDesc,
+        title: hidden ? mo.hiddenInstead(deleteTarget.name) : mo.deleted(deleteTarget.name),
+        description: hidden ? mo.hiddenInsteadDesc : mo.deletedDesc,
         variant: 'success',
       });
       setDeleteTarget(null);

@@ -9,6 +9,8 @@ export const moderation: Messages['moderation'] = {
   loadError: 'Ошибка загрузки очереди модерации',
   deleted: (name: string) => `«${name}» удалён`,
   deletedDesc: 'Полностью удалён из каталога продавца.',
+  hiddenInstead: (name: string) => `«${name}» скрыт`,
+  hiddenInsteadDesc: 'Товар продавался — не удалён ради истории заказов, снят с витрины.',
   deleteFailed: 'Ошибка удаления',
   deleteAria: (name: string) => `${name} — удалить`,
   delete: 'Удалить',

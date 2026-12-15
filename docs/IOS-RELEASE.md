@@ -8,9 +8,8 @@ o'tkazib yuboradi.
 ## Haydovchi ilovasi iOS'da (2026-12-14)
 
 Sinov uchun haydovchi ilovasi ham iPhone'da yig'iladi — alohida ilova
-`uz.angren.taxi.driver` ("Angren Driver", qora-sariq ikonka):
-
-    flutter build ios --release --flavor driver -t lib/main_driver.dart --dart-define=API_BASE_URL=...
+`uz.angren.taxi.driver` ("Angren Driver", qora-sariq ikonka) —
+`tool/build_ios.sh driver` (pastga qarang).
 
 - Xcode: `driver` sxemasi, `*-driver` konfiguratsiyalari, `Runner/Info-Driver.plist`
   (`UIBackgroundModes: location` — onlayn haydovchi fonda ham joy yuboradi),
@@ -21,6 +20,28 @@ Sinov uchun haydovchi ilovasi ham iPhone'da yig'iladi — alohida ilova
   `GoogleService-Info.plist` kerak (hozircha yo'lovchiniki ishlatiladi).
 
 Bizda Mac yo'q → build **Codemagic**'da (bulutdagi Mac). Konfiguratsiya: `codemagic.yaml`.
+
+## Mac'da qurilmaga build — `mobile/tool/build_ios.sh`
+
+`flutter build ios` ni qo'lda yozmang — skriptdan foydalaning (`mobile/` ichidan):
+
+    export PATH=/Users/apple/development/flutter/bin:$PATH
+    tool/build_ios.sh passenger                      # yo'lovchi (Runner sxemasi)
+    tool/build_ios.sh driver                         # haydovchi (--flavor driver)
+    tool/build_ios.sh driver --install <device-udid> # + ulangan iPhone'ga o'rnatish
+
+- Har bir `--dart-define` alohida argument: `API_BASE_URL`, `WS_URL`,
+  `MAP_TILES_URL`, `MAP_GLYPHS_URL` (prod/sinov manzillari skriptda; muhit
+  o'zgaruvchisi bilan almashtirsa bo'ladi) + `mobile/.env.dart-defines.json`
+  bo'lsa `--dart-define-from-file`.
+- ⚠️ 2026-12-15: define'lar bitta qo'shtirnoqli satr qilib berilgani uchun
+  hammasi `API_BASE_URL` ga yopishdi va ilova serverga ulana olmadi. Skript
+  build'dan keyin `strings Runner.app/Frameworks/App.framework/App` bilan
+  tekshiradi va `API_BASE_URL` da bo'shliq yoki `--dart-define` bo'lsa yiqiladi.
+- O'rnatish: `xcrun devicectl device install app --device <udid> build/ios/iphoneos/Runner.app`
+  (UDID — `xcrun devicectl list devices`). `DEVELOPER_DIR` berilmagan bo'lsa
+  skript `/Applications/Xcode.app/Contents/Developer` ni qo'yadi.
+- Argumentsiz `tool/build_ios.sh` — App Store IPA (Codemagic shunday chaqiradi).
 
 ## Koddagi holat (2026-11-19)
 

@@ -46,6 +46,7 @@ export class TripMessage {
   @Column({ type: 'varchar', length: 500 })
   body: string;
 
-  @CreateDateColumn({ name: 'created_at' })
+  // timestamptz (migratsiya 062): vaqt Node/Postgres mintaqasiga bog'liq emas.
+  @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt: Date;
 }

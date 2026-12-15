@@ -83,10 +83,11 @@ export class SosAlert {
   @Column({ type: 'varchar', default: SosAlertStatus.ACTIVE })
   status: SosAlertStatus;
 
-  @CreateDateColumn({ name: 'created_at' })
+  // timestamptz (migratsiya 062): vaqt Node/Postgres mintaqasiga bog'liq emas.
+  @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt: Date;
 
-  @Column({ name: 'resolved_at', type: 'timestamp', nullable: true })
+  @Column({ name: 'resolved_at', type: 'timestamptz', nullable: true })
   resolvedAt: Date | null;
 
   /** Kim yopdi (migratsiya 051) — eski yopilganlarida `null`. */

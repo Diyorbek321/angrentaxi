@@ -330,7 +330,7 @@ export const marketApi = {
   ) => api.patch<ApiResponse<Product>>(`/market/vendor/products/${id}`, data),
   bulkUpdateProducts: (productIds: string[], status: ProductStatus) =>
     api.patch<ApiResponse<{ updated: number }>>('/market/vendor/products/bulk-status', { productIds, status }),
-  deleteProduct: (id: string) => api.delete<ApiResponse<{ deleted: boolean }>>(`/market/vendor/products/${id}`),
+  deleteProduct: (id: string) => api.delete<ApiResponse<{ deleted: boolean; hidden: boolean }>>(`/market/vendor/products/${id}`),
   uploadProductImage: (id: string, form: FormData) =>
     api.put<ApiResponse<Product>>(`/market/vendor/products/${id}/image`, form, {
       headers: { 'Content-Type': 'multipart/form-data' },
