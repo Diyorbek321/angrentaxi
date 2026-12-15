@@ -118,7 +118,7 @@
       }
     }
   },
-  "shReceiptHeader": "Angren Go — safar cheki",
+  "shReceiptHeader": "Angren Taxi — safar cheki",
   "shReceiptOrder": "Buyurtma: {number}",
   "@shReceiptOrder": {
     "placeholders": {

@@ -9,16 +9,16 @@ class AppConfig {
   //   --dart-define=WS_URL=http://192.168.x.x:3000
   // Defaults to the production endpoints when no override is supplied.
   //
-  // NOTE: api.angren-taxi.uz is a future custom domain that has not been
-  // launched yet (does not resolve / no live server). Until it's live, the
-  // default points at the real production backend hosted on Railway.
+  // Prod runs on the Oracle VM since 2026-10-15 (Railway is shut down). Each
+  // --dart-define must be its own shell argument: quoting several of them as
+  // one string glues them all into API_BASE_URL and every request fails.
   static const String apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://angrentaxi-production.up.railway.app/api/v1',
+    defaultValue: 'https://api.92-5-69-158.sslip.io/api/v1',
   );
   static const String wsUrl = String.fromEnvironment(
     'WS_URL',
-    defaultValue: 'wss://angrentaxi-production.up.railway.app',
+    defaultValue: 'wss://api.92-5-69-158.sslip.io',
   );
 
   /// Offline demo mode. Built with `--dart-define=DEMO_MODE=true`, it makes the

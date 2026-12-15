@@ -3,6 +3,7 @@ import 'package:angren_taxi/core/config/app_motion.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/models/order.dart';
+import 'package:angren_taxi/shared/utils/address_format.dart';
 import 'package:angren_taxi/shared/widgets/app_button.dart';
 import 'package:angren_taxi/shared/widgets/app_vector_map.dart';
 import 'package:flutter/material.dart';
@@ -64,10 +65,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
         return;
       }
 
-      final p = placemarks.first;
-      final addr = [p.street, p.subLocality, p.locality]
-          .where((e) => e != null && e.isNotEmpty)
-          .join(', ');
+      final addr = formatPlacemark(placemarks.first);
       setState(() {
         _address = addr.isEmpty ? AppL10n.current.paxUnknownAddress : addr;
         _resolving = false;

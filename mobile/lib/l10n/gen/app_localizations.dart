@@ -8783,7 +8783,7 @@ abstract class AppLocalizations {
   /// No description provided for @saSettingsVersion.
   ///
   /// In uz, this message translates to:
-  /// **'Angren Go · versiya {version}'**
+  /// **'Angren Taxi · versiya {version}'**
   String saSettingsVersion(String version);
 
   /// No description provided for @saSom.
@@ -9126,7 +9126,7 @@ abstract class AppLocalizations {
   /// No description provided for @saWalletBalanceTitle.
   ///
   /// In uz, this message translates to:
-  /// **'Angren Go balans'**
+  /// **'Angren Taxi balans'**
   String get saWalletBalanceTitle;
 
   /// No description provided for @saWalletCards.
@@ -9804,7 +9804,7 @@ abstract class AppLocalizations {
   /// No description provided for @shReceiptHeader.
   ///
   /// In uz, this message translates to:
-  /// **'Angren Go — safar cheki'**
+  /// **'Angren Taxi — safar cheki'**
   String get shReceiptHeader;
 
   /// No description provided for @shReceiptMeteredDropoff.

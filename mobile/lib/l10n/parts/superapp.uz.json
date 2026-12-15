@@ -82,7 +82,7 @@
   "saSettingsPush": "Push bildirishnomalar",
   "saSettingsSectionHelp": "YORDAM",
   "saHelpCenter": "Yordam markazi",
-  "saSettingsVersion": "Angren Go · versiya {version}",
+  "saSettingsVersion": "Angren Taxi · versiya {version}",
   "@saSettingsVersion": {
     "placeholders": {
       "version": {
@@ -340,7 +340,7 @@
       }
     }
   },
-  "saWalletBalanceTitle": "Angren Go balans",
+  "saWalletBalanceTitle": "Angren Taxi balans",
   "saWalletAllServices": "Barcha xizmatlar",
   "saWalletTopUp": "To'ldirish",
   "saWalletTransfer": "O'tkazish",

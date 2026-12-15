@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
@@ -10,6 +12,8 @@ import 'package:angren_taxi/features/superapp/models/wallet_transaction.dart';
 import 'package:angren_taxi/shared/models/payment_initiate_result.dart';
 import 'package:angren_taxi/shared/models/wallet_topup.dart' show PublicSettings;
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart' show Color, Icons;
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Holds cross-vertical super-app state: the unified cart, wallet balance and
 /// the active bottom-navigation tab. Food/Market order placement itself goes
@@ -21,7 +25,88 @@ import 'package:flutter/foundation.dart';
 /// UI must render a neutral placeholder in that case rather than invent a
 /// number the passenger might act on.
 class SuperappProvider extends ChangeNotifier {
-  SuperappProvider({required ApiClient apiClient}) : _apiClient = apiClient;
+  SuperappProvider({required ApiClient apiClient, SharedPreferences? prefs})
+      : _apiClient = apiClient,
+        _prefs = prefs {
+    _restoreCart();
+  }
+
+  /// Savat telefonda saqlanadi — ilova yopilib ochilsa yo'qolmasin.
+  /// `null` (testlar) — faqat xotirada.
+  final SharedPreferences? _prefs;
+  static const String _cartKey = 'superapp.cart.v1';
+
+  /// Bundan eski savat tiklanmaydi: narx va menyu o'zgargan bo'lishi mumkin.
+  static const Duration _cartMaxAge = Duration(hours: 24);
+
+  void _restoreCart() {
+    final raw = _prefs?.getString(_cartKey);
+    if (raw == null) return;
+    try {
+      final data = jsonDecode(raw) as Map<String, dynamic>;
+      final savedAt = DateTime.fromMillisecondsSinceEpoch(data['t'] as int);
+      if (DateTime.now().difference(savedAt) > _cartMaxAge) {
+        _prefs?.remove(_cartKey);
+        return;
+      }
+      final kind = data['kind'] as String?;
+      _activeKind = kind;
+      _activeEntityId = data['entityId'] as String?;
+      for (final item in (data['items'] as List).cast<Map<String, dynamic>>()) {
+        _cart.add(
+          CartItem(
+            id: item['id'] as String,
+            name: item['name'] as String,
+            price: (item['price'] as num).toDouble(),
+            qty: item['qty'] as int,
+            // Ikonka faqat rasm yo'q bo'lsa ko'rinadi; IconData'ni kod
+            // nuqtasidan qayta qurish release'dagi ikonka qisqartirishni
+            // buzadi, shuning uchun tur bo'yicha umumiy ikonka.
+            icon: kind == 'food' ? Icons.restaurant_rounded : Icons.shopping_basket_rounded,
+            color: Color(item['color'] as int),
+            imageUrl: item['imageUrl'] as String?,
+          ),
+        );
+      }
+    } catch (_) {
+      _prefs?.remove(_cartKey);
+      _cart.clear();
+    }
+  }
+
+  void _persistCart() {
+    final prefs = _prefs;
+    if (prefs == null) return;
+    if (_cart.isEmpty) {
+      prefs.remove(_cartKey);
+      return;
+    }
+    prefs.setString(
+      _cartKey,
+      jsonEncode({
+        't': DateTime.now().millisecondsSinceEpoch,
+        'kind': _activeKind,
+        'entityId': _activeEntityId,
+        'items': [
+          for (final c in _cart)
+            {
+              'id': c.id,
+              'name': c.name,
+              'price': c.price,
+              'qty': c.qty,
+              'color': c.color.toARGB32(),
+              'imageUrl': c.imageUrl,
+            },
+        ],
+      }),
+    );
+  }
+
+  @override
+  void notifyListeners() {
+    _persistCart();
+    super.notifyListeners();
+  }
 
   /// Fallback used only until [loadPlatformSettings] answers — the server
   /// is the source of truth. This was previously a hardcoded constant that
@@ -357,4 +442,4 @@ class SuperappProvider extends ChangeNotifier {
 }
 
 SuperappProvider buildSuperappProvider() =>
-    SuperappProvider(apiClient: sl<ApiClient>());
+    SuperappProvider(apiClient: sl<ApiClient>(), prefs: sl<SharedPreferences>());

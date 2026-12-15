@@ -4979,7 +4979,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String saSettingsVersion(String version) {
-    return 'Angren Go · версия $version';
+    return 'Angren Taxi · версия $version';
   }
 
   @override
@@ -5163,7 +5163,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get saWalletBalanceNotLoaded => 'Баланс кошелька ещё не загружен';
 
   @override
-  String get saWalletBalanceTitle => 'Баланс Angren Go';
+  String get saWalletBalanceTitle => 'Баланс Angren Taxi';
 
   @override
   String get saWalletCards => 'Карты';
@@ -5553,7 +5553,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get shReceiptHeader => 'Angren Go — чек поездки';
+  String get shReceiptHeader => 'Angren Taxi — чек поездки';
 
   @override
   String get shReceiptMeteredDropoff => 'По таксометру (без адреса)';

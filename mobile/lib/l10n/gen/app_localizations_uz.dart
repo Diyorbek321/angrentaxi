@@ -4988,7 +4988,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String saSettingsVersion(String version) {
-    return 'Angren Go · versiya $version';
+    return 'Angren Taxi · versiya $version';
   }
 
   @override
@@ -5174,7 +5174,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get saWalletBalanceNotLoaded => 'Hamyon balansi hali yuklanmadi';
 
   @override
-  String get saWalletBalanceTitle => 'Angren Go balans';
+  String get saWalletBalanceTitle => 'Angren Taxi balans';
 
   @override
   String get saWalletCards => 'Kartalar';
@@ -5565,7 +5565,7 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get shReceiptHeader => 'Angren Go — safar cheki';
+  String get shReceiptHeader => 'Angren Taxi — safar cheki';
 
   @override
   String get shReceiptMeteredDropoff => 'Taksometr bo\'yicha (manzilsiz)';

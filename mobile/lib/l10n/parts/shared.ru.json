@@ -60,7 +60,7 @@
   "shFareWaitingFree": "Ожидание (0 мин — в пределах бесплатного времени)",
   "shFareWaitingRate": "Ожидание ({minutes} мин × {price})",
   "shFareWaiting": "Ожидание ({minutes} мин)",
-  "shReceiptHeader": "Angren Go — чек поездки",
+  "shReceiptHeader": "Angren Taxi — чек поездки",
   "shReceiptOrder": "Заказ: {number}",
   "shReceiptDate": "Дата: {date}",
   "shReceiptService": "Услуга: {service}",

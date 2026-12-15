@@ -2,12 +2,15 @@ import 'dart:async';
 
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
+import 'package:angren_taxi/core/di/service_locator.dart';
+import 'package:angren_taxi/core/location/place_search_service.dart';
 import 'package:angren_taxi/features/passenger/favorites_provider.dart';
 import 'package:angren_taxi/features/passenger/order_provider.dart';
 import 'package:angren_taxi/features/passenger/screens/map_picker_screen.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/models/favorite_address.dart';
 import 'package:angren_taxi/shared/models/order.dart';
+import 'package:angren_taxi/shared/utils/address_format.dart';
 import 'package:angren_taxi/shared/utils/formatters.dart';
 import 'package:angren_taxi/shared/widgets/ag_action_row.dart';
 import 'package:angren_taxi/shared/widgets/ag_map_fab.dart';
@@ -111,11 +114,15 @@ class _AddressSuggestion {
     required this.address,
     required this.lat,
     required this.lng,
+    this.subtitle,
   });
 
   final String address;
   final double lat;
   final double lng;
+
+  /// Joy turi va ko'cha (server qidiruvidan), masalan "Bozor".
+  final String? subtitle;
 }
 
 class DestinationScreen extends StatefulWidget {
@@ -183,10 +190,7 @@ class _DestinationScreenState extends State<DestinationScreen> {
       final placemarks = await placemarkFromCoordinates(pickup.lat, pickup.lng)
           .timeout(const Duration(seconds: 6));
       if (!mounted || placemarks.isEmpty) return;
-      final p = placemarks.first;
-      final addr = [p.street, p.subLocality, p.locality]
-          .where((e) => e != null && e.isNotEmpty)
-          .join(', ');
+      final addr = formatPlacemark(placemarks.first);
       if (addr.isNotEmpty) {
         provider.setPendingPickup(
           OrderLocation(address: addr, lat: pickup.lat, lng: pickup.lng),
@@ -241,6 +245,34 @@ class _DestinationScreenState extends State<DestinationScreen> {
     final seq = ++_searchSeq;
     bool stale() => !mounted || seq != _searchSeq;
 
+    // Avval server ro'yxati (Angrendagi joy va ko'chalar). U hech narsa
+    // topmasa yoki javob bermasa — telefon geokoderi.
+    final pickup = context.read<OrderProvider>().pendingPickup;
+    final places = sl.isRegistered<PlaceSearchService>()
+        ? await sl<PlaceSearchService>().search(
+            query,
+            lat: pickup?.lat,
+            lng: pickup?.lng,
+            lang: Localizations.localeOf(context).languageCode,
+          )
+        : null;
+    if (stale()) return;
+    if (places != null && places.isNotEmpty) {
+      setState(() {
+        _suggestions = [
+          for (final p in places)
+            _AddressSuggestion(
+              address: p.name,
+              subtitle: p.subtitle.isEmpty ? null : p.subtitle,
+              lat: p.lat,
+              lng: p.lng,
+            ),
+        ];
+        _isSearching = false;
+      });
+      return;
+    }
+
     try {
       final locations = await locationFromAddress(
         '$query, Angren, Uzbekistan',
@@ -255,12 +287,7 @@ class _DestinationScreenState extends State<DestinationScreen> {
           loc.longitude,
         );
         if (placemarks.isNotEmpty) {
-          final p = placemarks.first;
-          final addr = [
-            p.street,
-            p.subLocality,
-            p.locality,
-          ].where((e) => e != null && e.isNotEmpty).join(', ');
+          final addr = formatPlacemark(placemarks.first);
           suggestions.add(
             _AddressSuggestion(
               address: addr.isEmpty ? query : addr,
@@ -764,6 +791,7 @@ class _DestinationScreenState extends State<DestinationScreen> {
                 icon: Icons.location_on_outlined,
                 iconColor: kInkMuted,
                 title: _suggestions[i].address,
+                subtitle: _suggestions[i].subtitle,
                 // O'ng chekkadagi javob: bosishdan OLDIN "bu qanchalik
                 // uzoq?" savoliga taxminiy javob beriladi.
                 trailingLabel: _airDistanceLabel(

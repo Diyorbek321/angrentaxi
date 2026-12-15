@@ -3162,7 +3162,7 @@
   "saSettingsSectionGeneral": "UMUMIY",
   "saSettingsSectionHelp": "YORDAM",
   "saSettingsTitle": "Sozlamalar",
-  "saSettingsVersion": "Angren Go · versiya {version}",
+  "saSettingsVersion": "Angren Taxi · versiya {version}",
   "@saSettingsVersion": {
     "placeholders": {
       "version": {
@@ -3276,7 +3276,7 @@
     }
   },
   "saWalletBalanceNotLoaded": "Hamyon balansi hali yuklanmadi",
-  "saWalletBalanceTitle": "Angren Go balans",
+  "saWalletBalanceTitle": "Angren Taxi balans",
   "saWalletCards": "Kartalar",
   "saWalletCardsManage": "Kartalarni boshqarish",
   "saWalletCardsNoneMessage": "Bog'lang — safar oxirida yo'l haqi avtomatik yechiladi.",
@@ -3547,7 +3547,7 @@
       }
     }
   },
-  "shReceiptHeader": "Angren Go — safar cheki",
+  "shReceiptHeader": "Angren Taxi — safar cheki",
   "shReceiptMeteredDropoff": "Taksometr bo'yicha (manzilsiz)",
   "shReceiptNoFareBreakdown": "Narx tarkibi saqlanmagan.",
   "shReceiptNotSaved": "saqlanmagan",

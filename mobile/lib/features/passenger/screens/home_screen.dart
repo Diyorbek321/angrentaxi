@@ -426,13 +426,24 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen>
         padding: const EdgeInsets.all(kSpace4),
         child: Row(
           children: [
-            Consumer<AuthProvider>(
-              builder: (context, auth, _) => AgMapFab(
-                icon: Icons.menu_rounded,
-                semanticsLabel: context.l10n.paxMenu,
-                onTap: () => _showMenu(context, auth),
+            // Super-ilova bosh sahifasidan ochilganda (oddiy holat) —
+            // "orqaga". Ilgari bu yerda doim menyu turardi va taksi
+            // xaritasidan bosh sahifaga qaytishning ko'rinadigan yo'li yo'q
+            // edi (iPhone'da chetdan surish ham xarita ustida ishlamaydi).
+            if (Navigator.of(context).canPop())
+              AgMapFab(
+                icon: Icons.arrow_back_rounded,
+                semanticsLabel: context.l10n.paxBack,
+                onTap: () => Navigator.of(context).maybePop(),
+              )
+            else
+              Consumer<AuthProvider>(
+                builder: (context, auth, _) => AgMapFab(
+                  icon: Icons.menu_rounded,
+                  semanticsLabel: context.l10n.paxMenu,
+                  onTap: () => _showMenu(context, auth),
+                ),
               ),
-            ),
             const SizedBox(width: kSpace3),
             const Expanded(child: _LocationPill()),
           ],

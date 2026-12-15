@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/config/map_style.dart';
@@ -221,6 +222,23 @@ class _AppVectorMapState extends State<AppVectorMap>
   Timer? _loadTimer;
   static const Duration _loadTimeout = Duration(seconds: 12);
 
+  /// Uslubdagi tile qatlamlari (yo'l, bino, yozuv). Yuklanish tekshiruvi
+  /// faqat shularni so'raydi — o'zimiz qo'shgan marker va marshrut
+  /// qatlamlari tile kelmagan bo'lsa ham chizilgan bo'ladi.
+  List<String> _tileLayerIds = const [];
+
+  static List<String> _tileLayerIdsOf(String styleJson) {
+    try {
+      final layers = (jsonDecode(styleJson) as Map<String, dynamic>)['layers'] as List;
+      return [
+        for (final l in layers.cast<Map<String, dynamic>>())
+          if (l['source-layer'] != null && l['id'] is String) l['id'] as String,
+      ];
+    } catch (_) {
+      return const [];
+    }
+  }
+
   /// Qayta urinishda xarita platform view'i NOLDAN quriladi (yangi kalit).
   int _mapGeneration = 0;
 
@@ -343,12 +361,12 @@ class _AppVectorMapState extends State<AppVectorMap>
   }
 
   Future<void> _loadStyle() async {
-    final document = await MapStyleLoader.toStyleString(
-      await MapStyleLoader.load(
-        widget.style,
-        languageCode: _languageCode ?? 'uz',
-      ),
+    final styleJson = await MapStyleLoader.load(
+      widget.style,
+      languageCode: _languageCode ?? 'uz',
     );
+    _tileLayerIds = _tileLayerIdsOf(styleJson);
+    final document = await MapStyleLoader.toStyleString(styleJson);
     if (!mounted) return;
     setState(() => _styleDocument = document);
   }
@@ -372,9 +390,35 @@ class _AppVectorMapState extends State<AppVectorMap>
       if (mounted && !_mapVisible) setState(() => _mapVisible = true);
     });
     _loadTimer?.cancel();
-    _loadTimer = Timer(_loadTimeout, () {
-      if (mounted && !_tilesLoaded) setState(() => _loadFailed = true);
-    });
+    _loadTimer = Timer(_loadTimeout, _checkLoadedAfterTimeout);
+  }
+
+  /// `onMapIdle` doimiy animatsiya (joylashuv to'lqini, marker harakati)
+  /// paytida iOS'da kelmasligi mumkin — xarita chizilgan bo'lsa ham
+  /// "yuklanmadi" chiqardi. Shuning uchun xato ko'rsatishdan oldin
+  /// ekranda chizilgan obyekt (yo'l, bino, yozuv) bor-yo'qligi so'raladi.
+  Future<void> _checkLoadedAfterTimeout() async {
+    if (!mounted || _tilesLoaded) return;
+    final controller = _controller;
+    if (controller != null && _styleReady && _tileLayerIds.isNotEmpty) {
+      try {
+        final size = context.size;
+        if (size != null && !size.isEmpty) {
+          final features = await controller.queryRenderedFeaturesInRect(
+            Offset.zero & size,
+            _tileLayerIds,
+            null,
+          );
+          if (features.isNotEmpty) {
+            _tilesLoaded = true;
+            return;
+          }
+        }
+      } catch (_) {
+        // So'rov ishlamasa — eski xulq: xato ko'rsatiladi.
+      }
+    }
+    if (mounted && !_tilesLoaded) setState(() => _loadFailed = true);
   }
 
   void _onMapIdle() {

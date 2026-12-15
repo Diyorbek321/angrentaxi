@@ -17,6 +17,7 @@ import 'package:angren_taxi/shared/models/order.dart';
 import 'package:angren_taxi/shared/models/service_city.dart';
 import 'package:angren_taxi/shared/models/tariff.dart';
 import 'package:angren_taxi/shared/models/trip_option.dart';
+import 'package:angren_taxi/shared/utils/address_format.dart';
 import 'package:dio/dio.dart' show DioException;
 import 'package:flutter/foundation.dart';
 import 'package:latlong2/latlong.dart';
@@ -1182,7 +1183,16 @@ class OrderProvider extends ChangeNotifier {
       if (order.status != OrderStatus.completed) continue;
       final key = order.dropoff.address.trim().toLowerCase();
       if (key.isEmpty || !seen.add(key)) continue;
-      result.add(order.dropoff);
+      final address = cleanStoredAddress(order.dropoff.address);
+      result.add(
+        address == order.dropoff.address
+            ? order.dropoff
+            : OrderLocation(
+                address: address,
+                lat: order.dropoff.lat,
+                lng: order.dropoff.lng,
+              ),
+      );
       if (result.length == maxRecentDestinations) break;
     }
     return result;

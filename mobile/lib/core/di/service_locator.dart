@@ -1,5 +1,6 @@
 import 'package:angren_taxi/core/analytics/funnel_tracker.dart';
 import 'package:angren_taxi/core/location/location_service.dart';
+import 'package:angren_taxi/core/location/place_search_service.dart';
 import 'package:angren_taxi/core/location/route_service.dart';
 import 'package:angren_taxi/core/location/voice_guide.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
@@ -55,6 +56,7 @@ Future<void> setupServiceLocator() async {
   sl.registerLazySingleton<LocationService>(() => LocationService());
 
   sl.registerLazySingleton<RouteService>(() => RouteService(sl<ApiClient>()));
+  sl.registerLazySingleton<PlaceSearchService>(() => PlaceSearchService(sl<ApiClient>()));
 
   // Ovozli navigatsiya. Lazy singleton ATAYLAB: `init()` qurilmadagi
   // tillar ro'yxatini so'raydi (sekin platforma chaqiruvi), navigatsiya

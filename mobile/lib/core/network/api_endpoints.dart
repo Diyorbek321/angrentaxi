@@ -83,6 +83,7 @@ class ApiEndpoints {
 
   // Routing — OSRM backend orqali (ilova OSRM manzilini bilmaydi)
   static const String routingRoute = '/routing/route';
+  static const String routingPlaces = '/routing/places';
 
   // Driver
   static const String driverProfile = '/drivers/me';

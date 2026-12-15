@@ -25,6 +25,7 @@ import 'package:angren_taxi/shared/models/food_order.dart';
 import 'package:angren_taxi/shared/models/market_order.dart';
 import 'package:angren_taxi/shared/models/order.dart';
 import 'package:angren_taxi/shared/models/payment_initiate_result.dart';
+import 'package:angren_taxi/shared/utils/address_format.dart';
 import 'package:angren_taxi/shared/utils/formatters.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
@@ -220,10 +221,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         position.longitude,
       );
       if (placemarks.isNotEmpty) {
-        final p = placemarks.first;
-        final parts = [p.street, p.subLocality, p.locality]
-            .where((e) => e != null && e.isNotEmpty)
-            .join(', ');
+        final parts = formatPlacemark(placemarks.first);
         if (parts.isNotEmpty) address = parts;
       }
     } catch (_) {
@@ -386,6 +384,18 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     }
     final promoCode = _promo.appliedCode;
     final details = _details.value;
+
+    // Savat telefondan tiklangan bo'lsa (ilova qayta ochilgan), restoran yoki
+    // do'kon hali yuklanmagan — createOrder jimgina null qaytarardi.
+    final entityId = superapp.activeEntityId;
+    if (entityId != null) {
+      if (foodProvider != null && foodProvider.restaurant?.id != entityId) {
+        await foodProvider.loadRestaurantDetail(entityId);
+      } else if (marketProvider != null && marketProvider.store?.id != entityId) {
+        await marketProvider.loadStore(storeId: entityId);
+      }
+      if (!mounted) return;
+    }
 
     Object? order;
     String? error;

@@ -6,24 +6,24 @@ import 'package:flutter_test/flutter_test.dart';
 // pointing at a non-resolving domain again.
 void main() {
   group('AppConfig defaults', () {
-    const railwayHost = 'angrentaxi-production.up.railway.app';
+    const prodHost = 'api.92-5-69-158.sslip.io';
 
-    test('apiBaseUrl default points at the live Railway backend', () {
+    test('apiBaseUrl default points at the live Oracle prod backend', () {
       expect(
         AppConfig.apiBaseUrl,
-        'https://angrentaxi-production.up.railway.app/api/v1',
+        'https://api.92-5-69-158.sslip.io/api/v1',
       );
-      expect(AppConfig.apiBaseUrl, contains(railwayHost));
+      expect(AppConfig.apiBaseUrl, contains(prodHost));
       expect(AppConfig.apiBaseUrl, startsWith('https://'));
       expect(AppConfig.apiBaseUrl, isNot(contains('api.angren-taxi.uz')));
     });
 
-    test('wsUrl default points at the live Railway backend', () {
+    test('wsUrl default points at the live Oracle prod backend', () {
       expect(
         AppConfig.wsUrl,
-        'wss://angrentaxi-production.up.railway.app',
+        'wss://api.92-5-69-158.sslip.io',
       );
-      expect(AppConfig.wsUrl, contains(railwayHost));
+      expect(AppConfig.wsUrl, contains(prodHost));
       expect(AppConfig.wsUrl, startsWith('wss://'));
       expect(AppConfig.wsUrl, isNot(contains('api.angren-taxi.uz')));
     });
@@ -34,7 +34,7 @@ void main() {
       // backend's realtime gateway is registered on namespace /ws.
       expect(
         '${AppConfig.wsUrl}/ws',
-        'wss://angrentaxi-production.up.railway.app/ws',
+        'wss://api.92-5-69-158.sslip.io/ws',
       );
     });
   });
