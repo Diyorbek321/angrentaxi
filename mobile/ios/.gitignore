@@ -35,3 +35,4 @@ Runner/GeneratedPluginRegistrant.*
 
 # Firebase iOS konfiguratsiyasi — CI (codemagic.yaml) env o'zgaruvchidan yozadi.
 Runner/GoogleService-Info.plist
+Firebase/

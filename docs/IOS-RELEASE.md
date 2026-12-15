@@ -125,3 +125,22 @@ Chiqqach: `.env.prod` ga `APP_UPDATE_URL_PASSENGER_IOS=https://apps.apple.com/ap
 | Codemagic bepul daqiqalari (500/oy) tugaydi | Build navbatda to'xtaydi | Pay-as-you-go ($0.095/daqiqa) yoki GitHub Actions macOS runner (billing tuzatilgach) |
 | iOS build kompilyatsiya xatosi | Codemagic logi qizil | Logdagi xatoni tuzatish; Mac bor odamdan bir martalik yordam |
 | Umuman chiqa olmaslik | — | iPhone egalari dispetcher (telefon/Telegram) orqali buyurtma beradi |
+
+## Firebase (push) — ikki ilova, bitta target
+
+Firebase loyihasi: `shanghai-school-315ea` (backend `FIREBASE_PROJECT_ID` ham shu;
+Android ilovalar ham shu loyihada). iOS ilovalar 2026-12-15 qo'shildi:
+`uz.angren.taxi.passenger` va `uz.angren.taxi.driver`.
+
+- Fayllar repoga qo'yilmaydi: `mobile/ios/Firebase/<bundle id>/GoogleService-Info.plist`
+  (gitignore). Yuklab olish:
+  `firebase apps:sdkconfig IOS <app id> --project shanghai-school-315ea -o <yo'l>`.
+- Xcode'dagi "Firebase config per app" bosqichi build paytida shu papkadan
+  bundle ID'ga mosini ilovaga yozadi; topilmasa `Runner/GoogleService-Info.plist`
+  qoladi (ogohlantirish bilan).
+- Codemagic: `GOOGLE_SERVICE_INFO_PLIST` faqat yo'lovchi uchun. Haydovchi
+  iOS build'i uchun alohida o'zgaruvchi qo'shib, faylni
+  `ios/Firebase/uz.angren.taxi.driver/` ga yozish kerak.
+- iPhone'ga push yetishi uchun Firebase → Project settings → Cloud Messaging →
+  Apple app configuration'ga APNs kaliti (.p8, Key ID, Team ID `UDXP3ZMCXS`)
+  yuklangan bo'lishi SHART.

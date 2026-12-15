@@ -220,6 +220,7 @@
 				97C146EA1CF9000F007C117D /* Sources */,
 				97C146EB1CF9000F007C117D /* Frameworks */,
 				97C146EC1CF9000F007C117D /* Resources */,
+				F1BEF1BE0000000000000001 /* Firebase config per app */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 				4086BBE22D29FD80C018142B /* [CP] Embed Pods Frameworks */,
@@ -367,6 +368,21 @@
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources.sh\"\n";
 			showEnvVarsInLog = 0;
+		};
+		F1BEF1BE0000000000000001 /* Firebase config per app */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Firebase config per app";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Yo'lovchi va haydovchi ilovasi bitta Runner target'dan quriladi, lekin\n# Firebase'da ikki xil iOS ilova. ios/Firebase/<bundle id>/ dagi fayl\n# ilovadagi GoogleService-Info.plist ustiga yoziladi (fayllar gitignore'da).\nSRC=\"${PROJECT_DIR}/Firebase/${PRODUCT_BUNDLE_IDENTIFIER}/GoogleService-Info.plist\"\nDST=\"${BUILT_PRODUCTS_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\nif [ -f \"$SRC\" ]; then\n  cp \"$SRC\" \"$DST\"\n  echo \"Firebase: $SRC\"\nelse\n  echo \"warning: $SRC yo'q - Runner/GoogleService-Info.plist ishlatiladi\"\nfi\n";
 		};
 		9740EEB61CF901F6004384FC /* Run Script */ = {
 			isa = PBXShellScriptBuildPhase;
