@@ -117,7 +117,10 @@ void main() {
       );
       expect(confirmButton, findsOneWidget);
       await tester.tap(confirmButton);
-      await pumpBounded(tester);
+      // Flutter 3.50 standart sahifa o'tishi (Android: PredictiveBack →
+      // FadeForwards, 450ms) birinchi kadr bilan 500ms dan sal oshadi —
+      // 10 x 50ms yetmaydi, picker hali ekranda chiqib ketayotgan bo'ladi.
+      await pumpBounded(tester, times: 20);
 
       // Back on DestinationScreen (not the tariff screen) with the stop
       // recorded on OrderProvider and shown in the waypoints list.

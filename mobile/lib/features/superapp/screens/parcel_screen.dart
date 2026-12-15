@@ -293,15 +293,20 @@ class _ProhibitedItemsBlock extends StatelessWidget {
             ],
           ),
           const SizedBox(height: kSpace2),
-          CheckboxListTile(
-            key: const ValueKey('parcel_prohibited_confirm'),
-            value: accepted,
-            onChanged: (v) => onChanged(v ?? false),
-            contentPadding: EdgeInsets.zero,
-            controlAffinity: ListTileControlAffinity.leading,
-            title: Text(
-              l10n.saParcelProhibitedConfirm,
-              style: const TextStyle(fontSize: kFontLabel, color: agText, fontWeight: FontWeight.w600),
+          // Karta fonli DecoratedBox — ListTile siyohi (ink) ko'rinishi uchun
+          // o'zining shaffof Material qatlami kerak.
+          Material(
+            type: MaterialType.transparency,
+            child: CheckboxListTile(
+              key: const ValueKey('parcel_prohibited_confirm'),
+              value: accepted,
+              onChanged: (v) => onChanged(v ?? false),
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              title: Text(
+                l10n.saParcelProhibitedConfirm,
+                style: const TextStyle(fontSize: kFontLabel, color: agText, fontWeight: FontWeight.w600),
+              ),
             ),
           ),
           if (showError)

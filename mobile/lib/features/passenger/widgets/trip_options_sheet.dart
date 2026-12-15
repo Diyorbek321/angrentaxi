@@ -61,29 +61,34 @@ class _TripOptionsSheetState extends State<TripOptionsSheet> {
             ),
             const SizedBox(height: kSpace2),
             for (final option in TripOption.values)
-              CheckboxListTile(
-                key: ValueKey('trip-option-${option.apiValue}'),
-                contentPadding: EdgeInsets.zero,
-                value: _selected.contains(option),
-                onChanged: (checked) => setState(() {
-                  if (checked ?? false) {
-                    _selected.add(option);
-                  } else {
-                    _selected.remove(option);
-                  }
-                }),
-                secondary: Icon(option.icon, color: kInkMuted),
-                title: Text(option.label),
-                subtitle: (widget.fees[option] ?? 0) > 0
-                    ? Text(
-                        '+${Formatters.formatSom(widget.fees[option]!.toDouble())}',
-                        style: const TextStyle(
-                          color: kInk,
-                          fontWeight: FontWeight.w600,
-                          fontSize: kFontLabel,
-                        ),
-                      )
-                    : null,
+              // Varaq fonli Container — ListTile siyohi (ink) ko'rinishi uchun
+              // o'zining shaffof Material qatlami kerak.
+              Material(
+                type: MaterialType.transparency,
+                child: CheckboxListTile(
+                  key: ValueKey('trip-option-${option.apiValue}'),
+                  contentPadding: EdgeInsets.zero,
+                  value: _selected.contains(option),
+                  onChanged: (checked) => setState(() {
+                    if (checked ?? false) {
+                      _selected.add(option);
+                    } else {
+                      _selected.remove(option);
+                    }
+                  }),
+                  secondary: Icon(option.icon, color: kInkMuted),
+                  title: Text(option.label),
+                  subtitle: (widget.fees[option] ?? 0) > 0
+                      ? Text(
+                          '+${Formatters.formatSom(widget.fees[option]!.toDouble())}',
+                          style: const TextStyle(
+                            color: kInk,
+                            fontWeight: FontWeight.w600,
+                            fontSize: kFontLabel,
+                          ),
+                        )
+                      : null,
+                ),
               ),
             const SizedBox(height: kSpace2),
             Text(
