@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
 import 'package:angren_taxi/core/push/push_tap_router.dart';
+import 'package:angren_taxi/core/safety/safety_check.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -104,6 +105,9 @@ class PushNotifications {
   }
 
   void _onForegroundMessage(RemoteMessage message) {
+    // "Hammasi joyidami?" — faol safar ekrani ochiq bo'lsa varaq o'zi
+    // chiqadi, bildirishnoma ortiqcha.
+    if (_role == 'passenger' && SafetyCheckHub.instance.handlePush(message.data)) return;
     final notification = message.notification;
     if (notification == null) return;
     if (shouldShowInForeground?.call(message) == false) return;

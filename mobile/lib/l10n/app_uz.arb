@@ -2267,6 +2267,21 @@
   "paxRepeatRide": "Safarni takrorlash",
   "paxResolvingAddress": "Manzil aniqlanmoqda...",
   "paxRouteLoading": "Yo'nalish yuklanmoqda...",
+  "paxSafetyCheckCountdown": "Javob bo'lmasa, {time} dan keyin dispetcherga xabar beriladi",
+  "@paxSafetyCheckCountdown": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "paxSafetyCheckEscalated": "Dispetcherga xabar berildi",
+  "paxSafetyCheckHelp": "Yordam kerak",
+  "paxSafetyCheckLongStop": "Mashina uzoq vaqtdan beri to'xtab turibdi.",
+  "paxSafetyCheckOk": "Ha, hammasi yaxshi",
+  "paxSafetyCheckRouteDeviation": "Mashina manzildan uzoqlashmoqda.",
+  "paxSafetyCheckSignalLost": "Haydovchi bilan aloqa uzildi.",
+  "paxSafetyCheckTitle": "Hammasi joyidami?",
   "paxSave": "Saqlash",
   "paxSaveAddress": "Manzilni saqlash",
   "paxSaveAddressFailed": "Manzilni saqlab bo'lmadi",

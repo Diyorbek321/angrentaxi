@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, HttpStatus, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import {
   ApiBearerAuth,
@@ -13,6 +13,13 @@ import { RequestCallDto } from './dto/request-call.dto';
 import { OrderEvidence, OrderEvidenceService } from './order-evidence.service';
 import { ReportSosDto } from './dto/report-sos.dto';
 import { ResolveSosDto } from './dto/resolve-sos.dto';
+import { RespondSafetyCheckDto } from './dto/respond-safety-check.dto';
+import { ActiveSafetyCheckQueryDto } from './dto/active-safety-check-query.dto';
+import {
+  SafetyCheckPayload,
+  SafetyCheckRespondResult,
+  TripSafetyService,
+} from './trip-safety.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import { PermissionsGuard } from '../auth/permissions.guard';
@@ -31,7 +38,41 @@ export class SafetyController {
     private readonly safetyService: SafetyService,
     private readonly orderCalls: OrderCallsService,
     private readonly evidence: OrderEvidenceService,
+    private readonly tripSafety: TripSafetyService,
   ) {}
+
+  /**
+   * Yo'lovchi "Hammasi joyidami?" so'roviga javob beradi (`safety:check`).
+   * Faqat so'rov egasi; faqat `pending` paytida (aks holda 409).
+   * `help` — yo'lovchi nomidan SOS.
+   */
+  @Post('safety/checks/:checkId/respond')
+  @UseGuards(JwtAuthGuard)
+  @HttpCode(HttpStatus.OK)
+  @Throttle({ long: { limit: 20, ttl: 60000 } })
+  @ApiOperation({ summary: "Passenger: answer a trip safety check ('ok' | 'help')" })
+  @ApiParam({ name: 'checkId', description: 'Safety check UUID' })
+  @ApiResponse({ status: 403, description: 'Not the passenger of this check' })
+  @ApiResponse({ status: 404, description: 'Check not found' })
+  @ApiResponse({ status: 409, description: 'Check is no longer pending' })
+  async respondSafetyCheck(
+    @Param('checkId', ParseUUIDPipe) checkId: string,
+    @CurrentUser() user: User,
+    @Body() dto: RespondSafetyCheckDto,
+  ): Promise<SafetyCheckRespondResult> {
+    return this.tripSafety.respond(checkId, user.id, dto.response, { lat: dto.lat, lng: dto.lng });
+  }
+
+  /** Yo'lovchining shu safardagi kutilayotgan so'rovi yoki `null` (ilova qayta ochilganda). */
+  @Get('safety/checks/active')
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({ summary: "Passenger: own pending trip safety check for an order, or null" })
+  async getActiveSafetyCheck(
+    @CurrentUser() user: User,
+    @Query() query: ActiveSafetyCheckQueryDto,
+  ): Promise<SafetyCheckPayload | null> {
+    return this.tripSafety.getActive(query.orderId, user.id);
+  }
 
   /**
    * Ilova orqali qo'ng'iroq (INCIDENT-POLICY §4): qarshi tomon raqami faqat

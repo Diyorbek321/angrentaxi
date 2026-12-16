@@ -15,6 +15,7 @@ import 'package:angren_taxi/features/passenger/map_camera_insets.dart';
 import 'package:angren_taxi/features/passenger/pickup_eta_tracker.dart';
 import 'package:angren_taxi/features/passenger/widgets/parcel_pin_card.dart';
 import 'package:angren_taxi/features/passenger/widgets/parcel_return_card.dart';
+import 'package:angren_taxi/features/passenger/widgets/safety_check_sheet.dart';
 import 'package:angren_taxi/features/passenger/widgets/searching_status.dart';
 import 'package:angren_taxi/features/safety/call_relay.dart';
 import 'package:angren_taxi/features/trip/meter/live_meter_card.dart';
@@ -247,12 +248,17 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
     // kamerani qayta moslaymiz.
     WidgetsBinding.instance.addPostFrameCallback((_) => _syncPanelHeight());
 
-    return Stack(
-      children: [
-        _buildTrackingMap(),
-        if (widget.topBar != null) widget.topBar!,
-        _buildBottomCard(),
-      ],
+    // "Hammasi joyidami?" — server so'rasa safar ustida varaq chiqadi.
+    return SafetyCheckHost(
+      order: widget.order,
+      fallbackLocation: widget.fallbackLocation,
+      child: Stack(
+        children: [
+          _buildTrackingMap(),
+          if (widget.topBar != null) widget.topBar!,
+          _buildBottomCard(),
+        ],
+      ),
     );
   }
 

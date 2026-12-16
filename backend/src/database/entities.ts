@@ -56,6 +56,7 @@ import { RefreshToken } from './entities/refresh-token.entity';
 import { Restaurant } from './entities/restaurant.entity';
 import { RoadSpeedSample } from './entities/road-speed-sample.entity';
 import { SosAlert } from './entities/sos-alert.entity';
+import { TripSafetyCheck } from './entities/trip-safety-check.entity';
 import { TripShareLink } from './entities/trip-share-link.entity';
 import { OrderCallLog } from './entities/order-call-log.entity';
 import { StockMovement } from './entities/stock-movement.entity';
@@ -123,6 +124,7 @@ export const ENTITIES = [
   Restaurant,
   RoadSpeedSample,
   SosAlert,
+  TripSafetyCheck,
   TripShareLink,
   OrderCallLog,
   StockMovement,

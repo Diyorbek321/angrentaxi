@@ -54,7 +54,11 @@ export function SosAlarm({ onNewAlert, exceptionsHref }: SosAlarmProps) {
             title: t().safety.alarm.toastTitle,
             description: t().safety.alarm.toastBody(
               shortId(payload.orderId),
-              role === 'driver' ? t().safety.alarm.driver : t().safety.alarm.passenger,
+              role === 'driver'
+                ? t().safety.alarm.driver
+                : role === 'system'
+                  ? t().safety.alarm.system
+                  : t().safety.alarm.passenger,
             ),
             variant: 'error',
           });

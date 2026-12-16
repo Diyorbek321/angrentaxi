@@ -1,4 +1,5 @@
 import { DEFAULT_SAFETY_POLICY_SETTINGS } from './safety-policy-settings';
+import { DEFAULT_TRIP_SAFETY_SETTINGS } from './trip-safety-settings';
 import { DEFAULT_INCIDENT_SETTINGS } from './incident-settings';
 import { DEFAULT_DELIVERY_INCIDENT_SETTINGS } from './delivery-incident-settings';
 import { BadRequestException } from '@nestjs/common';
@@ -75,6 +76,7 @@ describe('SettingsService — bepul yetkazish va yetkazish vaqti', () => {
       ...DEFAULT_DELIVERY_INCIDENT_SETTINGS,
       ...DEFAULT_INCIDENT_SETTINGS,
       ...DEFAULT_SAFETY_POLICY_SETTINGS,
+      ...DEFAULT_TRIP_SAFETY_SETTINGS,
     });
   });
 

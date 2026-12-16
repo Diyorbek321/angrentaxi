@@ -3648,6 +3648,33 @@ class AppLocalizationsRu extends AppLocalizations {
   String get paxRouteLoading => 'Загружаем маршрут...';
 
   @override
+  String paxSafetyCheckCountdown(String time) {
+    return 'Если не ответите, через $time мы сообщим диспетчеру';
+  }
+
+  @override
+  String get paxSafetyCheckEscalated => 'Диспетчер уведомлён';
+
+  @override
+  String get paxSafetyCheckHelp => 'Нужна помощь';
+
+  @override
+  String get paxSafetyCheckLongStop => 'Машина долго стоит на месте.';
+
+  @override
+  String get paxSafetyCheckOk => 'Да, всё хорошо';
+
+  @override
+  String get paxSafetyCheckRouteDeviation =>
+      'Машина удаляется от пункта назначения.';
+
+  @override
+  String get paxSafetyCheckSignalLost => 'Связь с водителем потеряна.';
+
+  @override
+  String get paxSafetyCheckTitle => 'Всё в порядке?';
+
+  @override
   String get paxSave => 'Сохранить';
 
   @override

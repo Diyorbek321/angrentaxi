@@ -80,6 +80,47 @@ export class SafetyService {
   }
 
   /**
+   * Avtomatik SOS — safar xavfsizligi monitori (`TripSafetyService`):
+   * yo'lovchi "Hammasi joyidami?" so'roviga muddatda javob bermadi.
+   * A'zolik tekshiruvi yo'q (chaqiruvchi server o'zi), `reportedByUserId` —
+   * safar yo'lovchisi. Dispetcherlarga oddiy SOS bilan BIR XIL `sos:alert`
+   * ketadi, qo'shimcha `reason` / `safetyCheckId` bilan.
+   */
+  async raiseSystemSos(params: {
+    orderId: string;
+    passengerId: string;
+    lat: number;
+    lng: number;
+    reason: string;
+    safetyCheckId: string;
+  }): Promise<SosAlert> {
+    const alert = this.sosAlertRepository.create({
+      orderId: params.orderId,
+      reportedByUserId: params.passengerId,
+      reportedByRole: SosReporterRole.SYSTEM,
+      lat: params.lat,
+      lng: params.lng,
+      status: SosAlertStatus.ACTIVE,
+    });
+
+    const saved = await this.sosAlertRepository.save(alert);
+
+    this.logger.warn(
+      `Avtomatik SOS ${saved.id}: buyurtma ${params.orderId}, sabab ${params.reason} (so'rov ${params.safetyCheckId})`,
+    );
+
+    this.realtimeGateway.emitToManagers('sos:alert', {
+      ...saved,
+      orderId: params.orderId,
+      reporterRole: SosReporterRole.SYSTEM,
+      reason: params.reason,
+      safetyCheckId: params.safetyCheckId,
+    });
+
+    return saved;
+  }
+
+  /**
    * Admin/manager only — yopadi. Izoh MAJBURIY va kim yopgani yoziladi
    * (INCIDENT-POLICY §4); holat, izoh va audit yozuvi BITTA tranzaksiyada.
    * Shartli UPDATE: ikki dispetcher bir vaqtda yopsa, ikkinchisi 409 oladi

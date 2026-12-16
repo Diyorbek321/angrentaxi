@@ -1,0 +1,17 @@
+{
+  "paxSafetyCheckTitle": "Hammasi joyidami?",
+  "paxSafetyCheckLongStop": "Mashina uzoq vaqtdan beri to'xtab turibdi.",
+  "paxSafetyCheckRouteDeviation": "Mashina manzildan uzoqlashmoqda.",
+  "paxSafetyCheckSignalLost": "Haydovchi bilan aloqa uzildi.",
+  "paxSafetyCheckCountdown": "Javob bo'lmasa, {time} dan keyin dispetcherga xabar beriladi",
+  "@paxSafetyCheckCountdown": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "paxSafetyCheckEscalated": "Dispetcherga xabar berildi",
+  "paxSafetyCheckOk": "Ha, hammasi yaxshi",
+  "paxSafetyCheckHelp": "Yordam kerak"
+}

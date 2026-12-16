@@ -124,7 +124,9 @@ function SosCard({
                 SOS
               </Badge>
               <span className="text-xs text-muted">
-                {em.reportedBy(alert.reportedByRole === 'driver' ? em.driver : em.customer)}
+                {alert.reportedByRole === 'system'
+                  ? em.system
+                  : em.reportedBy(alert.reportedByRole === 'driver' ? em.driver : em.customer)}
               </span>
               <OpenFor since={alert.createdAt} />
             </div>

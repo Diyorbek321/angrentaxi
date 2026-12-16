@@ -130,6 +130,41 @@ describe('SafetyService', () => {
     });
   });
 
+  describe('raiseSystemSos', () => {
+    it("persists a 'system' alert for the passenger and pushes the usual sos:alert", async () => {
+      const alert = await service.raiseSystemSos({
+        orderId: 'order-1',
+        passengerId: 'passenger-1',
+        lat: 41.01,
+        lng: 70.14,
+        reason: 'safety_check_timeout:long_stop',
+        safetyCheckId: 'check-1',
+      });
+
+      expect(sosAlertRepository.create).toHaveBeenCalledWith({
+        orderId: 'order-1',
+        reportedByUserId: 'passenger-1',
+        reportedByRole: SosReporterRole.SYSTEM,
+        lat: 41.01,
+        lng: 70.14,
+        status: SosAlertStatus.ACTIVE,
+      });
+      expect(alert.reportedByRole).toBe('system');
+      // A'zolik tekshiruvi yo'q — server o'zi ko'taradi.
+      expect(ordersService.findByIdOrThrow).not.toHaveBeenCalled();
+      expect(realtimeGateway.emitToManagers).toHaveBeenCalledWith(
+        'sos:alert',
+        expect.objectContaining({
+          id: 'alert-1',
+          orderId: 'order-1',
+          reporterRole: 'system',
+          reason: 'safety_check_timeout:long_stop',
+          safetyCheckId: 'check-1',
+        }),
+      );
+    });
+  });
+
   describe('resolveSos', () => {
     const activeAlert = (): SosAlert =>
       ({ id: 'alert-1', orderId: 'order-1', status: SosAlertStatus.ACTIVE, resolvedAt: null }) as SosAlert;

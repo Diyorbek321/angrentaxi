@@ -9,6 +9,8 @@ export const safety = {
     open: 'Ochish',
     passenger: 'yoʻlovchi',
     driver: 'haydovchi',
+    /** Safar xavfsizligi monitori: yoʻlovchi «Hammasi joyidami?» ga javob bermadi. */
+    system: 'avtomatik (javobsiz)',
     soundBlocked: 'Ovoz chiqishi uchun sahifada biror joyni bosing',
   },
   resolve: {
@@ -43,7 +45,7 @@ export const safety = {
     callBy: (who: string) => `${who} qoʻngʻiroq soʻradi`,
     callRecipient: (who: string) => `${who} posilka qabul qiluvchisiga qoʻngʻiroq soʻradi`,
     incidents: 'Hodisalar',
-    roles: { passenger: 'Yoʻlovchi', driver: 'Haydovchi' } as Record<string, string>,
+    roles: { passenger: 'Yoʻlovchi', driver: 'Haydovchi', system: 'Avtomatik (javobsiz)' } as Record<string, string>,
   },
   walletDebt: {
     title: 'Yoʻlovchi qarzi',

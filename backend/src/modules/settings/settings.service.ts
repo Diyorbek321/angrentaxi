@@ -99,13 +99,19 @@ import {
   SafetyPolicySettings,
   toSafetyPolicySettings,
 } from './safety-policy-settings';
+import {
+  TRIP_SAFETY_FIELDS,
+  TripSafetySettings,
+  toTripSafetySettings,
+} from './trip-safety-settings';
 
 /** `GET/PATCH /settings/global` shakli. */
 export interface GlobalSettings
   extends DeliveryEta,
     DeliveryIncidentSettings,
     IncidentSettings,
-    SafetyPolicySettings {
+    SafetyPolicySettings,
+    TripSafetySettings {
   platformName: string;
   supportPhone: string;
   supportEmail: string;
@@ -141,6 +147,8 @@ const GLOBAL_SETTINGS_FIELDS: ReadonlyArray<keyof GlobalSettings> = [
   ...INCIDENT_SETTINGS_FIELDS,
   // Xavfsizlik, taksi jarimalari, saqlash muddati (§4–§6, migratsiyalar 051–053).
   ...SAFETY_POLICY_FIELDS,
+  // Safar xavfsizligi monitori (migratsiya 063).
+  ...TRIP_SAFETY_FIELDS,
 ];
 
 /** Ustun qo'shilmagan eski qatorda — migratsiya 047 standarti. */
@@ -183,6 +191,11 @@ export class SettingsService {
   /** Xavfsizlik / taksi jarimalari / saqlash muddati sozlamalari (§4–§6). */
   async getSafetyPolicySettings(): Promise<SafetyPolicySettings> {
     return toSafetyPolicySettings(await this.getOrCreate());
+  }
+
+  /** Safar xavfsizligi monitori sozlamalari (migratsiya 063). */
+  async getTripSafetySettings(): Promise<TripSafetySettings> {
+    return toTripSafetySettings(await this.getOrCreate());
   }
 
   /** To'lanmagan kartali buyurtma muddati, daqiqa (§1). */
@@ -547,6 +560,7 @@ function toGlobalSettings(settings: PlatformSettings): GlobalSettings {
     ...toDeliveryIncidentSettings(settings),
     ...toIncidentSettings(settings),
     ...toSafetyPolicySettings(settings),
+    ...toTripSafetySettings(settings),
   };
 }
 

@@ -12,8 +12,12 @@
 export interface SosAlertEvent {
   id: string;
   orderId: string;
-  reporterRole?: 'passenger' | 'driver';
-  reportedByRole?: 'passenger' | 'driver';
+  /** `system` — safar xavfsizligi monitori (javobsiz soʻrov), backend `raiseSystemSos`. */
+  reporterRole?: 'passenger' | 'driver' | 'system';
+  reportedByRole?: 'passenger' | 'driver' | 'system';
+  /** Avtomatik SOS sababi, masalan `safety_check_timeout:long_stop`. */
+  reason?: string;
+  safetyCheckId?: string;
   lat?: number;
   lng?: number;
   createdAt?: string;

@@ -462,7 +462,8 @@ export async function getNoDriversFoundExceptions(
 
 // ─── Safety / SOS ────────────────────────────────────────────────────────────
 
-export type SosReporterRole = 'passenger' | 'driver';
+/** `system` — safar xavfsizligi monitori: yoʻlovchi soʻrovga javob bermadi. */
+export type SosReporterRole = 'passenger' | 'driver' | 'system';
 export type SosAlertStatus = 'active' | 'resolved';
 
 export interface SosAlert {

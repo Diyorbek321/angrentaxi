@@ -322,4 +322,7 @@ class ApiEndpoints {
   static String interruptTrip(String orderId) => '/orders/$orderId/interrupt';
   static String resolveSos(String id) => '/sos/$id/resolve';
   static const String activeSosAlerts = '/sos/active';
+  // "Hammasi joyidami?" safar tekshiruvi (lib/core/safety/safety_check.dart).
+  static const String safetyCheckActive = '/safety/checks/active';
+  static String safetyCheckRespond(String checkId) => '/safety/checks/$checkId/respond';
 }

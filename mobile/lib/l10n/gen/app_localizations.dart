@@ -6476,6 +6476,54 @@ abstract class AppLocalizations {
   /// **'Yo\'nalish yuklanmoqda...'**
   String get paxRouteLoading;
 
+  /// No description provided for @paxSafetyCheckCountdown.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob bo\'lmasa, {time} dan keyin dispetcherga xabar beriladi'**
+  String paxSafetyCheckCountdown(String time);
+
+  /// No description provided for @paxSafetyCheckEscalated.
+  ///
+  /// In uz, this message translates to:
+  /// **'Dispetcherga xabar berildi'**
+  String get paxSafetyCheckEscalated;
+
+  /// No description provided for @paxSafetyCheckHelp.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yordam kerak'**
+  String get paxSafetyCheckHelp;
+
+  /// No description provided for @paxSafetyCheckLongStop.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mashina uzoq vaqtdan beri to\'xtab turibdi.'**
+  String get paxSafetyCheckLongStop;
+
+  /// No description provided for @paxSafetyCheckOk.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ha, hammasi yaxshi'**
+  String get paxSafetyCheckOk;
+
+  /// No description provided for @paxSafetyCheckRouteDeviation.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mashina manzildan uzoqlashmoqda.'**
+  String get paxSafetyCheckRouteDeviation;
+
+  /// No description provided for @paxSafetyCheckSignalLost.
+  ///
+  /// In uz, this message translates to:
+  /// **'Haydovchi bilan aloqa uzildi.'**
+  String get paxSafetyCheckSignalLost;
+
+  /// No description provided for @paxSafetyCheckTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hammasi joyidami?'**
+  String get paxSafetyCheckTitle;
+
   /// No description provided for @paxSave.
   ///
   /// In uz, this message translates to:

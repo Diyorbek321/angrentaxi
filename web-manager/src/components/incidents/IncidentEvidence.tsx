@@ -112,7 +112,8 @@ export function IncidentEvidence({ incident }: { incident: IncidentDetail }) {
             ? d.noEvidence
             : evidence.sos.map((s) => (
                 <div key={s.id} className="text-sm">
-                  <Badge variant="danger" size="sm">SOS</Badge> {roleLabel(s.reportedByRole)} ·{' '}
+                  <Badge variant="danger" size="sm">SOS</Badge>{' '}
+                  {t().safety.evidence.roles[s.reportedByRole] ?? roleLabel(s.reportedByRole)} ·{' '}
                   <span className="num">{formatDateTime(s.createdAt)}</span> · {s.status}
                 </div>
               ))}

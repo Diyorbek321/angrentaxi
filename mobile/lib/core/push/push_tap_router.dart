@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:angren_taxi/core/safety/safety_check.dart';
 import 'package:flutter/foundation.dart';
 
 // ============================================================================
@@ -137,6 +138,11 @@ class PushTapRouter {
 
   /// Bosilgan push ma'lumoti. Ekrani bo'lmagan hodisa — e'tiborsiz.
   void handle(Map<String, dynamic> data) {
+    // "Hammasi joyidami?" — ekran ochilmaydi, faol safar ustida varaq chiqadi.
+    if (!driver && SafetyCheckHub.isSafetyPush(data)) {
+      SafetyCheckHub.instance.handlePush(data);
+      return;
+    }
     final target = pushTapTarget(data, driver: driver);
     if (target == null) return;
     if (!_ready || !_controller.hasListener) {

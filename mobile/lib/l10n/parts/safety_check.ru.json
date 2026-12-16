@@ -1,0 +1,10 @@
+{
+  "paxSafetyCheckTitle": "Всё в порядке?",
+  "paxSafetyCheckLongStop": "Машина долго стоит на месте.",
+  "paxSafetyCheckRouteDeviation": "Машина удаляется от пункта назначения.",
+  "paxSafetyCheckSignalLost": "Связь с водителем потеряна.",
+  "paxSafetyCheckCountdown": "Если не ответите, через {time} мы сообщим диспетчеру",
+  "paxSafetyCheckEscalated": "Диспетчер уведомлён",
+  "paxSafetyCheckOk": "Да, всё хорошо",
+  "paxSafetyCheckHelp": "Нужна помощь"
+}

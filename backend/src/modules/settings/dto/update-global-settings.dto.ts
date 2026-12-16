@@ -17,6 +17,7 @@ import {
 import { DELIVERY_INCIDENT_LIMITS as L } from '../delivery-incident-settings';
 import { INCIDENT_SETTINGS_LIMITS as IL } from '../incident-settings';
 import { SAFETY_POLICY_LIMITS as SL } from '../safety-policy-settings';
+import { TRIP_SAFETY_LIMITS as TL } from '../trip-safety-settings';
 
 export class UpdateGlobalSettingsDto {
   @ApiPropertyOptional({ example: 'Angren Taxi' })
@@ -267,4 +268,37 @@ export class UpdateGlobalSettingsDto {
   @Min(SL.evidenceRetentionDays.min)
   @Max(SL.evidenceRetentionDays.max)
   evidenceRetentionDays?: number;
+
+  @ApiPropertyOptional({ example: true, description: 'Safar xavfsizligi monitori yoqiqmi' })
+  @IsOptional()
+  @IsBoolean()
+  tripSafetyMonitorEnabled?: boolean;
+
+  @ApiPropertyOptional({ example: 6, description: "Haydovchi 60 m ichida shuncha daqiqa tursa — yo'lovchidan so'raladi" })
+  @IsOptional()
+  @IsInt()
+  @Min(TL.tripSafetyStopMinutes.min)
+  @Max(TL.tripSafetyStopMinutes.max)
+  tripSafetyStopMinutes?: number;
+
+  @ApiPropertyOptional({ example: 1500, description: 'Manzildan shuncha metr uzoqlashsa — yo\'nalishdan chetlashish' })
+  @IsOptional()
+  @IsInt()
+  @Min(TL.tripSafetyDeviationM.min)
+  @Max(TL.tripSafetyDeviationM.max)
+  tripSafetyDeviationM?: number;
+
+  @ApiPropertyOptional({ example: 3, description: 'Haydovchi joylashuvi shuncha daqiqa kelmasa — aloqa uzildi' })
+  @IsOptional()
+  @IsInt()
+  @Min(TL.tripSafetySignalMinutes.min)
+  @Max(TL.tripSafetySignalMinutes.max)
+  tripSafetySignalMinutes?: number;
+
+  @ApiPropertyOptional({ example: 120, description: "Yo'lovchi shuncha soniyada javob bermasa — avtomatik SOS" })
+  @IsOptional()
+  @IsInt()
+  @Min(TL.tripSafetyResponseSeconds.min)
+  @Max(TL.tripSafetyResponseSeconds.max)
+  tripSafetyResponseSeconds?: number;
 }

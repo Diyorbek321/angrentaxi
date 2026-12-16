@@ -13,6 +13,12 @@ import { Order } from './order.entity';
 export enum SosReporterRole {
   PASSENGER = 'passenger',
   DRIVER = 'driver',
+  /**
+   * Safar xavfsizligi monitori: yo'lovchi "Hammasi joyidami?" so'roviga
+   * muddatda javob bermadi (`modules/safety/trip-safety.service.ts`).
+   * `reported_by_user_id` — shu safarning yo'lovchisi.
+   */
+  SYSTEM = 'system',
 }
 
 export enum SosAlertStatus {
@@ -48,6 +54,7 @@ export class SosAlert {
 
   // User.id of whoever triggered the alert (either the order's passenger or
   // its driver — see SafetyService.reportSos for the membership check).
+  // `system` alertida — safar yo'lovchisi (kim uchun xavotir ko'tarilgan).
   @ManyToOne(() => User, { eager: false })
   @JoinColumn({ name: 'reported_by_user_id' })
   reportedByUser: User;

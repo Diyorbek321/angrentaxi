@@ -264,6 +264,15 @@ class DemoEngine {
       if (order != null) return _ok(order);
     }
 
+    // ---- "Hammasi joyidami?" safar tekshiruvi ----
+    if (path.endsWith('/safety/checks/active')) {
+      return {'success': true, 'data': null};
+    }
+    if (path.contains('/safety/checks/') && path.endsWith('/respond')) {
+      final id = path.split('/safety/checks/').last.replaceAll('/respond', '');
+      return _ok({'checkId': id, 'status': body['response'] ?? 'ok'});
+    }
+
     // Fallback: empty success
     return _ok({});
   }

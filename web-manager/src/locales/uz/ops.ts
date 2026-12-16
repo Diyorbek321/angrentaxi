@@ -174,6 +174,8 @@ export const ops = {
     tryAgain: 'Qaytadan urinib koʻring.',
     driver: 'Haydovchi',
     customer: 'Mijoz',
+    /** Avtomatik SOS — safar xavfsizligi soʻroviga javob boʻlmadi. */
+    system: 'Avtomatik (javobsiz)',
     reportedBy: (who: string) => `${who} yubordi`,
     order: 'buyurtma',
     callCustomer: 'Mijozga qoʻngʻiroq',

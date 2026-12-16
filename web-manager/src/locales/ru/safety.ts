@@ -10,6 +10,7 @@ export const safety: Messages['safety'] = {
     acknowledge: 'Принял',
     open: 'Открыть',
     passenger: 'пассажир',
+    system: 'автоматически (без ответа)',
     driver: 'водитель',
     soundBlocked: 'Нажмите в любом месте страницы, чтобы включить звук',
   },
@@ -45,7 +46,7 @@ export const safety: Messages['safety'] = {
     callBy: (who: string) => `${who} запросил звонок`,
     callRecipient: (who: string) => `${who} запросил звонок получателю посылки`,
     incidents: 'Обращения',
-    roles: { passenger: 'Пассажир', driver: 'Водитель' } as Record<string, string>,
+    roles: { passenger: 'Пассажир', driver: 'Водитель', system: 'Автоматически (без ответа)' } as Record<string, string>,
   },
   walletDebt: {
     title: 'Долг пассажира',

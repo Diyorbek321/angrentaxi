@@ -3654,6 +3654,33 @@ class AppLocalizationsUz extends AppLocalizations {
   String get paxRouteLoading => 'Yo\'nalish yuklanmoqda...';
 
   @override
+  String paxSafetyCheckCountdown(String time) {
+    return 'Javob bo\'lmasa, $time dan keyin dispetcherga xabar beriladi';
+  }
+
+  @override
+  String get paxSafetyCheckEscalated => 'Dispetcherga xabar berildi';
+
+  @override
+  String get paxSafetyCheckHelp => 'Yordam kerak';
+
+  @override
+  String get paxSafetyCheckLongStop =>
+      'Mashina uzoq vaqtdan beri to\'xtab turibdi.';
+
+  @override
+  String get paxSafetyCheckOk => 'Ha, hammasi yaxshi';
+
+  @override
+  String get paxSafetyCheckRouteDeviation => 'Mashina manzildan uzoqlashmoqda.';
+
+  @override
+  String get paxSafetyCheckSignalLost => 'Haydovchi bilan aloqa uzildi.';
+
+  @override
+  String get paxSafetyCheckTitle => 'Hammasi joyidami?';
+
+  @override
   String get paxSave => 'Saqlash';
 
   @override

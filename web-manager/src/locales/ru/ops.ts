@@ -175,6 +175,7 @@ export const ops: Messages['ops'] = {
     tryAgain: 'Попробуйте ещё раз.',
     driver: 'Водитель',
     customer: 'Клиент',
+    system: 'Автоматически (без ответа)',
     reportedBy: (who: string) => `Отправил: ${who}`,
     order: 'заказ',
     callCustomer: 'Позвонить клиенту',

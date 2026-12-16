@@ -186,6 +186,23 @@ export class PlatformSettings {
   @Column({ name: 'evidence_retention_days', type: 'int', default: 180 })
   evidenceRetentionDays: number;
 
+  // Safar xavfsizligi monitori (migratsiya 063; o'qish
+  // `settings/trip-safety-settings.ts` orqali).
+  @Column({ name: 'trip_safety_monitor_enabled', type: 'boolean', default: true })
+  tripSafetyMonitorEnabled: boolean;
+
+  @Column({ name: 'trip_safety_stop_minutes', type: 'int', default: 6 })
+  tripSafetyStopMinutes: number;
+
+  @Column({ name: 'trip_safety_deviation_m', type: 'int', default: 1500 })
+  tripSafetyDeviationM: number;
+
+  @Column({ name: 'trip_safety_signal_minutes', type: 'int', default: 3 })
+  tripSafetySignalMinutes: number;
+
+  @Column({ name: 'trip_safety_response_seconds', type: 'int', default: 120 })
+  tripSafetyResponseSeconds: number;
+
   // Safar opsiyalari haqi, so'm (migratsiya 023): `{ child_seat: 5000 }`.
   // Menejer belgilaydi; o'qish `normalizeTripOptionFees` orqali.
   @Column({ name: 'trip_option_fees', type: 'jsonb', default: () => "'{}'" })

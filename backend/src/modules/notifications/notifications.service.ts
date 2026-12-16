@@ -423,6 +423,33 @@ export class NotificationsService {
   }
 
   /**
+   * Safar xavfsizligi so'rovi ("Hammasi joyidami?") — yo'lovchiga YUQORI
+   * ustuvorlikdagi data-push: ilova fonda ham javob oynasini ochadi, iOS'da
+   * esa APNs alert ko'rinadi. Push hech qachon chaqiruvchini yiqitmaydi.
+   */
+  async notifyPassengerSafetyCheck(
+    passengerId: string,
+    text: LocalizedPush,
+    data: Record<string, string>,
+    expiresAt?: number,
+  ): Promise<void> {
+    const passenger = await this.userRepository.findOne({ where: { id: passengerId } });
+    if (!passenger) return;
+    const { title, body } = text(userLanguage(passenger));
+    const token = passengerPushToken(passenger);
+    if (token) {
+      try {
+        await this.firebaseService.sendDataPush(token, title, body, data, expiresAt);
+      } catch (error) {
+        this.logger.warn(
+          `Safety check push failed for user ${passengerId}: ${error instanceof Error ? error.message : error}`,
+        );
+      }
+    }
+    await this.logNotification(passengerId, title, body, 'safety_check');
+  }
+
+  /**
    * Sotuvchiga: mijoz qabul qilinmagan ovqat/market buyurtmasini bekor qildi
    * (docs/specs/food-market-ux-v5.md §1).
    */
