@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/intercity/data/intercity_repository.dart';
 import 'package:angren_taxi/features/intercity/intercity_driver_policy.dart';
@@ -122,7 +123,7 @@ class _DriverIntercityTripsScreenState extends State<DriverIntercityTripsScreen>
           TextButton.icon(
             key: const ValueKey('ic_trips_requests'),
             onPressed: _openBoard,
-            icon: const Icon(Icons.campaign_outlined),
+            icon: const Icon(AppIcons.megaphone),
             label: Text(l10n.icReqBoardShort),
           ),
         ],
@@ -135,7 +136,7 @@ class _DriverIntercityTripsScreenState extends State<DriverIntercityTripsScreen>
           child: AppButton(
             key: const ValueKey('ic_trips_new'),
             label: l10n.icDrvNewTrip,
-            icon: const Icon(Icons.add_rounded, color: kOnPrimary),
+            icon: const Icon(AppIcons.plus, color: kOnPrimary),
             height: kControlHeightDriver,
             onPressed: _publish,
           ),
@@ -158,7 +159,7 @@ class _DriverIntercityTripsScreenState extends State<DriverIntercityTripsScreen>
     }
     if (trips.upcoming.isEmpty && trips.past.isEmpty) {
       return AppEmptyState(
-        icon: Icons.route_rounded,
+        icon: AppIcons.route,
         title: l10n.icDrvNoTrips,
         message: l10n.icDrvNoTripsHint,
       );

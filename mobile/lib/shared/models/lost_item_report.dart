@@ -1,13 +1,14 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 
 enum LostItemStatus {
-  open('open', Icons.hourglass_top_rounded),
-  found('found', Icons.check_circle_outline),
-  notFound('not_found', Icons.search_off_rounded),
-  returned('returned', Icons.assignment_turned_in_outlined),
-  closed('closed', Icons.lock_outline);
+  open('open', AppIcons.hourglass),
+  found('found', AppIcons.checkCircle),
+  notFound('not_found', AppIcons.searchX),
+  returned('returned', AppIcons.clipboardCheck),
+  closed('closed', AppIcons.lock);
 
   const LostItemStatus(this.apiValue, this.icon);
 

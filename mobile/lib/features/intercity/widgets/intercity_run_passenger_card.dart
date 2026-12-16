@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/intercity/intercity_messages.dart';
 import 'package:angren_taxi/features/intercity/models/intercity_models.dart';
@@ -92,7 +93,7 @@ class IntercityRunPassengerCard extends StatelessWidget {
                       tooltip: l10n.icRunCall,
                       iconSize: 28,
                       onPressed: () => onCall(phone),
-                      icon: const Icon(Icons.call_rounded, color: kInk),
+                      icon: const Icon(AppIcons.phone, color: kInk),
                     ),
                 ],
               ),
@@ -158,7 +159,7 @@ class IntercityRunPassengerCard extends StatelessWidget {
                   child: OutlinedButton.icon(
                     key: ValueKey('ic_run_navigate_$id'),
                     onPressed: onNavigate,
-                    icon: const Icon(Icons.navigation_rounded),
+                    icon: const Icon(AppIcons.navigation),
                     label: Text(l10n.icRunNavigate),
                   ),
                 ),

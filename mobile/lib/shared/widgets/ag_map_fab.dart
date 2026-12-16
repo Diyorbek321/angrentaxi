@@ -50,7 +50,7 @@ const double _kBadgeRingWidth = 2;
 ///
 /// ```dart
 /// AgMapFab(
-///   icon: Icons.my_location,
+///   icon: AppIcons.locate,
 ///   semanticsLabel: 'Meni topish',
 ///   onTap: _centerOnUser,
 /// )

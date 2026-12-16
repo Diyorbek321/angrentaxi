@@ -7,9 +7,9 @@
 //
 // Ikkinchi maqsad — matnlar EKRANLARGA SOCHILIB ketmasligi: har bir tur
 // uchun to'liq to'plam shu yerda tekshiriladi, ekranlar esa faqat o'qiydi.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/driver/service_wording.dart';
 import 'package:angren_taxi/shared/models/order.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Order _order({String? serviceType}) => Order.fromJson({
@@ -66,7 +66,7 @@ void main() {
       expect(wording.pickupActionLabel, "Yo'lovchini oling");
       expect(wording.startActionLabel, 'Safarni boshlash');
       expect(wording.routeHeader, "Yo'lovchiga yo'l");
-      expect(wording.icon, Icons.local_taxi);
+      expect(wording.icon, AppIcons.taxi);
     });
 
     test('cargo — yuk so\'zlari', () {

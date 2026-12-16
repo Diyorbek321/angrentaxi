@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/driver/legal/driver_legal_provider.dart';
 import 'package:angren_taxi/features/driver/legal/legal_save_error.dart';
@@ -409,8 +410,8 @@ class _DateField extends StatelessWidget {
           enabled: onTap != null,
           suffixIcon: Icon(
             onTap == null
-                ? Icons.lock_outline_rounded
-                : Icons.calendar_today_rounded,
+                ? AppIcons.lock
+                : AppIcons.calendar,
           ),
         ),
         child: ConstrainedBox(
@@ -449,7 +450,7 @@ class _LockedNote extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.lock_outline_rounded, color: kInkMuted, size: 20),
+          const Icon(AppIcons.lock, color: kInkMuted, size: 20),
           const SizedBox(width: kSpace2),
           Expanded(
             child: Text(

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
@@ -12,7 +13,7 @@ import 'package:angren_taxi/features/superapp/models/wallet_transaction.dart';
 import 'package:angren_taxi/shared/models/payment_initiate_result.dart';
 import 'package:angren_taxi/shared/models/wallet_topup.dart' show PublicSettings;
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart' show Color, Icons;
+import 'package:flutter/material.dart' show Color;
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Holds cross-vertical super-app state: the unified cart, wallet balance and
@@ -62,7 +63,7 @@ class SuperappProvider extends ChangeNotifier {
             // Ikonka faqat rasm yo'q bo'lsa ko'rinadi; IconData'ni kod
             // nuqtasidan qayta qurish release'dagi ikonka qisqartirishni
             // buzadi, shuning uchun tur bo'yicha umumiy ikonka.
-            icon: kind == 'food' ? Icons.restaurant_rounded : Icons.shopping_basket_rounded,
+            icon: kind == 'food' ? AppIcons.food : AppIcons.basket,
             color: Color(item['color'] as int),
             imageUrl: item['imageUrl'] as String?,
           ),

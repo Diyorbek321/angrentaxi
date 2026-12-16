@@ -9,6 +9,7 @@
 // same pattern as test/widget/checkout_payment_test.dart. LocationService is
 // faked via GetIt (`sl`), same pattern as
 // test/widget/cancel_order_reason_test.dart.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/location/location_service.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
@@ -154,8 +155,8 @@ void main() {
   testWidgets('tapping the SOS button opens the confirmation sheet', (tester) async {
     await pumpHomeScreen(tester);
 
-    expect(find.byIcon(Icons.sos_rounded), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.sos_rounded));
+    expect(find.byIcon(AppIcons.sos), findsOneWidget);
+    await tester.tap(find.byIcon(AppIcons.sos));
     // Bounded pumps rather than pumpAndSettle(): the map's tile layer keeps
     // retrying real (failing) network image loads in this test environment,
     // which never fully "settles".
@@ -195,7 +196,7 @@ void main() {
 
       await pumpHomeScreen(tester);
 
-      await tester.tap(find.byIcon(Icons.sos_rounded));
+      await tester.tap(find.byIcon(AppIcons.sos));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Dispetcherlarga xabar berish'));
@@ -232,7 +233,7 @@ void main() {
 
       await pumpHomeScreen(tester);
 
-      await tester.tap(find.byIcon(Icons.sos_rounded));
+      await tester.tap(find.byIcon(AppIcons.sos));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Dispetcherlarga xabar berish'));

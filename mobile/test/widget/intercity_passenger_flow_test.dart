@@ -1,5 +1,6 @@
 // Shaharlararo — yo'lovchi oqimi (features/intercity), backend
 // modules/intercity bilan bir xil JSON shaklida soxta repozitoriy orqali.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/intercity/data/intercity_repository.dart';
 import 'package:angren_taxi/features/intercity/models/intercity_models.dart';
 import 'package:angren_taxi/features/intercity/screens/intercity_booking_detail_screen.dart';
@@ -247,7 +248,7 @@ void main() {
 
       final swap = tester.widget<IconButton>(
         find.ancestor(
-          of: find.byIcon(Icons.swap_vert_rounded),
+          of: find.byIcon(AppIcons.swapVert),
           matching: find.byType(IconButton),
         ),
       );

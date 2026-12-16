@@ -1,4 +1,5 @@
 import 'package:angren_taxi/core/config/app_haptics.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/screens/support_screen.dart';
 import 'package:angren_taxi/features/superapp/state/food_provider.dart';
 import 'package:angren_taxi/features/superapp/state/market_provider.dart';
@@ -90,7 +91,7 @@ class VendorCancelAction extends StatelessWidget {
             minimumSize: const Size.fromHeight(kControlHeightSm),
           ),
           onPressed: canCancel ? onCancel : null,
-          icon: const Icon(Icons.close_rounded, size: 20),
+          icon: const Icon(AppIcons.close, size: 20),
           label: Text(l10n.saCancelOrderAction),
         ),
         if (!canCancel) ...[

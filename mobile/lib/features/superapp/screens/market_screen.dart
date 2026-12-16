@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/models/cart_item.dart';
 import 'package:angren_taxi/features/superapp/screens/cart_screen.dart';
 import 'package:angren_taxi/features/superapp/screens/product_detail_screen.dart';
@@ -66,7 +67,7 @@ class _MarketScreenState extends State<MarketScreen> {
               children: [
                 Row(
                   children: [
-                    AgIconButton(icon: Icons.arrow_back_rounded, onTap: () => Navigator.of(context).pop(), semanticsLabel: context.l10n.saBack),
+                    AgIconButton(icon: AppIcons.arrowLeft, onTap: () => Navigator.of(context).pop(), semanticsLabel: context.l10n.saBack),
                     const SizedBox(width: kSpace3),
                     Expanded(
                       child: Column(
@@ -86,7 +87,7 @@ class _MarketScreenState extends State<MarketScreen> {
                       ),
                     ),
                     AgIconButton(
-                      icon: Icons.shopping_bag_outlined,
+                      icon: AppIcons.bag,
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(builder: (_) => const CartScreen()),
                       ),
@@ -108,7 +109,7 @@ class _MarketScreenState extends State<MarketScreen> {
                   child: Row(
                     children: [
                       const ExcludeSemantics(
-                        child: Icon(Icons.search_rounded, size: 21, color: agSubtle),
+                        child: Icon(AppIcons.search, size: 21, color: agSubtle),
                       ),
                       const SizedBox(width: kSpace2),
                       Expanded(
@@ -136,7 +137,7 @@ class _MarketScreenState extends State<MarketScreen> {
                       )
                     : market.products.isEmpty
                     ? AppEmptyState(
-                        icon: Icons.shopping_basket_outlined,
+                        icon: AppIcons.basket,
                         title: context.l10n.saMarketNoProductsTitle,
                         message: context.l10n.saMarketNoProductsMessage,
                         actionLabel: context.l10n.saRefresh,

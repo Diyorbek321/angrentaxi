@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/payments/payment_service.dart';
@@ -104,7 +105,7 @@ class _CardPaymentPendingCardState extends State<CardPaymentPendingCard> {
         children: [
           Row(
             children: [
-              const Icon(Icons.hourglass_top_rounded, color: kWarningDeep),
+              const Icon(AppIcons.hourglass, color: kWarningDeep),
               const SizedBox(width: kSpace2),
               Expanded(
                 child: Text(
@@ -127,7 +128,7 @@ class _CardPaymentPendingCardState extends State<CardPaymentPendingCard> {
           AgPrimaryButton(
             key: const ValueKey('card-payment-retry'),
             label: l10n.saPaymentRetry,
-            icon: Icons.credit_card_rounded,
+            icon: AppIcons.card,
             onPressed: _busy ? null : _pay,
           ),
         ],

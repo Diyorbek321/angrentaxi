@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
@@ -231,7 +232,7 @@ class _CurrentCar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.directions_car_outlined, color: kInkMuted),
+          const Icon(AppIcons.car, color: kInkMuted),
           const SizedBox(width: kSpace3),
           Expanded(
             child: Column(
@@ -270,19 +271,19 @@ class _RequestStatusCard extends StatelessWidget {
       VehicleChangeStatus.pending => (
           kInfoLight,
           kInfoDeep,
-          Icons.hourglass_top_rounded,
+          AppIcons.hourglass,
           context.l10n.drvRequestPending,
         ),
       VehicleChangeStatus.approved => (
           kMintTint,
           kPrimary,
-          Icons.check_circle_outline,
+          AppIcons.checkCircle,
           context.l10n.drvRequestApproved,
         ),
       VehicleChangeStatus.rejected => (
           kErrorLight,
           kErrorDeep,
-          Icons.cancel_outlined,
+          AppIcons.xCircle,
           context.l10n.drvRequestRejected,
         ),
     };

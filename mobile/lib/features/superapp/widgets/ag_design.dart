@@ -1,4 +1,5 @@
 import 'package:angren_taxi/core/config/app_haptics.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -235,7 +236,7 @@ class AgHeader extends StatelessWidget {
         children: [
           if (onBack != null)
             AgIconButton(
-              icon: Icons.arrow_back_rounded,
+              icon: AppIcons.arrowLeft,
               onTap: onBack!,
               semanticsLabel: context.l10n.saBack,
             ),

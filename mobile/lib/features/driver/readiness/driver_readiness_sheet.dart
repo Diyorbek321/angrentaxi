@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/driver/readiness/driver_readiness.dart';
 import 'package:angren_taxi/features/driver/readiness/readiness_checker.dart';
@@ -179,8 +180,8 @@ class _ReadinessRow extends StatelessWidget {
     // (belgi / undov) va holat ekran o'quvchiga so'z bilan aytiladi.
     final Color tone = ok ? kPrimary : (blocking ? kError : kWarningDeep);
     final IconData icon = ok
-        ? Icons.check_circle_rounded
-        : (blocking ? Icons.error_rounded : Icons.info_rounded);
+        ? AppIcons.checkCircleFill
+        : (blocking ? AppIcons.alertCircleFill : AppIcons.infoFill);
 
     return Semantics(
       container: true,

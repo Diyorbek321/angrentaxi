@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/auth/auth_provider.dart';
 import 'package:angren_taxi/features/auth/widgets/account_legal_actions.dart';
@@ -76,7 +77,7 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         // Yorug' fonda ma'noli belgi — kPrimary (mint 2.12:1).
-                        const Icon(Icons.star, color: kPrimary, size: 18),
+                        const Icon(AppIcons.starFill, color: kPrimary, size: 18),
                         const SizedBox(width: kSpace1),
                         Text(
                           context.l10n.drvRatingValue(
@@ -211,7 +212,7 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
       child: Row(
         children: [
           const ExcludeSemantics(
-            child: Icon(Icons.directions_car, color: kPrimary, size: 32),
+            child: Icon(AppIcons.car, color: kPrimary, size: 32),
           ),
           const SizedBox(width: kSpace3),
           Column(
@@ -247,7 +248,7 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
           child: _StatCard(
             value: totalTrips.toString(),
             label: context.l10n.drvTotalTrips,
-            icon: Icons.route,
+            icon: AppIcons.route,
           ),
         ),
         const SizedBox(width: kSpace3),
@@ -255,7 +256,7 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
           child: _StatCard(
             value: Formatters.formatPriceCompact(todayEarnings),
             label: context.l10n.drvToday,
-            icon: Icons.account_balance_wallet_outlined,
+            icon: AppIcons.wallet,
           ),
         ),
       ],
@@ -303,7 +304,7 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
               // almashtiradi — menejer tekshirmaguncha eski mashina qoladi.
               AppButton(
                 label: context.l10n.drvVehicleChangeTitle,
-                icon: const Icon(Icons.swap_horiz_rounded),
+                icon: const Icon(AppIcons.swapHoriz),
                 onPressed: () {
                   Navigator.of(sheetContext).pop();
                   Navigator.of(context).push(
@@ -341,39 +342,39 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
         // all. "Bank hisobi" in particular meant a driver could not set a
         // payout destination from the app, so they had no way to get paid.
         _buildMenuTile(
-          Icons.edit_outlined,
+          AppIcons.pencil,
           context.l10n.drvEditProfile,
           () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const EditProfileScreen()),
           ),
         ),
         _buildMenuTile(
-          Icons.directions_car_outlined,
+          AppIcons.car,
           context.l10n.drvCarDetails,
           () => _showCarDetails(context),
         ),
         _buildMenuTile(
-          Icons.tune_rounded,
+          AppIcons.sliders,
           context.l10n.drvAmenitiesTitle,
           () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const DriverAmenitiesScreen()),
           ),
         ),
         _buildMenuTile(
-          Icons.account_balance_outlined,
+          AppIcons.landmark,
           context.l10n.drvBankAndWithdraw,
           () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const EarningsScreen()),
           ),
         ),
         _buildMenuTile(
-          Icons.language_rounded,
+          AppIcons.globe,
           '${context.l10n.appLanguage}: '
           '${languageName(context, currentAppLocale(context))}',
           () => showLanguagePicker(context),
         ),
         _buildMenuTile(
-          Icons.inventory_2_outlined,
+          AppIcons.box,
           context.l10n.drvLostItems,
           () => Navigator.of(context).push(
             MaterialPageRoute<void>(
@@ -382,28 +383,28 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
           ),
         ),
         _buildMenuTile(
-          Icons.support_agent_outlined,
+          AppIcons.support,
           context.l10n.incMyTitle,
           () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const MyIncidentsScreen()),
           ),
         ),
         _buildMenuTile(
-          Icons.notifications_outlined,
+          AppIcons.bellOutline,
           context.l10n.drvNotifications,
           () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const NotificationsScreen()),
           ),
         ),
         _buildMenuTile(
-          Icons.help_outline,
+          AppIcons.help,
           context.l10n.drvHelp,
           () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const ChatScreen()),
           ),
         ),
         _buildMenuTile(
-          Icons.info_outline,
+          AppIcons.info,
           context.l10n.drvAbout,
           () => showAboutDialog(
             context: context,
@@ -432,7 +433,7 @@ class _DriverProfileScreenState extends State<DriverProfileScreen> {
         style: const TextStyle(fontSize: kFontBody, color: kInk),
       ),
       trailing: const Icon(
-        Icons.arrow_forward_ios,
+        AppIcons.chevronRight,
         size: 16,
         color: kInkMuted,
       ),
@@ -546,7 +547,7 @@ class _RatingBarRow extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Icon(Icons.star, color: kPrimary, size: 12),
+                const Icon(AppIcons.starFill, color: kPrimary, size: 12),
               ],
             ),
           ),

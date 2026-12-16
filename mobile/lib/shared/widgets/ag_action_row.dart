@@ -69,11 +69,11 @@ class AgActionItem {
 /// ```dart
 /// AgActionRow(
 ///   items: [
-///     AgActionItem(icon: Icons.call_rounded, label: 'Qo\'ng\'iroq', onTap: _call),
-///     AgActionItem(icon: Icons.chat_bubble_rounded, label: 'Xabar', onTap: _chat),
-///     AgActionItem(icon: Icons.ios_share_rounded, label: 'Ulashish', onTap: _share),
+///     AgActionItem(icon: AppIcons.phone, label: 'Qo\'ng\'iroq', onTap: _call),
+///     AgActionItem(icon: AppIcons.chatFill, label: 'Xabar', onTap: _chat),
+///     AgActionItem(icon: AppIcons.share, label: 'Ulashish', onTap: _share),
 ///     AgActionItem(
-///       icon: Icons.close_rounded,
+///       icon: AppIcons.close,
 ///       label: 'Bekor qilish',
 ///       onTap: _cancel,
 ///       destructive: true,

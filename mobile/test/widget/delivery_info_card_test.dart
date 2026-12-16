@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/features/driver/widgets/delivery_info_card.dart';
 import 'package:angren_taxi/features/driver/widgets/parcel_info_card.dart';
@@ -43,7 +44,7 @@ void main() {
     expect(find.text('Osh Markazi'), findsOneWidget);
     expect(find.text('3 ta mahsulot'), findsOneWidget);
     // On the offer there is nobody to call yet.
-    expect(find.byIcon(Icons.call), findsNothing);
+    expect(find.byIcon(AppIcons.phone), findsNothing);
   });
 
   testWidgets('says there is nothing to collect on a card-paid order',
@@ -67,14 +68,14 @@ void main() {
       stage: DeliveryCardStage.pickup,
       onCall: dial,
     )));
-    await tester.tap(find.byIcon(Icons.call));
+    await tester.tap(find.byIcon(AppIcons.phone));
 
     await tester.pumpWidget(_wrap(DeliveryInfoCard(
       delivery: _cash,
       stage: DeliveryCardStage.dropoff,
       onCall: dial,
     )));
-    await tester.tap(find.byIcon(Icons.call));
+    await tester.tap(find.byIcon(AppIcons.phone));
 
     expect(dialled, ['+998901112233', '+998907778899']);
   });
@@ -96,7 +97,7 @@ void main() {
       orderId: 'ride-1',
       onCall: (phone) async => dialled.add(phone),
     )));
-    await tester.tap(find.byIcon(Icons.call));
+    await tester.tap(find.byIcon(AppIcons.phone));
     await tester.pump();
 
     expect(dialled, isEmpty);
@@ -119,7 +120,7 @@ void main() {
     )));
     expect(find.text('+998 90 *** ** 33'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.call));
+    await tester.tap(find.byIcon(AppIcons.phone));
     await tester.pump();
     expect(relayDials.single.toString(), 'tel:+998901112233');
   });

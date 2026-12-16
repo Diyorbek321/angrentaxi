@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/payments/screens/cards_screen.dart';
 import 'package:angren_taxi/features/payments/state/saved_cards_provider.dart';
 import 'package:angren_taxi/features/superapp/models/wallet_transaction.dart';
@@ -326,7 +327,7 @@ class _BalanceCard extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           const ExcludeSemantics(
-                            child: Icon(Icons.add_rounded,
+                            child: Icon(AppIcons.plus,
                                 color: agOnMint, size: 19),
                           ),
                           const SizedBox(width: kSpace2),
@@ -366,7 +367,7 @@ class _BalanceCard extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       const ExcludeSemantics(
-                        child: Icon(Icons.north_east_rounded,
+                        child: Icon(AppIcons.arrowUpRight,
                             color: agOnPrimary, size: 19),
                       ),
                       const SizedBox(width: kSpace2),
@@ -411,7 +412,7 @@ class _SavedCardsSection extends StatelessWidget {
             SavedCardTile(card: defaultCard)
           else
             ListTile(
-              leading: const ExcludeSemantics(child: Icon(Icons.add_card_rounded, color: agPrimary)),
+              leading: const ExcludeSemantics(child: Icon(AppIcons.cardPlus, color: agPrimary)),
               title: Text(
                 l10n.saWalletCardsNoneTitle,
                 style: const TextStyle(fontWeight: FontWeight.w700, color: agText, fontSize: kFontBody),
@@ -426,7 +427,7 @@ class _SavedCardsSection extends StatelessWidget {
               defaultCard == null ? l10n.cardsAdd : l10n.saWalletCardsManage,
               style: const TextStyle(fontWeight: FontWeight.w700, color: agGreenText),
             ),
-            trailing: const Icon(Icons.chevron_right_rounded, color: agMuted),
+            trailing: const Icon(AppIcons.chevronRight, color: agMuted),
             onTap: defaultCard == null ? () => openAddCard(context) : openCards,
           ),
         ],
@@ -445,7 +446,7 @@ class _CardsUnavailableNotice extends StatelessWidget {
         children: [
           const ExcludeSemantics(
             child: _RowIcon(
-              icon: Icons.credit_card_off_rounded,
+              icon: AppIcons.card,
               // Dekorativ ikonka — `kInkSubtle` (3.67:1) UI elementi
               // sifatida ruxsat etilgan, yozuvda esa yo'q.
               color: agMuted,
@@ -492,7 +493,7 @@ class _NoTransactions extends StatelessWidget {
       child: Column(
         children: [
           const ExcludeSemantics(
-            child: Icon(Icons.receipt_long_rounded, size: 34, color: agMuted),
+            child: Icon(AppIcons.receipt, size: 34, color: agMuted),
           ),
           const SizedBox(height: kSpace2),
           Text(
@@ -561,10 +562,10 @@ class _TxnRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final icon = txn.isCredit
-        ? Icons.add_rounded
+        ? AppIcons.plus
         : (txn.orderId != null
-              ? Icons.local_taxi_rounded
-              : Icons.north_east_rounded);
+              ? AppIcons.taxi
+              : AppIcons.arrowUpRight);
 
     // A pending row has not moved the balance yet, so it must not be coloured
     // like settled money.

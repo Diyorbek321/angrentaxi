@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:angren_taxi/core/config/app_config.dart';
 import 'package:angren_taxi/core/config/app_haptics.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/platform/secure_screen.dart';
 import 'package:angren_taxi/features/auth/auth_provider.dart';
@@ -106,7 +107,7 @@ class _OtpScreenState extends State<OtpScreen> {
           button: true,
           label: context.l10n.shBack,
           child: IconButton(
-            icon: const Icon(Icons.arrow_back),
+            icon: const Icon(AppIcons.arrowLeft),
             onPressed: () => Navigator.of(context).pop(),
           ),
         ),
@@ -166,7 +167,7 @@ class _OtpScreenState extends State<OtpScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const AppStateIllustration(
-          icon: Icons.sms_rounded,
+          icon: AppIcons.sms,
           size: 64,
           iconSize: 30,
         ),

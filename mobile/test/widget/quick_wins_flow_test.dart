@@ -3,6 +3,7 @@
 //   • joriy nuqtani "Ish" deb saqlash POST /users/favorite-addresses ga ketadi;
 //   • tugagan ovqat buyurtmasi "Yana buyurtma qilish" — joriy narx bilan savatga;
 //   • savatda "Bepul yetkazishgacha yana ..." ko'rsatkichi.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/location/location_service.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
@@ -117,7 +118,7 @@ void main() {
     addTearDown(tester.view.reset);
     superapp.setActiveContext('market', 'store-1');
     superapp.addToCart(const CartItem(
-      id: 'p1', name: 'Non', price: 20000, qty: 1, icon: Icons.shopping_bag, color: Colors.blue,
+      id: 'p1', name: 'Non', price: 20000, qty: 1, icon: AppIcons.bagFill, color: Colors.blue,
     ));
     await market.loadStore();
     await tester.pumpWidget(harness(CheckoutScreen(
@@ -213,7 +214,7 @@ void main() {
     superapp.debugSetDeliveryPricingForTest(deliveryFee: 7000, freeDeliveryFrom: 50000);
     superapp.setActiveContext('market', 'store-1');
     superapp.addToCart(const CartItem(
-      id: 'p1', name: 'Non', price: 20000, qty: 2, icon: Icons.shopping_bag, color: Colors.blue,
+      id: 'p1', name: 'Non', price: 20000, qty: 2, icon: AppIcons.bagFill, color: Colors.blue,
     ));
     await tester.pumpWidget(harness(const CartScreen()));
     await tester.pumpAndSettle();

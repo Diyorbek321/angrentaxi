@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
@@ -461,7 +462,7 @@ class _TariffSelectScreenState extends State<TariffSelectScreen> {
                   child: Align(
                     alignment: Alignment.topLeft,
                     child: AgMapFab(
-                      icon: Icons.arrow_back_rounded,
+                      icon: AppIcons.arrowLeft,
                       semanticsLabel: context.l10n.paxBack,
                       onTap: () => Navigator.of(context).pop(),
                     ),
@@ -778,7 +779,7 @@ class _TariffSelectScreenState extends State<TariffSelectScreen> {
             CoverageNotice(
               key: const ValueKey('tariff-no-free-drivers'),
               message: context.l10n.paxNearbyNoneHint,
-              icon: Icons.no_crash_outlined,
+              icon: AppIcons.carFront,
             ),
           if (provider.isScheduledBooking) _buildScheduleNotice(),
           // Serverning oxirgi so'zi ham SHU YERDA ko'rinadi: `POST /orders`
@@ -906,7 +907,7 @@ class _TariffSelectScreenState extends State<TariffSelectScreen> {
         // (RenderFlex overflow). `AppEmptyState` o'z o'lchamini o'zi biladi.
         padding: EdgeInsets.zero,
         child: AppEmptyState(
-          icon: Icons.local_taxi_outlined,
+          icon: AppIcons.taxi,
           title: context.l10n.paxNoTariffs,
           compact: true,
         ),
@@ -1034,7 +1035,7 @@ class _TariffSelectScreenState extends State<TariffSelectScreen> {
         fit: BoxFit.contain,
         // Asset yo'q yoki buzuq bo'lsa karta bo'sh joy bilan qolmaydi.
         placeholderBuilder: (_) => const Icon(
-          Icons.local_taxi_rounded,
+          AppIcons.taxi,
           size: 34,
           color: kInkSubtle,
         ),
@@ -1062,7 +1063,7 @@ class _TariffSelectScreenState extends State<TariffSelectScreen> {
         children: [
           const ExcludeSemantics(
             child:
-                Icon(Icons.trending_up_rounded, color: kWarningDeep, size: 20),
+                Icon(AppIcons.trendingUp, color: kWarningDeep, size: 20),
           ),
           const SizedBox(width: kSpace3),
           Expanded(
@@ -1099,7 +1100,7 @@ class _TariffSelectScreenState extends State<TariffSelectScreen> {
           const Padding(
             padding: EdgeInsets.only(top: 1),
             child: ExcludeSemantics(
-              child: Icon(Icons.speed_rounded, size: 15, color: kInkSubtle),
+              child: Icon(AppIcons.gauge, size: 15, color: kInkSubtle),
             ),
           ),
           const SizedBox(width: kSpace2),
@@ -1135,7 +1136,7 @@ class _TariffSelectScreenState extends State<TariffSelectScreen> {
           const Padding(
             padding: EdgeInsets.only(top: 1),
             child: ExcludeSemantics(
-              child: Icon(Icons.add_circle_outline_rounded, size: 15, color: kInkSubtle),
+              child: Icon(AppIcons.plusCircle, size: 15, color: kInkSubtle),
             ),
           ),
           const SizedBox(width: kSpace2),
@@ -1166,7 +1167,7 @@ class _TariffSelectScreenState extends State<TariffSelectScreen> {
           const Padding(
             padding: EdgeInsets.only(top: 1),
             child: ExcludeSemantics(
-              child: Icon(Icons.timer_outlined, size: 15, color: kInkSubtle),
+              child: Icon(AppIcons.timer, size: 15, color: kInkSubtle),
             ),
           ),
           const SizedBox(width: kSpace2),
@@ -1213,19 +1214,19 @@ class _TariffSelectScreenState extends State<TariffSelectScreen> {
           AgOptionChipItem(
             id: _kOptionCash,
             label: context.l10n.paxPaymentCash,
-            icon: Icons.payments_rounded,
+            icon: AppIcons.cash,
             active: _paymentMethod == _kOptionCash,
           ),
           AgOptionChipItem(
             id: _kOptionCard,
             label: _cardChipLabel(),
-            icon: Icons.credit_card_rounded,
+            icon: AppIcons.card,
             active: _paymentMethod == _kOptionCard,
           ),
           AgOptionChipItem(
             id: _kOptionSchedule,
             label: scheduleLabel,
-            icon: Icons.schedule_rounded,
+            icon: AppIcons.clock,
             active: provider.isScheduledBooking,
             // "14:30" yolg'iz o'zi nimani anglatishini aytmaydi.
             semanticsLabel: context.l10n.paxTripTimeSemantics(scheduleLabel),
@@ -1235,7 +1236,7 @@ class _TariffSelectScreenState extends State<TariffSelectScreen> {
             label: provider.tripOptions.isEmpty
                 ? context.l10n.paxExtras
                 : context.l10n.paxExtrasCount(provider.tripOptions.length),
-            icon: Icons.tune_rounded,
+            icon: AppIcons.sliders,
             active: provider.tripOptions.isNotEmpty,
             semanticsLabel: provider.tripOptions.isEmpty
                 ? context.l10n.paxExtrasNoneSemantics
@@ -1329,7 +1330,7 @@ class _TariffSelectScreenState extends State<TariffSelectScreen> {
       child: Row(
         children: [
           const ExcludeSemantics(
-            child: Icon(Icons.lock_clock_rounded, color: kInfoDeep, size: 20),
+            child: Icon(AppIcons.lockKeyhole, color: kInfoDeep, size: 20),
           ),
           const SizedBox(width: kSpace3),
           Expanded(

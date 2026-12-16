@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/trip/meter/meter_reading.dart';
 import 'package:angren_taxi/features/trip/meter/meter_service.dart';
@@ -95,7 +96,7 @@ class _LiveMeterCardState extends State<LiveMeterCard> {
           children: [
             Row(
               children: [
-                const Icon(Icons.speed_rounded, color: kOnPrimary, size: 18),
+                const Icon(AppIcons.gauge, color: kOnPrimary, size: 18),
                 const SizedBox(width: kSpace2),
                 Text(
                   l10n.shMeterTitle,

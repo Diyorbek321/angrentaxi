@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -33,7 +34,7 @@ class ParcelPinCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(Icons.pin_rounded, color: kPrimary, size: 20),
+                const Icon(AppIcons.pinCode, color: kPrimary, size: 20),
                 const SizedBox(width: kSpace2),
                 Text(
                   l10n.paxParcelPinTitle,

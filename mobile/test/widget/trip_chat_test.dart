@@ -11,6 +11,7 @@
 // ApiClient and SocketService are mocked with mocktail and injected into a
 // real TripChatProvider, same pattern as test/widget/sos_button_test.dart
 // (real service class backed by a mocked ApiClient).
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
 import 'package:angren_taxi/core/socket/socket_service.dart';
@@ -124,7 +125,7 @@ void main() {
           findsOneWidget);
 
       await tester.enterText(find.byType(TextField), 'Salom, men keldim');
-      await tester.tap(find.byIcon(Icons.send_rounded));
+      await tester.tap(find.byIcon(AppIcons.send));
       await tester.pumpAndSettle();
 
       final captured = verify(() => apiClient.post(

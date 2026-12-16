@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/driver/widgets/delivery_info_card.dart' show DeliveryCardStage;
 import 'package:angren_taxi/features/safety/call_relay.dart';
@@ -68,7 +69,7 @@ class ParcelInfoCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.inventory_2_outlined, color: kInkMuted, size: 22),
+              const Icon(AppIcons.box, color: kInkMuted, size: 22),
               const SizedBox(width: kSpace2),
               Expanded(
                 child: Text(
@@ -86,7 +87,7 @@ class ParcelInfoCard extends StatelessWidget {
             const SizedBox(height: kSpace3),
             Row(
               children: [
-                const Icon(Icons.person_outline, color: kInkMuted, size: 22),
+                const Icon(AppIcons.user, color: kInkMuted, size: 22),
                 const SizedBox(width: kSpace2),
                 Expanded(
                   child: Column(
@@ -112,7 +113,7 @@ class ParcelInfoCard extends StatelessWidget {
                   child: IconButton(
                     tooltip: context.l10n.drvCallRecipient,
                     onPressed: () => _dial(context, parcel.recipientPhone),
-                    icon: const Icon(Icons.call, color: kPrimary),
+                    icon: const Icon(AppIcons.phone, color: kPrimary),
                   ),
                 ),
               ],

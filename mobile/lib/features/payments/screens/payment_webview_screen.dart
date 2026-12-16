@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/platform/secure_screen.dart';
 import 'package:angren_taxi/features/payments/payment_url_policy.dart';
@@ -151,7 +152,7 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
             label: context.l10n.saClose,
             excludeSemantics: true,
             child: IconButton(
-              icon: const Icon(Icons.close_rounded),
+              icon: const Icon(AppIcons.close),
               onPressed: () => _finish(false),
               constraints: const BoxConstraints(
                 minWidth: kMinTapTarget,

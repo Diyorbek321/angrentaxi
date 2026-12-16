@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
@@ -130,7 +131,7 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
             child: Row(
               children: [
-                AgIconButton(icon: Icons.arrow_back_rounded, onTap: () => Navigator.of(context).pop(), semanticsLabel: context.l10n.saBack),
+                AgIconButton(icon: AppIcons.arrowLeft, onTap: () => Navigator.of(context).pop(), semanticsLabel: context.l10n.saBack),
                 const SizedBox(width: kSpace3),
                 Expanded(
                   child: Container(
@@ -143,7 +144,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     child: Row(
                       children: [
                         const ExcludeSemantics(
-                          child: Icon(Icons.search_rounded, size: 21, color: agGreenText),
+                          child: Icon(AppIcons.search, size: 21, color: agGreenText),
                         ),
                         const SizedBox(width: kSpace2),
                         Expanded(
@@ -180,7 +181,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                   minWidth: kMinTapTarget,
                                   minHeight: kMinTapTarget,
                                 ),
-                                child: const Icon(Icons.close_rounded, size: 19, color: agSubtle),
+                                child: const Icon(AppIcons.close, size: 19, color: agSubtle),
                               ),
                             ),
                           ),
@@ -204,7 +205,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       )
                     : empty
                         ? AppEmptyState(
-                            icon: Icons.search_off_rounded,
+                            icon: AppIcons.searchX,
                             title: context.l10n.saSearchEmptyTitle,
                             message: context.l10n.saSearchEmptyMessage,
                           )
@@ -221,7 +222,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                         padding: const EdgeInsets.only(bottom: kSpace3),
                                         child: _ResultRow(
                                           color: agPrimary,
-                                          icon: Icons.restaurant_rounded,
+                                          icon: AppIcons.food,
                                           imageUrl: r.imageUrl,
                                           title: r.name,
                                           sub: r.address ?? (r.isOpen ? context.l10n.saOpen : context.l10n.saClosed),

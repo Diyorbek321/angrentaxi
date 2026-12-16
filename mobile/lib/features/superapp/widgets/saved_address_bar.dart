@@ -1,4 +1,5 @@
 import 'package:angren_taxi/core/config/app_haptics.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/models/favorite_address.dart';
@@ -59,7 +60,7 @@ class SavedAddressBar extends StatelessWidget {
           if (onSave != null)
             _chip(
               key: const ValueKey('saved-address-save'),
-              icon: Icons.bookmark_add_outlined,
+              icon: AppIcons.bookmarkPlus,
               iconColor: agGreenText,
               label: context.l10n.saSaveAddressAction,
               active: false,

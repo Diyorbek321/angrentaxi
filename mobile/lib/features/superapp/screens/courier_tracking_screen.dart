@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
@@ -70,7 +71,7 @@ class _CourierTrackingScreenState extends State<CourierTrackingScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(kSpace4),
                   child: AgMapFab(
-                    icon: Icons.arrow_back_rounded,
+                    icon: AppIcons.arrowLeft,
                     semanticsLabel: MaterialLocalizations.of(context).backButtonTooltip,
                     onTap: () => Navigator.of(context).pop(),
                   ),
@@ -173,7 +174,7 @@ class _CourierTrackingScreenState extends State<CourierTrackingScreen> {
           child: CircleAvatar(
             radius: 24,
             backgroundColor: kMintTint,
-            child: Icon(Icons.delivery_dining_rounded, color: kPrimary, size: 26),
+            child: Icon(AppIcons.scooter, color: kPrimary, size: 26),
           ),
         ),
         const SizedBox(width: kSpace3),
@@ -201,7 +202,7 @@ class _CourierTrackingScreenState extends State<CourierTrackingScreen> {
         // Eski server raqam yuborsa ham shu yo'l (jurnal uchun).
         if (tracking.callRelayOpen && (tracking.hasCourier || (phone?.isNotEmpty ?? false)))
           AgMapFab(
-            icon: Icons.call_rounded,
+            icon: AppIcons.phone,
             semanticsLabel: context.l10n.saTrackCallCourier,
             onTap: () => callViaRelay(context, tracking.orderId),
           ),

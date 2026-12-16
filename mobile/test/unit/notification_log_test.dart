@@ -1,8 +1,8 @@
 // Model tests for NotificationLog.fromJson (backend/src/modules/notifications
 // — NotificationLog entity), plus the icon/color presentation heuristic
 // derived from the `event` field.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/shared/models/notification_log.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -132,28 +132,28 @@ void main() {
     test('trip_completed gets a flag icon', () {
       expect(
         withEvent(NotificationEvent.tripCompleted).icon,
-        Icons.flag_rounded,
+        AppIcons.flagFill,
       );
     });
 
     test('order_cancelled gets a cancel icon', () {
       expect(
         withEvent(NotificationEvent.orderCancelled).icon,
-        Icons.cancel_rounded,
+        AppIcons.xCircleFill,
       );
     });
 
     test('support_reply gets a support-agent icon', () {
       expect(
         withEvent(NotificationEvent.supportReply).icon,
-        Icons.support_agent_rounded,
+        AppIcons.support,
       );
     });
 
     test('unknown falls back to a generic bell icon', () {
       expect(
         withEvent(NotificationEvent.unknown).icon,
-        Icons.notifications_rounded,
+        AppIcons.bell,
       );
     });
   });

@@ -1,13 +1,14 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 /// Kuryer transporti (backend `courier-transport.ts`, migratsiya 059).
 /// `null` — taksi haydovchi (mashina).
 enum CourierTransport {
-  foot('foot', Icons.directions_walk_rounded),
-  bicycle('bicycle', Icons.pedal_bike_rounded),
-  moto('moto', Icons.two_wheeler_rounded),
-  car('car', Icons.directions_car_rounded);
+  foot('foot', AppIcons.walk),
+  bicycle('bicycle', AppIcons.bike),
+  moto('moto', AppIcons.moto),
+  car('car', AppIcons.car);
 
   const CourierTransport(this.apiValue, this.icon);
 

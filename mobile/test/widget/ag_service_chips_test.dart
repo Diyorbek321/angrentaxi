@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/shared/widgets/ag_service_chips.dart';
 import 'package:flutter/material.dart';
@@ -20,22 +21,22 @@ void main() {
     AgServiceChipItem(
       id: 'taxi',
       label: 'Taksi',
-      icon: Icons.local_taxi_rounded,
+      icon: AppIcons.taxi,
     ),
     AgServiceChipItem(
       id: 'cargo',
       label: 'Yuk',
-      icon: Icons.local_shipping_rounded,
+      icon: AppIcons.truck,
     ),
     AgServiceChipItem(
       id: 'food',
       label: 'Ovqat',
-      icon: Icons.restaurant_rounded,
+      icon: AppIcons.food,
     ),
     AgServiceChipItem(
       id: 'market',
       label: 'Market',
-      icon: Icons.storefront_rounded,
+      icon: AppIcons.market,
     ),
   ];
 

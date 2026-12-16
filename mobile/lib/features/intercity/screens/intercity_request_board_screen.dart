@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/socket/socket_service.dart';
 import 'package:angren_taxi/features/intercity/data/intercity_repository.dart';
@@ -165,7 +166,7 @@ class _IntercityRequestBoardScreenState extends State<IntercityRequestBoardScree
           children: [
             const SizedBox(height: kSpace8),
             AppEmptyState(
-              icon: Icons.campaign_outlined,
+              icon: AppIcons.megaphone,
               title: l10n.icReqBoardEmpty,
               message: l10n.icReqBoardEmptyHint,
             ),
@@ -229,9 +230,9 @@ class _BoardTile extends StatelessWidget {
             style: const TextStyle(fontSize: kFontLabel, fontWeight: FontWeight.w600, color: kInk),
           ),
           const SizedBox(height: kSpace2),
-          _Place(icon: Icons.trip_origin_rounded, text: request.pickup.address),
+          _Place(icon: AppIcons.originDot, text: request.pickup.address),
           const SizedBox(height: kSpace1),
-          _Place(icon: Icons.flag_rounded, text: request.dropoff.address),
+          _Place(icon: AppIcons.flagFill, text: request.dropoff.address),
           const SizedBox(height: kSpace3),
           Row(
             children: [

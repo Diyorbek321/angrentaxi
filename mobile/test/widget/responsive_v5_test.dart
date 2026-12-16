@@ -9,6 +9,7 @@
 //     va yopishqoq chiplar (chip bosilsa bo'limga aylanadi);
 //   • "qora chaqnash" regressiyasi — sahifa o'tishining HECH BIR kadrida
 //     ikkala sahifa birdaniga shaffof bo'lmaydi.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_motion.dart';
 import 'package:angren_taxi/core/location/location_service.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
@@ -229,7 +230,7 @@ void main() {
           ..setActiveContext('food', 'rest-1')
           ..addToCart(const CartItem(
             id: 'd1', name: 'Osh juda uzun nom bilan ikki qatorga', price: 25600, qty: 2,
-            icon: Icons.restaurant, color: Colors.orange,
+            icon: AppIcons.food, color: Colors.orange,
           ));
         // Layout xatosi (toshish) bo'lsa flutter_test testni o'zi yiqitadi
         // va qaysi vidjet toshganini to'liq ko'rsatadi.

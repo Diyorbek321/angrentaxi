@@ -528,7 +528,7 @@ class _HeaderRow extends StatelessWidget {
                     ),
                   ),
                   const ExcludeSemantics(
-                    child: Icon(Icons.expand_more_rounded,
+                    child: Icon(AppIcons.chevronDown,
                         color: agOnCta, size: 16),
                   ),
                 ],
@@ -708,7 +708,7 @@ class _TaxiBlock extends StatelessWidget {
                   ),
                   const SizedBox(width: kSpace2),
                   const ExcludeSemantics(
-                    child: Icon(Icons.arrow_forward_rounded,
+                    child: Icon(AppIcons.arrowRight,
                         color: agGreenText, size: 20),
                   ),
                 ],
@@ -925,7 +925,7 @@ class _ActiveOrderCard extends StatelessWidget {
             const SizedBox(width: kSpace2),
             // `kInkSubtle` — faqat ikonka, yozuvda emas.
             const ExcludeSemantics(
-              child: Icon(Icons.chevron_right_rounded,
+              child: Icon(AppIcons.chevronRight,
                   color: kInkSubtle, size: 22),
             ),
           ],

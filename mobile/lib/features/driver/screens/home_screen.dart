@@ -1,5 +1,6 @@
 import 'package:angren_taxi/core/config/app_config.dart';
 import 'package:angren_taxi/core/config/app_haptics.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_platform.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
@@ -490,7 +491,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
             Consumer<AuthProvider>(
               builder: (context, auth, _) => _driverFab(
                 AgMapFab(
-                  icon: Icons.menu,
+                  icon: AppIcons.menu,
                   semanticsLabel: context.l10n.drvMenu,
                   badge: needsAttention,
                   onTap: () => _showMenu(context, auth, driverProvider),
@@ -515,7 +516,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
             ),
             _driverFab(
               AgMapFab(
-                icon: Icons.my_location,
+                icon: AppIcons.locate,
                 semanticsLabel: context.l10n.drvFindMyLocation,
                 large: true,
                 onTap: _initLocation,
@@ -624,7 +625,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
             child: DriverVerificationNotice(
               key: const ValueKey('driver_legal_blocked'),
               tone: AppStatusTone.danger,
-              icon: Icons.gavel_rounded,
+              icon: AppIcons.gavel,
               title: context.l10n.lglBlockedBannerTitle,
               message: context.l10n.lglBlockedBannerBody(
                 legal!.eligibility.reasons.length,
@@ -639,7 +640,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
             child: DriverVerificationNotice(
               key: const ValueKey('driver_verification_blocked'),
               tone: AppStatusTone.danger,
-              icon: Icons.block_rounded,
+              icon: AppIcons.ban,
               title: context.l10n.drvGoOnlineBlocked,
               message: verification.blockedReason ??
                   context.l10n.drvVerificationIncompleteShort,
@@ -654,7 +655,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
             child: DriverVerificationNotice(
               key: const ValueKey('driver_verification_due_soon'),
               tone: AppStatusTone.warning,
-              icon: Icons.schedule_rounded,
+              icon: AppIcons.clock,
               title: context.l10n.drvDeadlineApproaching,
               // Ogohlantirish — ishni TO'XTATMAYDI.
               message: context.l10n.drvDocsExpiringSoonShort,
@@ -899,7 +900,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
                     ),
                   ),
                   child: Icon(
-                    Icons.local_fire_department_rounded,
+                    AppIcons.flame,
                     size: 22,
                     color: kWarningDeep,
                   ),
@@ -931,7 +932,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
                 ),
               ),
               // `kInkSubtle` FAQAT ikonka uchun — yozuvda ishlatilmaydi.
-              const Icon(Icons.chevron_right_rounded, color: kInkSubtle),
+              const Icon(AppIcons.chevronRight, color: kInkSubtle),
             ],
           ),
         ),
@@ -999,13 +1000,13 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
               ),
               const SizedBox(height: kSpace3),
               _buildOrderRouteRow(
-                Icons.radio_button_checked,
+                AppIcons.radioOn,
                 kPrimary,
                 order.pickup.address,
               ),
               const SizedBox(height: kSpace1 + 2),
               _buildOrderRouteRow(
-                Icons.location_on,
+                AppIcons.pin,
                 kError,
                 order.dropoffLabel,
               ),
@@ -1114,14 +1115,14 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
               ListTile(
                 leading: const CircleAvatar(
                   backgroundColor: kSurface2,
-                  child: Icon(Icons.person, color: kInk),
+                  child: Icon(AppIcons.userFill, color: kInk),
                 ),
                 title: Text(auth.currentUser?.displayName ?? context.l10n.drvDriver),
                 subtitle: Text(auth.currentUser?.phone ?? ''),
               ),
               const Divider(),
               _buildMenuTile(
-                icon: Icons.account_balance_wallet_outlined,
+                icon: AppIcons.wallet,
                 title: context.l10n.drvEarnings,
                 onTap: () {
                   Navigator.of(ctx).pop();
@@ -1129,7 +1130,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
                 },
               ),
               _buildMenuTile(
-                icon: Icons.person_outline,
+                icon: AppIcons.user,
                 title: context.l10n.drvProfileTitle,
                 onTap: () {
                   Navigator.of(ctx).pop();
@@ -1139,7 +1140,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
               // Tekshiruv menyudan HAR DOIM ochiladi — bloklangan holatdagi
               // banner yo'qolganda ham haydovchi hujjatlarini ko'ra olsin.
               _buildMenuTile(
-                icon: Icons.verified_outlined,
+                icon: AppIcons.badgeCheck,
                 title: context.l10n.drvVerificationTitle,
                 subtitle: driverProvider.verification.actionNeededCount > 0
                     ? Text(
@@ -1162,7 +1163,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
               // olishini shu yerdan boshqaradi.
               _buildMenuTile(
                 key: const ValueKey('driver_menu_services'),
-                icon: Icons.category_outlined,
+                icon: AppIcons.grid,
                 title: context.l10n.drvServicesTitle,
                 subtitle: Text(
                   context.l10n.drvServicesHeading,
@@ -1176,7 +1177,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
               // Huquqiy profil (soliq maqomi, JShShIR, litsenziya).
               _buildMenuTile(
                 key: const ValueKey('driver_menu_legal'),
-                icon: Icons.gavel_rounded,
+                icon: AppIcons.gavel,
                 title: context.l10n.lglTitle,
                 subtitle: Text(
                   context.l10n.lglMenuSubtitle,
@@ -1190,7 +1191,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
               ),
               _buildMenuTile(
                 key: const ValueKey('driver_menu_topup'),
-                icon: Icons.add_card_rounded,
+                icon: AppIcons.cardPlus,
                 title: context.l10n.wltTopUpTitle,
                 onTap: () {
                   Navigator.of(ctx).pop();
@@ -1203,7 +1204,7 @@ class _DriverHomeScreenState extends State<DriverHomeScreen> {
               // tebranganda seansni yopib yuborardi.
               const SizedBox(height: kSpace3),
               _buildMenuTile(
-                icon: Icons.logout,
+                icon: AppIcons.logout,
                 title: context.l10n.drvLogout,
                 // Xavf MATNI `kErrorDeep` (6.47:1); `kError` faqat
                 // chegara va to'ldirish uchun.

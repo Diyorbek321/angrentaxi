@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/core/socket/socket_service.dart';
 import 'package:angren_taxi/features/intercity/data/intercity_repository.dart';
@@ -211,7 +212,7 @@ class _IntercityBookingDetailScreenState
         if (phone != null)
           AppButton(
             label: l10n.icCallDriver,
-            icon: const Icon(Icons.call_rounded, size: 20),
+            icon: const Icon(AppIcons.phone, size: 20),
             onPressed: () => _call(phone),
           )
         else if (!_booking.isFinished)

@@ -13,6 +13,7 @@
 // `flutter test` (no network, no platform channel), so this mirrors
 // test/widget/sos_button_test.dart's bounded pump() loops instead of
 // pumpAndSettle() plus tester.takeException() to drain that noise.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
 import 'package:angren_taxi/core/socket/socket_service.dart';
@@ -134,7 +135,7 @@ void main() {
       expect(find.text('2'), findsOneWidget);
 
       // Remove it via the trailing close icon.
-      await tester.tap(find.byIcon(Icons.close_rounded));
+      await tester.tap(find.byIcon(AppIcons.close));
       await pumpBounded(tester);
 
       expect(orderProvider.pendingWaypoints, isEmpty);

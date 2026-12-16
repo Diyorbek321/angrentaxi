@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/models/wallet_topup.dart';
@@ -28,7 +29,7 @@ class WalletBalanceTile extends StatelessWidget {
       child: Row(
         children: [
           const ExcludeSemantics(
-            child: Icon(Icons.account_balance_wallet_rounded,
+            child: Icon(AppIcons.wallet,
                 color: kMintSoft, size: 28),
           ),
           const SizedBox(width: kSpace3),
@@ -148,7 +149,7 @@ class TopupProviderPicker extends StatelessWidget {
                       if (p == selected)
                         const Padding(
                           padding: EdgeInsets.only(right: kSpace2),
-                          child: Icon(Icons.check_circle_rounded,
+                          child: Icon(AppIcons.checkCircleFill,
                               color: kPrimary, size: 20),
                         ),
                       Text(
@@ -201,13 +202,13 @@ class TopupStatusPanel extends StatelessWidget {
     final (statusTone, icon) = switch (tone) {
       TopupPanelTone.waiting => (
           AppStatusTone.info,
-          Icons.hourglass_top_rounded
+          AppIcons.hourglass
         ),
       TopupPanelTone.success => (
           AppStatusTone.success,
-          Icons.check_circle_rounded
+          AppIcons.checkCircleFill
         ),
-      TopupPanelTone.failed => (AppStatusTone.danger, Icons.error_rounded),
+      TopupPanelTone.failed => (AppStatusTone.danger, AppIcons.alertCircleFill),
     };
     return AgSurfaceCard(
       padding: const EdgeInsets.all(kSpace5),
@@ -307,7 +308,7 @@ class OperatorTopupCard extends StatelessWidget {
           Row(
             children: [
               const ExcludeSemantics(
-                child: Icon(Icons.support_agent_rounded,
+                child: Icon(AppIcons.support,
                     color: kPrimary, size: 28),
               ),
               const SizedBox(width: kSpace3),
@@ -338,7 +339,7 @@ class OperatorTopupCard extends StatelessWidget {
               key: const ValueKey('topup_call_operator'),
               label: l10n.wltCallOperator(Formatters.formatPhone(number)),
               height: kControlHeightDriver,
-              icon: const Icon(Icons.call_rounded, color: kOnPrimary),
+              icon: const Icon(AppIcons.phone, color: kOnPrimary),
               onPressed: () => _call(context, number),
             )
           else
@@ -403,7 +404,7 @@ class TopupHistorySection extends StatelessWidget {
           AgSurfaceCard(
             padding: EdgeInsets.zero,
             child: AppEmptyState(
-              icon: Icons.receipt_long_outlined,
+              icon: AppIcons.receipt,
               title: l10n.wltHistoryEmpty,
               compact: true,
             ),

@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/utils/formatters.dart';
@@ -40,7 +41,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
             padding: EdgeInsets.fromLTRB(kSpace4, MediaQuery.of(context).padding.top + kSpace3, kSpace4, kSpace2),
             child: Row(
               children: [
-                AgIconButton(icon: Icons.arrow_back_rounded, onTap: () => Navigator.of(context).pop(), semanticsLabel: context.l10n.saBack),
+                AgIconButton(icon: AppIcons.arrowLeft, onTap: () => Navigator.of(context).pop(), semanticsLabel: context.l10n.saBack),
                 const SizedBox(width: kSpace3),
                 Text(context.l10n.saTopUpTitle,
                     style: const TextStyle(fontSize: kFontH2, fontWeight: FontWeight.w800, color: agText)),
@@ -110,7 +111,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                                     children: [
                                       if (active) ...[
                                         const ExcludeSemantics(
-                                          child: Icon(Icons.check_rounded,
+                                          child: Icon(AppIcons.check,
                                               size: 15, color: agOnPrimary),
                                         ),
                                         const SizedBox(width: kSpace1),
@@ -157,7 +158,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                       Row(
                         children: [
                           const ExcludeSemantics(
-                            child: Icon(Icons.info_outline_rounded,
+                            child: Icon(AppIcons.info,
                                 size: 22, color: agSubtle),
                           ),
                           const SizedBox(width: kSpace3),

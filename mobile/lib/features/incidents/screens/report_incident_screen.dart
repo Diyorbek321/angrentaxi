@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
@@ -81,12 +82,12 @@ class _ReportIncidentScreenState extends State<ReportIncidentScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.photo_camera_outlined),
+              leading: const Icon(AppIcons.camera),
               title: Text(context.l10n.drvCamera),
               onTap: () => Navigator.of(sheet).pop(ImageSource.camera),
             ),
             ListTile(
-              leading: const Icon(Icons.photo_library_outlined),
+              leading: const Icon(AppIcons.images),
               title: Text(context.l10n.drvGallery),
               onTap: () => Navigator.of(sheet).pop(ImageSource.gallery),
             ),
@@ -232,7 +233,7 @@ class _ReportIncidentScreenState extends State<ReportIncidentScreen> {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(kRadiusSm),
                   child: Image.file(File(_photos[i]), width: 72, height: 72, fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => const SizedBox(width: 72, height: 72, child: Icon(Icons.image))),
+                      errorBuilder: (_, __, ___) => const SizedBox(width: 72, height: 72, child: Icon(AppIcons.image))),
                 ),
                 Positioned(
                   right: 0,
@@ -240,7 +241,7 @@ class _ReportIncidentScreenState extends State<ReportIncidentScreen> {
                   child: IconButton(
                     tooltip: l10n.incRemovePhoto,
                     visualDensity: VisualDensity.compact,
-                    icon: const Icon(Icons.close_rounded, size: 18),
+                    icon: const Icon(AppIcons.close, size: 18),
                     onPressed: _sending ? null : () => setState(() => _photos.removeAt(i)),
                   ),
                 ),
@@ -249,7 +250,7 @@ class _ReportIncidentScreenState extends State<ReportIncidentScreen> {
           if (_photos.length < _maxPhotos)
             OutlinedButton.icon(
               onPressed: _sending ? null : _addPhoto,
-              icon: const Icon(Icons.add_a_photo_outlined, size: 18),
+              icon: const Icon(AppIcons.imagePlus, size: 18),
               label: Text(l10n.incAddPhoto),
             ),
         ],

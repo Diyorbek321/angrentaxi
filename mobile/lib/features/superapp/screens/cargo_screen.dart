@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/passenger/order_provider.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -59,9 +60,9 @@ class _CargoScreenState extends State<CargoScreen> {
   // $2 is the wire value sent as `cargoDetails.vehicle` — never localize it.
   // What the user sees comes from [_typeLabels].
   static const _types = [
-    (Icons.sports_motorsports_rounded, 'Kuryer'),
-    (Icons.airport_shuttle_rounded, 'Yengil'),
-    (Icons.local_shipping_rounded, 'Yuk'),
+    (AppIcons.moto, 'Kuryer'),
+    (AppIcons.van, 'Yengil'),
+    (AppIcons.truck, 'Yuk'),
   ];
 
   /// Display title and capacity caption for `_types[i]`.
@@ -149,7 +150,7 @@ class _CargoScreenState extends State<CargoScreen> {
                   keyboardType: TextInputType.number,
                   textInputAction: TextInputAction.next,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  prefixIcon: const Icon(Icons.scale_rounded),
+                  prefixIcon: const Icon(AppIcons.weight),
                   validator: (v) =>
                       parseOptionalInt(v ?? '', min: 1, max: kCargoMaxWeightKg) == kCargoInvalidInput
                           ? context.l10n.saCargoWeightRange
@@ -164,7 +165,7 @@ class _CargoScreenState extends State<CargoScreen> {
                   keyboardType: TextInputType.number,
                   textInputAction: TextInputAction.done,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  prefixIcon: const Icon(Icons.groups_rounded),
+                  prefixIcon: const Icon(AppIcons.users),
                   validator: (v) =>
                       parseOptionalInt(v ?? '', min: 0, max: kCargoMaxLoaders) == kCargoInvalidInput
                           ? context.l10n.saCargoLoadersRange
@@ -181,7 +182,7 @@ class _CargoScreenState extends State<CargoScreen> {
                   child: Row(
                     children: [
                       const ExcludeSemantics(
-                        child: Icon(Icons.info_outline_rounded,
+                        child: Icon(AppIcons.info,
                             size: 22, color: agSubtle),
                       ),
                       const SizedBox(width: kSpace3),

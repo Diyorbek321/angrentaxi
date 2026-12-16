@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/state/superapp_provider.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -24,10 +25,10 @@ class DeliveryInfoStrip extends StatelessWidget {
       runSpacing: kSpace1,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        _item(Icons.delivery_dining_rounded, Formatters.formatSom(superapp.baseDeliveryFee)),
-        if (eta != null) _item(Icons.schedule_rounded, l10n.saDeliveryEta(eta.min, eta.max)),
+        _item(AppIcons.scooter, Formatters.formatSom(superapp.baseDeliveryFee)),
+        if (eta != null) _item(AppIcons.clock, l10n.saDeliveryEta(eta.min, eta.max)),
         if (freeFrom != null)
-          _item(Icons.local_offer_rounded, l10n.saFreeDeliveryFrom(Formatters.formatSom(freeFrom)),
+          _item(AppIcons.tag, l10n.saFreeDeliveryFrom(Formatters.formatSom(freeFrom)),
               color: agGreenText),
       ],
     );
@@ -70,7 +71,7 @@ class FreeDeliveryProgress extends StatelessWidget {
           Row(
             children: [
               Icon(
-                reached ? Icons.check_circle_rounded : Icons.delivery_dining_rounded,
+                reached ? AppIcons.checkCircleFill : AppIcons.scooter,
                 size: 20,
                 color: agGreenText,
               ),

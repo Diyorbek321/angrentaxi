@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/utils/formatters.dart';
@@ -48,7 +49,7 @@ class IntercityBonusStepper extends StatelessWidget {
           key: const ValueKey('ic_bonus_minus'),
           tooltip: l10n.icReqBonusDecrease,
           onPressed: value - step >= min ? () => onChanged(value - step) : null,
-          icon: const Icon(Icons.remove_circle_outline_rounded),
+          icon: const Icon(AppIcons.minusCircle),
         ),
         ConstrainedBox(
           constraints: const BoxConstraints(minWidth: 72),
@@ -67,7 +68,7 @@ class IntercityBonusStepper extends StatelessWidget {
           key: const ValueKey('ic_bonus_plus'),
           tooltip: l10n.icReqBonusIncrease,
           onPressed: value + step <= max ? () => onChanged(value + step) : null,
-          icon: const Icon(Icons.add_circle_outline_rounded),
+          icon: const Icon(AppIcons.plusCircle),
         ),
       ],
     );

@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/driver/wallet/driver_wallet_events_host.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -22,7 +23,7 @@ Future<void> showVendorWalletInsufficientDialog(
         // Kichik ekran + katta shriftda kontent ekranga sig'maydi.
         scrollable: true,
         icon: const Icon(
-          Icons.account_balance_wallet_outlined,
+          AppIcons.wallet,
           color: kWarningDeep,
           size: 36,
         ),
@@ -80,7 +81,7 @@ Future<void> showVendorWalletInsufficientDialog(
               Navigator.of(dialogContext).pop();
               Navigator.of(context).pushNamed(kDriverTopupRoute);
             },
-            icon: const Icon(Icons.add_card_rounded),
+            icon: const Icon(AppIcons.cardPlus),
             label: Text(l10n.wltTopUpTitle),
           ),
         ],

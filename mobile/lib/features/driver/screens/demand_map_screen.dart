@@ -1,6 +1,7 @@
 import 'dart:io' show Platform;
 
 import 'package:angren_taxi/core/config/app_config.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/driver/demand_provider.dart';
@@ -334,7 +335,7 @@ class _DemandMapScreenState extends State<DemandMapScreen>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             AgMapFab(
-              icon: Icons.arrow_back_rounded,
+              icon: AppIcons.arrowLeft,
               semanticsLabel: context.l10n.drvBack,
               onTap: () => Navigator.of(context).pop(),
             ),
@@ -348,7 +349,7 @@ class _DemandMapScreenState extends State<DemandMapScreen>
               mainAxisSize: MainAxisSize.min,
               children: [
                 AgMapFab(
-                  icon: Icons.refresh_rounded,
+                  icon: AppIcons.refresh,
                   semanticsLabel: context.l10n.drvRefreshDemand,
                   // Tugma yuklanayotganda ham FAOL qoladi: takroriy so'rov
                   // provayderda baribir o'tkazib yuboriladi, holat esa
@@ -359,7 +360,7 @@ class _DemandMapScreenState extends State<DemandMapScreen>
                 ),
                 const SizedBox(height: kSpace2),
                 AgMapFab(
-                  icon: Icons.center_focus_strong_rounded,
+                  icon: AppIcons.scan,
                   semanticsLabel: context.l10n.drvFitZones,
                   // Kamera o'zi faqat ochilishda moslanadi; xaritani
                   // surib yuborgan haydovchi shu tugma bilan qaytadi.
@@ -493,7 +494,7 @@ class _DemandMapScreenState extends State<DemandMapScreen>
             padding: EdgeInsets.zero,
             child: AppEmptyState(
               compact: true,
-              icon: Icons.explore_outlined,
+              icon: AppIcons.compass,
               title: context.l10n.drvDemandEvenTitle,
               message: context.l10n.drvDemandEvenMessage,
             ),
@@ -584,7 +585,7 @@ class _DemandMapScreenState extends State<DemandMapScreen>
             label: context.l10n.drvGoToNearestZone,
             // Haydovchi nishoni — `kControlHeight` (54) yo'lovchi uchun.
             height: kControlHeightDriver,
-            icon: const Icon(Icons.navigation_rounded, size: 20),
+            icon: const Icon(AppIcons.navigation, size: 20),
             semanticsLabel: context.l10n.drvGoToNearestZoneSem(
               _levelTitle(target.level),
               Formatters.formatDistance(target.meters),
@@ -732,14 +733,14 @@ class _DemandLevelRow extends StatelessWidget {
       DemandLevel.high => (
           kError,
           kErrorDeep,
-          Icons.local_fire_department_rounded,
+          AppIcons.flame,
         ),
       DemandLevel.elevated => (
           kWarning,
           kWarningDeep,
-          Icons.trending_up_rounded,
+          AppIcons.trendingUp,
         ),
-      DemandLevel.normal => (kInkSubtle, kInkMuted, Icons.remove_rounded),
+      DemandLevel.normal => (kInkSubtle, kInkMuted, AppIcons.minus),
     };
 
     final title = _levelTitle(level);

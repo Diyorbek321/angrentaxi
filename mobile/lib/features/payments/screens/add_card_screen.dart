@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/network/api_error.dart';
 import 'package:angren_taxi/core/payments/saved_cards_service.dart';
 import 'package:angren_taxi/features/payments/state/saved_cards_provider.dart';
@@ -226,7 +227,7 @@ class _AddCardScreenState extends State<AddCardScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const ExcludeSemantics(
-                        child: Icon(Icons.lock_rounded,
+                        child: Icon(AppIcons.lock,
                             size: 18, color: agSubtle)),
                     const SizedBox(width: kSpace2),
                     Expanded(

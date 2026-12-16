@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/shared/models/address_details.dart';
 import 'package:equatable/equatable.dart';
@@ -57,14 +58,14 @@ extension FavoriteAddressPresentation on FavoriteAddress {
   IconData get icon {
     final lower = label.toLowerCase();
     if (lower.contains('uy') || lower.contains('home')) {
-      return Icons.home_rounded;
+      return AppIcons.homeFill;
     }
     if (lower.contains('ish') ||
         lower.contains('ofis') ||
         lower.contains('work')) {
-      return Icons.work_rounded;
+      return AppIcons.briefcase;
     }
-    return Icons.location_on_rounded;
+    return AppIcons.pin;
   }
 
   Color get color {

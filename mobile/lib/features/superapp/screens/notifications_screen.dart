@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/notifications/notifications_provider.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -88,7 +89,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
                 if (provider.notifications.isEmpty) {
                   return AppEmptyState(
-                    icon: Icons.notifications_none_rounded,
+                    icon: AppIcons.bellOutline,
                     title: context.l10n.saNotificationsEmpty,
                   );
                 }

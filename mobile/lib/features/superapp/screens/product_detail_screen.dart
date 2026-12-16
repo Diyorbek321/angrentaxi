@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/screens/cart_screen.dart';
 import 'package:angren_taxi/features/superapp/state/superapp_provider.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
@@ -67,7 +68,7 @@ class ProductDetailScreen extends StatelessWidget {
                       top: topPad + kSpace2,
                       left: kSpace4,
                       child: AgIconButton(
-                        icon: Icons.arrow_back_rounded,
+                        icon: AppIcons.arrowLeft,
                         onTap: () => Navigator.of(context).pop(),
                         semanticsLabel: context.l10n.saBack,
                         background: agSurface,
@@ -162,7 +163,7 @@ class ProductDetailScreen extends StatelessWidget {
                 ],
                 AgPrimaryButton(
                   label: context.l10n.saAddToCartWithPrice(Formatters.formatSom(_price)),
-                  icon: Icons.add_shopping_cart_rounded,
+                  icon: AppIcons.cart,
                   onPressed: _isAvailable ? () => _add(context) : null,
                 ),
               ],

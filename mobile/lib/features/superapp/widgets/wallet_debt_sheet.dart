@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/network/api_error.dart';
 import 'package:angren_taxi/features/payments/screens/payment_webview_screen.dart';
 import 'package:angren_taxi/features/superapp/models/wallet_debt.dart';
@@ -185,7 +186,7 @@ class _WalletDebtSheetState extends State<WalletDebtSheet> {
         if (debt.supportPhone.isNotEmpty)
           TextButton.icon(
             onPressed: () => _callSupport(debt.supportPhone),
-            icon: const Icon(Icons.call),
+            icon: const Icon(AppIcons.phone),
             label: Text(l10n.saDebtCallSupport(debt.supportPhone)),
           ),
       ],
@@ -246,7 +247,7 @@ class WalletDebtBanner extends StatelessWidget {
           padding: const EdgeInsets.all(kSpace4),
           child: Row(
             children: [
-              const ExcludeSemantics(child: Icon(Icons.warning_amber_rounded, color: kWarningDeep)),
+              const ExcludeSemantics(child: Icon(AppIcons.alert, color: kWarningDeep)),
               const SizedBox(width: kSpace3),
               Expanded(
                 child: Text(
@@ -254,7 +255,7 @@ class WalletDebtBanner extends StatelessWidget {
                   style: const TextStyle(fontSize: kFontBody, fontWeight: FontWeight.w700, color: agText),
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded, color: agSubtle),
+              const Icon(AppIcons.chevronRight, color: agSubtle),
             ],
           ),
         ),

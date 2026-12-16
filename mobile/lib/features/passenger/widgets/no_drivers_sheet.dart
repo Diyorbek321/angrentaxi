@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -46,7 +47,7 @@ class _NoDriversSheet extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const ExcludeSemantics(
-                child: Icon(Icons.search_off_rounded,
+                child: Icon(AppIcons.searchX,
                     size: 40, color: kWarningDeep),
               ),
               const SizedBox(height: kSpace3),
@@ -71,7 +72,7 @@ class _NoDriversSheet extends StatelessWidget {
                   key: const ValueKey('no-drivers-retry'),
                   onPressed: () =>
                       Navigator.of(context).pop(NoDriversChoice.retry),
-                  icon: const Icon(Icons.refresh_rounded),
+                  icon: const Icon(AppIcons.refresh),
                   label: Text(l10n.paxNoDriversRetry),
                 ),
                 const SizedBox(height: kSpace2),

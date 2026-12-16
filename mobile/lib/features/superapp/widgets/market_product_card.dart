@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
 import 'package:angren_taxi/features/superapp/widgets/deals.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -108,7 +109,7 @@ class MarketProductCard extends StatelessWidget {
                               color: p.isAvailable ? agPrimary : agSubtle,
                               borderRadius: BorderRadius.circular(kRadiusSm),
                             ),
-                            child: const Icon(Icons.add_rounded, color: agOnPrimary, size: 21),
+                            child: const Icon(AppIcons.plus, color: agOnPrimary, size: 21),
                           ),
                         ),
                       ),

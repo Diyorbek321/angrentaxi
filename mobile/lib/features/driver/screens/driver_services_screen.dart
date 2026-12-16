@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/driver/driver_provider.dart';
 import 'package:angren_taxi/features/driver/service_wording.dart';
@@ -213,7 +214,7 @@ class _DriverServicesScreenState extends State<DriverServicesScreen> {
           const SizedBox(height: kSpace10),
           AppEmptyState(
             key: const ValueKey('driver_services_empty'),
-            icon: Icons.category_outlined,
+            icon: AppIcons.grid,
             title: context.l10n.drvServicesEmptyTitle,
             message: context.l10n.drvServicesEmptyMessage,
           ),
@@ -340,7 +341,7 @@ class _ServiceOptionCard extends StatelessWidget {
     // Ikonka DEKORATIV: noma'lum tur uchun taksi ikonasini qo'yish yolg'on
     // bo'lardi, shuning uchun neytral zaxira ishlatiladi.
     final icon = DriverServiceWording.lookup(option.serviceType)?.icon ??
-        Icons.category_rounded;
+        AppIcons.grid;
 
     return Container(
       key: ValueKey('service_item_${option.serviceType}'),
@@ -468,7 +469,7 @@ class _BlockedNotice extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const ExcludeSemantics(
-                child: Icon(Icons.lock_outline_rounded,
+                child: Icon(AppIcons.lock,
                     color: kWarningDeep, size: 18),
               ),
               const SizedBox(width: kSpace2),
@@ -501,7 +502,7 @@ class _BlockedNotice extends StatelessWidget {
             label: context.l10n.drvOpenVerification,
             height: kControlHeightSm,
             onPressed: onOpenVerification,
-            icon: const Icon(Icons.verified_outlined, size: 18, color: kInk),
+            icon: const Icon(AppIcons.badgeCheck, size: 18, color: kInk),
           ),
         ],
       ),

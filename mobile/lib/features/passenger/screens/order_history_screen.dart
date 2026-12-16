@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/passenger/order_provider.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -53,7 +54,7 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
 
           if (provider.orderHistory.isEmpty) {
             return AppEmptyState(
-              icon: Icons.history,
+              icon: AppIcons.history,
               title: context.l10n.paxHistoryEmpty,
             );
           }
@@ -112,7 +113,7 @@ class _OrderHistoryCard extends StatelessWidget {
                 children: [
                   if (order.driver != null) ...[
                     const ExcludeSemantics(
-                      child: Icon(Icons.person_outline,
+                      child: Icon(AppIcons.user,
                           size: 16, color: kInkMuted),
                     ),
                     const SizedBox(width: kSpace1),
@@ -141,7 +142,7 @@ class _OrderHistoryCard extends StatelessWidget {
                 const SizedBox(height: kSpace3),
                 AppOutlinedButton(
                   label: context.l10n.paxRepeatRide,
-                  icon: const Icon(Icons.replay, size: 18),
+                  icon: const Icon(AppIcons.replay, size: 18),
                   onPressed: () => _repeatOrder(context),
                 ),
               ],
@@ -176,7 +177,7 @@ class _OrderHistoryCard extends StatelessWidget {
           children: [
             const ExcludeSemantics(
               child:
-                  Icon(Icons.radio_button_checked, color: kPrimary, size: 16),
+                  Icon(AppIcons.radioOn, color: kPrimary, size: 16),
             ),
             const SizedBox(width: kSpace2),
             Expanded(
@@ -193,7 +194,7 @@ class _OrderHistoryCard extends StatelessWidget {
         Row(
           children: [
             const ExcludeSemantics(
-              child: Icon(Icons.location_on, color: kError, size: 16),
+              child: Icon(AppIcons.pin, color: kError, size: 16),
             ),
             const SizedBox(width: kSpace2),
             Expanded(
@@ -284,7 +285,7 @@ class _OrderHistoryCard extends StatelessWidget {
                 const SizedBox(height: kSpace4),
                 AppOutlinedButton(
                   label: context.l10n.paxRepeatRide,
-                  icon: const Icon(Icons.replay, size: 18),
+                  icon: const Icon(AppIcons.replay, size: 18),
                   onPressed: () {
                     Navigator.of(ctx).pop();
                     _repeatOrder(context);

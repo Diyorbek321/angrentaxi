@@ -11,6 +11,7 @@
 // `ColoredBox` chizadi, shuning uchun bu testlarda native xarita ishga
 // tushmaydi. `LocationService` esa DI orqali soxta bilan almashtiriladi —
 // haqiqiy geolocator kanali `flutter test` da mavjud emas.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/location/location_service.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
@@ -354,7 +355,7 @@ void main() {
 
     await pumpHome(tester);
 
-    await tester.tap(find.byIcon(Icons.menu));
+    await tester.tap(find.byIcon(AppIcons.menu));
     await pumpUntilQuiet(tester);
 
     expect(

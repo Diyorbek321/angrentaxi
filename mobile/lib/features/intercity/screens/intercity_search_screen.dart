@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/features/intercity/data/intercity_repository.dart';
 import 'package:angren_taxi/features/intercity/intercity_messages.dart';
@@ -311,13 +312,13 @@ class _IntercitySearchScreenState extends State<IntercitySearchScreen> {
                 children: [
                   AgIconButton(
                     key: const ValueKey('ic_open_requests'),
-                    icon: Icons.campaign_outlined,
+                    icon: AppIcons.megaphone,
                     onTap: _openRequests,
                     semanticsLabel: l10n.icReqMineTitle,
                   ),
                   const SizedBox(width: kSpace2),
                   AgIconButton(
-                    icon: Icons.confirmation_number_outlined,
+                    icon: AppIcons.ticket,
                     onTap: _openBookings,
                     semanticsLabel: l10n.icMyBookings,
                   ),
@@ -337,7 +338,7 @@ class _IntercitySearchScreenState extends State<IntercitySearchScreen> {
     final l10n = context.l10n;
     if (_routesError != null) {
       return AppEmptyState(
-        icon: Icons.cloud_off_rounded,
+        icon: AppIcons.cloudOff,
         title: l10n.icLoadError,
         message: intercityErrorMessage(_routesError),
         actionLabel: l10n.icRetry,
@@ -349,7 +350,7 @@ class _IntercitySearchScreenState extends State<IntercitySearchScreen> {
       return const Center(child: CircularProgressIndicator());
     }
     if (routes.isEmpty) {
-      return AppEmptyState(icon: Icons.route_rounded, title: l10n.icNoRoutes);
+      return AppEmptyState(icon: AppIcons.route, title: l10n.icNoRoutes);
     }
 
     return RefreshIndicator(
@@ -368,7 +369,7 @@ class _IntercitySearchScreenState extends State<IntercitySearchScreen> {
             child: IconButton(
               tooltip: l10n.icSwap,
               onPressed: _canSwap ? _swap : null,
-              icon: const Icon(Icons.swap_vert_rounded),
+              icon: const Icon(AppIcons.swapVert),
             ),
           ),
           _PointPicker(
@@ -415,7 +416,7 @@ class _IntercitySearchScreenState extends State<IntercitySearchScreen> {
       return [
         AppEmptyState(
           compact: true,
-          icon: Icons.cloud_off_rounded,
+          icon: AppIcons.cloudOff,
           title: l10n.icLoadError,
           message: intercityErrorMessage(_tripsError),
           actionLabel: l10n.icRetry,
@@ -436,7 +437,7 @@ class _IntercitySearchScreenState extends State<IntercitySearchScreen> {
       return [
         AppEmptyState(
           compact: true,
-          icon: Icons.event_busy_rounded,
+          icon: AppIcons.calendarX,
           title: l10n.icNoTripsTitle,
           message: l10n.icReqNoTripsHint,
         ),
@@ -528,7 +529,7 @@ class _AddressFilter extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(kSpace4, kSpace3, kSpace2, kSpace3),
           child: Row(
             children: [
-              const Icon(Icons.place_rounded, color: agGreenText),
+              const Icon(AppIcons.pin, color: agGreenText),
               const SizedBox(width: kSpace3),
               Expanded(
                 child: Column(
@@ -556,10 +557,10 @@ class _AddressFilter extends StatelessWidget {
                 IconButton(
                   tooltip: clearLabel,
                   onPressed: onClear,
-                  icon: const Icon(Icons.close_rounded, color: agMuted),
+                  icon: const Icon(AppIcons.close, color: agMuted),
                 )
               else
-                const Icon(Icons.chevron_right_rounded, color: agMuted),
+                const Icon(AppIcons.chevronRight, color: agMuted),
             ],
           ),
         ),
@@ -589,7 +590,7 @@ class _RequestCta extends StatelessWidget {
           padding: const EdgeInsets.all(kSpace4),
           child: Row(
             children: [
-              const Icon(Icons.campaign_outlined, color: agGreenText),
+              const Icon(AppIcons.megaphone, color: agGreenText),
               const SizedBox(width: kSpace3),
               Expanded(
                 child: Column(
@@ -607,7 +608,7 @@ class _RequestCta extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right_rounded, color: agMuted),
+              const Icon(AppIcons.chevronRight, color: agMuted),
             ],
           ),
         ),

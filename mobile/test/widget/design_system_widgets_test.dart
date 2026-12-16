@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/shared/widgets/app_button.dart';
 import 'package:angren_taxi/shared/widgets/app_empty_state.dart';
@@ -117,7 +118,7 @@ void main() {
 
       expect(find.text('Yakunlandi'), findsOneWidget);
       // Uchinchi signal: shakl (ikonka) — rangni ko'rmaydiganlar uchun.
-      expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
+      expect(find.byIcon(AppIcons.checkCircleFill), findsOneWidget);
     });
 
     testWidgets('har bir tone farqli ikonkaga ega', (tester) async {
@@ -158,7 +159,7 @@ void main() {
         (tester) async {
       var tapped = false;
       await tester.pumpWidget(_host(AppEmptyState(
-        icon: Icons.receipt_long_rounded,
+        icon: AppIcons.receipt,
         title: 'Buyurtmalar yo\'q',
         message: 'Birinchi buyurtmangizni bering',
         actionLabel: 'Buyurtma berish',
@@ -174,7 +175,7 @@ void main() {
 
     testWidgets('harakat tugmasi 48dp dan past emas', (tester) async {
       await tester.pumpWidget(_host(AppEmptyState(
-        icon: Icons.search_off_rounded,
+        icon: AppIcons.searchX,
         title: 'Topilmadi',
         actionLabel: 'Qayta izlash',
         onAction: () {},

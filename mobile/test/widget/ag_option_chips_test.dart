@@ -7,6 +7,7 @@
 //   - vizual quti 34dp bo'lsa ham tegish maydoni 48dp dan kichik emas
 //   - `onTap` yorliqni emas, barqaror `id` ni qaytaradi
 //   - qator tor ekranda (320dp) toshib ketmaydi va skroll bilan yetiladi
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/shared/widgets/ag_option_chips.dart';
 import 'package:flutter/material.dart';
@@ -41,13 +42,13 @@ void main() {
     AgOptionChipItem(
       id: 'cash',
       label: 'Naqd',
-      icon: Icons.payments_rounded,
+      icon: AppIcons.cash,
       active: true,
     ),
     AgOptionChipItem(
       id: 'card',
       label: 'Karta',
-      icon: Icons.credit_card_rounded,
+      icon: AppIcons.card,
     ),
     AgOptionChipItem(id: 'promo', label: 'Promokod'),
   ];
@@ -118,7 +119,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(agOptionChipKey('cash')),
-          matching: find.byIcon(Icons.payments_rounded),
+          matching: find.byIcon(AppIcons.cash),
         ),
         findsOneWidget,
       );
@@ -260,12 +261,12 @@ void main() {
             AgOptionChipItem(
               id: 'cash',
               label: 'Naqd',
-              icon: Icons.payments_rounded,
+              icon: AppIcons.cash,
             ),
             AgOptionChipItem(
               id: 'card',
               label: 'Karta',
-              icon: Icons.credit_card_rounded,
+              icon: AppIcons.card,
             ),
             AgOptionChipItem(id: 'promo', label: 'Promokod'),
             AgOptionChipItem(id: 'note', label: 'Haydovchiga izoh'),

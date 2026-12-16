@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/shared/models/vendor_promotion.dart';
 import 'package:angren_taxi/shared/widgets/catalog_image.dart';
 import 'package:equatable/equatable.dart';
@@ -89,18 +90,18 @@ class MarketProduct extends Equatable {
 /// an IconData). Falls back to a generic shopping bag.
 IconData _iconForEmoji(String emoji) {
   const map = <String, IconData>{
-    '🌾': Icons.grass_rounded,
-    '🫗': Icons.water_drop_rounded,
-    '🧂': Icons.grain_rounded,
-    '🍵': Icons.emoji_food_beverage_rounded,
-    '💧': Icons.water_drop_rounded,
-    '🥔': Icons.local_florist_rounded,
-    '🥚': Icons.egg_rounded,
-    '🧼': Icons.soap_rounded,
-    '🥕': Icons.local_florist_rounded,
-    '🥤': Icons.local_drink_rounded,
-    '🧴': Icons.clean_hands_rounded,
-    '🍚': Icons.rice_bowl_rounded,
+    '🌾': AppIcons.sprout,
+    '🫗': AppIcons.droplet,
+    '🧂': AppIcons.wheat,
+    '🍵': AppIcons.coffee,
+    '💧': AppIcons.droplet,
+    '🥔': AppIcons.flower,
+    '🥚': AppIcons.egg,
+    '🧼': AppIcons.soap,
+    '🥕': AppIcons.flower,
+    '🥤': AppIcons.cupSoda,
+    '🧴': AppIcons.sparkles,
+    '🍚': AppIcons.soup,
   };
-  return map[emoji] ?? Icons.shopping_bag_rounded;
+  return map[emoji] ?? AppIcons.bagFill;
 }

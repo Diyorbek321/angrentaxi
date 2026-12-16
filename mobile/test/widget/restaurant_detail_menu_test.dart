@@ -1,5 +1,6 @@
 // Restoran menyusi dangasa (sliver) ro'yxatda: faqat ko'ringan taomlar
 // quriladi, aylantirganda qolganlari chiqadi; bo'sh menyu holati saqlanadi.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
 import 'package:angren_taxi/core/socket/socket_service.dart';
@@ -69,6 +70,6 @@ void main() {
 
     expect(find.text('Osh Markazi'), findsOneWidget);
     expect(find.text('Taom 0'), findsNothing);
-    expect(find.byIcon(Icons.restaurant_menu_rounded), findsOneWidget);
+    expect(find.byIcon(AppIcons.foodMenu), findsOneWidget);
   });
 }

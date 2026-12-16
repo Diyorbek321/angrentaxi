@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:flutter/material.dart';
@@ -62,12 +63,12 @@ extension AppStatusToneStyle on AppStatusTone {
 
   /// Rangni ko'rmaydigan foydalanuvchi uchun ZAXIRA signal.
   IconData get icon => switch (this) {
-        AppStatusTone.success => Icons.check_circle_rounded,
-        AppStatusTone.info => Icons.schedule_rounded,
-        AppStatusTone.warning => Icons.warning_amber_rounded,
-        AppStatusTone.danger => Icons.cancel_rounded,
-        AppStatusTone.neutral => Icons.remove_circle_outline_rounded,
-        AppStatusTone.brand => Icons.local_taxi_rounded,
+        AppStatusTone.success => AppIcons.checkCircleFill,
+        AppStatusTone.info => AppIcons.clock,
+        AppStatusTone.warning => AppIcons.alert,
+        AppStatusTone.danger => AppIcons.xCircleFill,
+        AppStatusTone.neutral => AppIcons.minusCircle,
+        AppStatusTone.brand => AppIcons.taxi,
       };
 }
 

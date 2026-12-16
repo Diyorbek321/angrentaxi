@@ -5,6 +5,7 @@
 // network call is made — and inject a fake `openPaymentCheckout` callback so
 // the test never has to construct a real `webview_flutter` platform view
 // (which isn't available under plain `flutter test`).
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/location/location_service.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/payments/payment_service.dart';
@@ -118,7 +119,7 @@ void main() {
       name: 'Non',
       price: 20000,
       qty: 1,
-      icon: Icons.shopping_bag,
+      icon: AppIcons.bagFill,
       color: Colors.blue,
     ));
 

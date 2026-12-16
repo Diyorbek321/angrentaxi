@@ -9,6 +9,7 @@
 //
 // Uchinchi test guruhi eng muhimi: NOMA'LUM tur ilovani yiqitmasligi kerak.
 import 'package:angren_taxi/core/config/app_haptics.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/location/location_service.dart';
 import 'package:angren_taxi/core/location/route_service.dart';
@@ -225,7 +226,7 @@ void main() {
       // Tur yorlig'i + ikonka: haydovchi NIMA qabul qilayotganini biladi.
       expect(find.byKey(const ValueKey('offer_service_type')), findsOneWidget);
       expect(find.text('Ovqat yetkazish'), findsWidgets);
-      expect(find.byIcon(Icons.restaurant_rounded), findsWidgets);
+      expect(find.byIcon(AppIcons.food), findsWidgets);
 
       // Olish nuqtasi — RESTORAN, "Olish joyi" emas.
       expect(find.text('Restoran'), findsOneWidget);
@@ -238,7 +239,7 @@ void main() {
       await pumpOfferScreen(tester, _orderJson(serviceType: 'market'));
 
       expect(find.text('Market yetkazish'), findsWidgets);
-      expect(find.byIcon(Icons.storefront_rounded), findsWidgets);
+      expect(find.byIcon(AppIcons.market), findsWidgets);
       expect(find.text("Do'kon"), findsOneWidget);
     });
 
@@ -246,7 +247,7 @@ void main() {
       await pumpOfferScreen(tester, _orderJson(serviceType: 'cargo'));
 
       expect(find.text('Yuk tashish'), findsWidgets);
-      expect(find.byIcon(Icons.local_shipping_rounded), findsWidgets);
+      expect(find.byIcon(AppIcons.truck), findsWidgets);
       expect(find.text('Yukni olish joyi'), findsOneWidget);
     });
 
@@ -255,7 +256,7 @@ void main() {
       await pumpOfferScreen(tester, _orderJson());
 
       expect(find.text('Taksi'), findsWidgets);
-      expect(find.byIcon(Icons.local_taxi), findsWidgets);
+      expect(find.byIcon(AppIcons.taxi), findsWidgets);
       expect(find.text('Olish joyi'), findsOneWidget);
       expect(find.text('Manzil'), findsOneWidget);
     });

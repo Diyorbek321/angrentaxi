@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/features/intercity/data/intercity_repository.dart';
 import 'package:angren_taxi/features/intercity/intercity_messages.dart';
@@ -418,7 +419,7 @@ class _IntercityBookingScreenState extends State<IntercityBookingScreen> {
         IconButton(
           tooltip: l10n.icSeatsDecrease,
           onPressed: _seats > 1 ? () => _changed(() => _stepperSeats--) : null,
-          icon: const Icon(Icons.remove_circle_outline_rounded),
+          icon: const Icon(AppIcons.minusCircle),
         ),
         Text(
           '$_seats',
@@ -429,7 +430,7 @@ class _IntercityBookingScreenState extends State<IntercityBookingScreen> {
           tooltip: l10n.icSeatsIncrease,
           onPressed:
               _seats < _maxSeats ? () => _changed(() => _stepperSeats++) : null,
-          icon: const Icon(Icons.add_circle_outline_rounded),
+          icon: const Icon(AppIcons.plusCircle),
         ),
       ],
     );
@@ -478,7 +479,7 @@ class _IntercityBookingScreenState extends State<IntercityBookingScreen> {
     final mode = _modeOf(pickup: pickup);
     final card = mode == _PlaceMode.atPoint
         ? IntercityPlaceCard(
-            icon: pickup ? Icons.trip_origin_rounded : Icons.flag_rounded,
+            icon: pickup ? AppIcons.originDot : AppIcons.flagFill,
             label: pickup ? l10n.icPickup : l10n.icDropoff,
             value: area.name,
             hint: l10n.icDropoffFixed(area.name),
@@ -536,7 +537,7 @@ class _IntercityBookingScreenState extends State<IntercityBookingScreen> {
               area.name, formatIntercityKm(extension.maxKm)),
     };
     return IntercityPlaceCard(
-      icon: pickup ? Icons.trip_origin_rounded : Icons.flag_rounded,
+      icon: pickup ? AppIcons.originDot : AppIcons.flagFill,
       label: pickup ? l10n.icPickup : l10n.icDropoff,
       value: value?.address ?? l10n.icChooseOnMap,
       hint: hint,
@@ -630,7 +631,7 @@ class _IntercityBookingScreenState extends State<IntercityBookingScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.alt_route_rounded, color: kErrorDeep, size: 20),
+          const Icon(AppIcons.signpost, color: kErrorDeep, size: 20),
           const SizedBox(width: kSpace2),
           Expanded(
             child: Text(

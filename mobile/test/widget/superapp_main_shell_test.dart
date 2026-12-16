@@ -74,7 +74,7 @@ CartItem _item(String id, {int qty = 1}) => CartItem(
       name: 'Mahsulot $id',
       price: 18000,
       qty: qty,
-      icon: Icons.fastfood_rounded,
+      icon: AppIcons.hamburger,
       color: kInk,
     );
 

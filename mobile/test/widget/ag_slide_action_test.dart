@@ -10,6 +10,7 @@
 //     ochiladi va semantik "tap" amalni bajaradi
 //   - o'lchamlar haydovchi shkalasida (yo'lak 64, tugmacha 52)
 import 'package:angren_taxi/core/config/app_haptics.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/shared/widgets/ag_slide_action.dart';
 import 'package:flutter/material.dart';
@@ -30,7 +31,7 @@ const double _kTravel = _kHostWidth - 6 * 2 - AgSlideAction.thumbSize;
 
 Finder _thumb() => find.descendant(
       of: find.byType(AgSlideAction),
-      matching: find.byIcon(Icons.chevron_right_rounded),
+      matching: find.byIcon(AppIcons.chevronRight),
     );
 
 /// Tugmachani [fraction] ulushiga suradi va barmoqni ko'taradi.

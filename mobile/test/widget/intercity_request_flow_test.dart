@@ -1,6 +1,7 @@
 // Yo'lovchi so'rovlari doskasi (10-qadam): yo'lovchi so'rov qoldiradi va
 // narxini oshiradi, haydovchi doskadan qabul qiladi. Soxta repozitoriy
 // backend `intercity-request-view.ts` bilan bir xil JSON shaklida.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/intercity/data/intercity_repository.dart';
 import 'package:angren_taxi/features/intercity/models/intercity_models.dart';
 import 'package:angren_taxi/features/intercity/models/intercity_request_models.dart';
@@ -232,7 +233,7 @@ void main() {
     }
 
     Future<void> choosePickup(WidgetTester tester) async {
-      await tester.tap(find.byIcon(Icons.trip_origin_rounded));
+      await tester.tap(find.byIcon(AppIcons.originDot));
       await tester.pumpAndSettle();
     }
 

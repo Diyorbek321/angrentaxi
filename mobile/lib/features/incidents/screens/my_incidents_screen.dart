@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
@@ -109,7 +110,7 @@ class _MyIncidentsScreenState extends State<MyIncidentsScreen> {
   Widget _mineTab(AppLocalizations l10n) {
     if (_mine.isEmpty) {
       return AppEmptyState(
-        icon: Icons.support_agent_rounded,
+        icon: AppIcons.support,
         title: l10n.incEmptyMine,
         message: l10n.incEmptyMineBody,
       );
@@ -129,7 +130,7 @@ class _MyIncidentsScreenState extends State<MyIncidentsScreen> {
     final suspension = _aboutMe.suspension;
     if (_aboutMe.items.isEmpty && suspension == null) {
       return AppEmptyState(
-        icon: Icons.verified_user_outlined,
+        icon: AppIcons.shieldCheck,
         title: l10n.incEmptyAboutMe,
         message: l10n.incEmptyAboutMeBody,
       );

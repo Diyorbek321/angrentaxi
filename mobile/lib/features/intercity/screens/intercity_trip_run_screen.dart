@@ -1,5 +1,6 @@
 import 'dart:io' show Platform;
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/location/location_service.dart';
@@ -291,7 +292,7 @@ class _IntercityTripRunScreenState extends State<IntercityTripRunScreen>
           const SizedBox(height: kSpace2),
           if (ordered.isEmpty)
             AppEmptyState(
-              icon: Icons.people_outline_rounded,
+              icon: AppIcons.users,
               title: l10n.icRunNoBookings,
             ),
           for (final booking in ordered)

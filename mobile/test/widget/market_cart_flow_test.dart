@@ -1,6 +1,7 @@
 // Savat bitta do'konga bog'langan: bosh sahifa lentasidan boshqa do'kon
 // mahsuloti qo'shilganda savat JIM tozalanmaydi va buyurtma noto'g'ri
 // do'konga ketmaydi.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
 import 'package:angren_taxi/core/socket/socket_service.dart';
@@ -82,7 +83,7 @@ void main() {
   }
 
   CartItem item(String id) => CartItem(
-        id: id, name: id, price: 1, qty: 1, icon: Icons.add, color: Colors.green);
+        id: id, name: id, price: 1, qty: 1, icon: AppIcons.plus, color: Colors.green);
 
   testWidgets("bo'sh savat — do'kon yuklanadi, savat shu do'konga bog'lanadi", (tester) async {
     when(() => api.get(ApiEndpoints.marketStore('s2'))).thenAnswer((_) async => _storeDetail('s2'));

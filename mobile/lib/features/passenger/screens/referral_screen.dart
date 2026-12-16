@@ -14,6 +14,7 @@
 // falls back to copying a pre-written invite message to the clipboard
 // instead of opening the OS share sheet — see the mobile engineer's report
 // for the tradeoff.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
@@ -180,7 +181,7 @@ class _ReferralScreenState extends State<ReferralScreen> {
               child: _StatTile(
                 label: context.l10n.paxReferralInvitedCount,
                 value: '${info.referredCount}',
-                icon: Icons.group_rounded,
+                icon: AppIcons.users,
                 color: kInfoDeep,
               ),
             ),
@@ -189,7 +190,7 @@ class _ReferralScreenState extends State<ReferralScreen> {
               child: _StatTile(
                 label: context.l10n.paxReferralTotalBonus,
                 value: Formatters.formatSom(info.totalBonusEarned),
-                icon: Icons.workspace_premium_rounded,
+                icon: AppIcons.award,
                 color: kWarningDeep,
               ),
             ),
@@ -263,7 +264,7 @@ class _CodeCard extends StatelessWidget {
             right: -14,
             top: -14,
             child: ExcludeSemantics(
-              child: Icon(Icons.group_add_rounded,
+              child: Icon(AppIcons.userPlus,
                   size: 110, color: kMintBright.withValues(alpha: 0.2)),
             ),
           ),
@@ -303,7 +304,7 @@ class _CodeCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: _CardActionButton(
-                      icon: Icons.copy_rounded,
+                      icon: AppIcons.copy,
                       label: context.l10n.paxReferralCopy,
                       onTap: onCopy,
                     ),
@@ -311,7 +312,7 @@ class _CodeCard extends StatelessWidget {
                   const SizedBox(width: kSpace3),
                   Expanded(
                     child: _CardActionButton(
-                      icon: Icons.share_rounded,
+                      icon: AppIcons.share,
                       label: context.l10n.paxReferralShare,
                       filled: true,
                       onTap: onShare,
@@ -473,7 +474,7 @@ class _ApplyCodeSection extends StatelessWidget {
         // kMintTint yuza ustidagi matn/ikona — kPrimary (5.38:1).
         child: Row(
           children: [
-            const Icon(Icons.check_circle_rounded, color: kPrimary, size: 22),
+            const Icon(AppIcons.checkCircleFill, color: kPrimary, size: 22),
             const SizedBox(width: kSpace3),
             Expanded(
               child: Text(

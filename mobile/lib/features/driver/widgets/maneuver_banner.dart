@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/shared/models/route_step.dart';
 import 'package:angren_taxi/shared/utils/formatters.dart';
@@ -93,8 +94,8 @@ class ManeuverBanner extends StatelessWidget {
   /// shu yerni ham eslatadi va ikona tanlanmay qolmaydi.
   static IconData iconFor(RouteStep step) {
     return switch (step.type) {
-      ManeuverType.depart => Icons.navigation,
-      ManeuverType.arrive => Icons.place,
+      ManeuverType.depart => AppIcons.navigation,
+      ManeuverType.arrive => AppIcons.pin,
       ManeuverType.merge => Icons.merge,
       ManeuverType.onRamp || ManeuverType.offRamp => _rampIcon(step.modifier),
       ManeuverType.fork => _forkIcon(step.modifier),

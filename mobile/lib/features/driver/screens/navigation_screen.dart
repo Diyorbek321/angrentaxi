@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:angren_taxi/core/config/app_config.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/config/map_style.dart';
@@ -468,7 +469,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
                   boxShadow: kShadowCard,
                 ),
                 child: IconButton(
-                  icon: const Icon(Icons.arrow_back, color: kInk),
+                  icon: const Icon(AppIcons.arrowLeft, color: kInk),
                   onPressed: () => Navigator.of(context).pop(),
                 ),
               ),
@@ -515,7 +516,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
         child: Row(
           children: [
             const ExcludeSemantics(
-              child: Icon(Icons.navigation, color: kPrimary, size: 20),
+              child: Icon(AppIcons.navigation, color: kPrimary, size: 20),
             ),
             const SizedBox(width: kSpace2),
             Expanded(
@@ -577,7 +578,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
             // Haydovchi ASOSIY amali — 64dp.
             height: kControlHeightDriver,
             // Oldin kSuccess (mint) + oq matn = 2.12:1 edi.
-            icon: const Icon(Icons.check, color: kOnPrimary),
+            icon: const Icon(AppIcons.check, color: kOnPrimary),
           ),
         ],
       ),
@@ -602,7 +603,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
-                      Icons.radio_button_checked,
+                      AppIcons.radioOn,
                       color: kPrimary,
                       size: 20,
                     ),
@@ -645,7 +646,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
               children: [
                 const ExcludeSemantics(
                   child: Icon(
-                    Icons.directions_car,
+                    AppIcons.car,
                     color: kInkMuted,
                     size: 18,
                   ),

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:angren_taxi/core/config/app_config.dart';
 import 'package:angren_taxi/core/config/app_haptics.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/location/location_service.dart';
@@ -558,7 +559,7 @@ class _OrderOfferScreenState extends State<OrderOfferScreen>
             ),
           ],
           _buildRouteRow(
-            Icons.radio_button_checked,
+            AppIcons.radioOn,
             kPrimary,
             wording.pickupTitle,
             offer.pickup.address,
@@ -571,7 +572,7 @@ class _OrderOfferScreenState extends State<OrderOfferScreen>
             ),
           ),
           _buildRouteRow(
-            Icons.location_on,
+            AppIcons.pin,
             kError,
             wording.dropoffTitle,
             offer.dropoffLabel,
@@ -631,7 +632,7 @@ class _OrderOfferScreenState extends State<OrderOfferScreen>
         if (_distanceToPickup != null)
           Expanded(
             child: _buildFigure(
-              Icons.near_me_rounded,
+              AppIcons.navigation,
               wording.distanceToPickupLabel,
               Formatters.formatDistance(_distanceToPickup!),
             ),
@@ -642,7 +643,7 @@ class _OrderOfferScreenState extends State<OrderOfferScreen>
         if (trip != null)
           Expanded(
             child: _buildFigure(
-              Icons.route_rounded,
+              AppIcons.route,
               context.l10n.drvTripLength,
               trip,
             ),

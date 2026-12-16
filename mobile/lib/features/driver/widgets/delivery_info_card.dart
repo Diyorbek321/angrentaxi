@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/safety/call_relay.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -84,7 +85,7 @@ class DeliveryInfoCard extends StatelessWidget {
           const SizedBox(height: kSpace3),
           Row(
             children: [
-              const Icon(Icons.storefront_outlined, color: kInkMuted, size: 22),
+              const Icon(AppIcons.market, color: kInkMuted, size: 22),
               const SizedBox(width: kSpace2),
               Expanded(
                 child: Column(
@@ -122,7 +123,7 @@ class DeliveryInfoCard extends StatelessWidget {
                     onPressed: () => _relaysCustomerCall
                         ? callViaRelay(context, orderId!)
                         : _dial(context, phone!),
-                    icon: const Icon(Icons.call, color: kPrimary),
+                    icon: const Icon(AppIcons.phone, color: kPrimary),
                   ),
                 ),
             ],
@@ -157,7 +158,7 @@ class _AddressDetailsLines extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Icon(Icons.apartment_rounded, color: kInkMuted, size: 22),
+        const Icon(AppIcons.building, color: kInkMuted, size: 22),
         const SizedBox(width: kSpace2),
         Expanded(
           child: Column(
@@ -197,7 +198,7 @@ class _PayVendorLine extends StatelessWidget {
         ),
         child: Row(
           children: [
-            const Icon(Icons.storefront_outlined, color: kWarningDeep),
+            const Icon(AppIcons.market, color: kWarningDeep),
             const SizedBox(width: kSpace2),
             Expanded(
               child: Column(
@@ -256,7 +257,7 @@ class _CashBanner extends StatelessWidget {
         child: Row(
           children: [
             Icon(
-              mustCollect ? Icons.payments_outlined : Icons.credit_card,
+              mustCollect ? AppIcons.cash : AppIcons.card,
               color: mustCollect ? kWarningDeep : kPrimary,
             ),
             const SizedBox(width: kSpace2),

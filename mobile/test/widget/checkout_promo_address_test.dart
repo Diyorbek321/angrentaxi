@@ -3,6 +3,7 @@
 //   • chegirma qatori va kamaygan "Jami";
 //   • 200 valid:false (PROMO_NOT_APPLICABLE) va HTTP 400 — ikkalasi ham aniq xato;
 //   • buyurtma tanasida promoCode + addressDetails; bo'sh bo'lsa YUBORILMAYDI.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/location/location_service.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
@@ -72,7 +73,7 @@ void main() {
     market = MarketProvider(apiClient: api, socketService: SocketService());
     superapp.setActiveContext('market', 'store-1');
     superapp.addToCart(const CartItem(
-      id: 'p1', name: 'Non', price: 20000, qty: 1, icon: Icons.shopping_bag, color: Colors.blue,
+      id: 'p1', name: 'Non', price: 20000, qty: 1, icon: AppIcons.bagFill, color: Colors.blue,
     ));
     when(() => api.get(ApiEndpoints.marketStores)).thenAnswer((_) async => _ok([_store]));
     when(() => api.get(ApiEndpoints.marketStore('store-1'))).thenAnswer(

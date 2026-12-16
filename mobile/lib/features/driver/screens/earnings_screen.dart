@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/driver/driver_provider.dart';
 import 'package:angren_taxi/features/driver/wallet/driver_wallet_events_host.dart';
@@ -222,7 +223,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
                         child: AgSurfaceCard(
                           padding: EdgeInsets.zero,
                           child: AppEmptyState(
-                            icon: Icons.request_quote_outlined,
+                            icon: AppIcons.receipt,
                             title: context.l10n.drvNoRequestsYet,
                             compact: true,
                           ),
@@ -254,7 +255,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
                         child: AgSurfaceCard(
                           padding: EdgeInsets.zero,
                           child: AppEmptyState(
-                            icon: Icons.history,
+                            icon: AppIcons.history,
                             title: context.l10n.drvNoOrderHistory,
                             compact: true,
                           ),
@@ -395,7 +396,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
                     borderRadius: BorderRadius.circular(kRadiusMd),
                   ),
                 ),
-                icon: const Icon(Icons.add_card_rounded),
+                icon: const Icon(AppIcons.cardPlus),
                 label: Text(
                   context.l10n.wltTopUpTitle,
                   style: const TextStyle(
@@ -426,7 +427,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
                   borderRadius: BorderRadius.circular(kRadiusMd),
                 ),
               ),
-              icon: const Icon(Icons.account_balance_wallet_outlined),
+              icon: const Icon(AppIcons.wallet),
               label: Text(
                 context.l10n.drvWithdraw,
                 style: const TextStyle(
@@ -565,7 +566,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
             Row(
               children: [
                 const ExcludeSemantics(
-                  child: Icon(Icons.emoji_events_outlined,
+                  child: Icon(AppIcons.trophy,
                       color: kPrimary, size: 20),
                 ),
                 const SizedBox(width: kSpace2),
@@ -937,8 +938,8 @@ class _WalletRow extends StatelessWidget {
               ExcludeSemantics(
                 child: Icon(
                   isDebt
-                      ? Icons.warning_amber_rounded
-                      : Icons.account_balance_wallet_outlined,
+                      ? AppIcons.alert
+                      : AppIcons.wallet,
                   size: 18,
                   color: isDebt
                       ? kErrorDeep
@@ -1120,8 +1121,8 @@ class _DriverOrderCard extends StatelessWidget {
                 ),
                 child: Icon(
                   order.status == OrderStatus.completed
-                      ? Icons.check_circle_outline
-                      : Icons.cancel_outlined,
+                      ? AppIcons.checkCircle
+                      : AppIcons.xCircle,
                   // Tint yuzada ikona kPrimary/kErrorDeep — mint 2.12:1.
                   color: order.status == OrderStatus.completed
                       ? kPrimary
@@ -1177,7 +1178,7 @@ class _DriverOrderCard extends StatelessWidget {
               IconButton(
                 key: ValueKey('history-incident-${order.id}'),
                 tooltip: context.l10n.incComplainAction,
-                icon: const Icon(Icons.flag_outlined, color: kInkMuted),
+                icon: const Icon(AppIcons.flag, color: kInkMuted),
                 onPressed: () => openIncidentReport(
                   context,
                   IncidentReportArgs(

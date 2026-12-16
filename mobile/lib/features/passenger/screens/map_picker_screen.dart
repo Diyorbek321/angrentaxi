@@ -1,4 +1,5 @@
 import 'package:angren_taxi/core/config/app_config.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_motion.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -129,7 +130,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(kSpace4),
                 child: _CircleButton(
-                  icon: Icons.arrow_back_rounded,
+                  icon: AppIcons.arrowLeft,
                   semanticsLabel: context.l10n.paxBack,
                   onTap: () => Navigator.of(context).pop(),
                 ),
@@ -173,7 +174,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
             children: [
               const ExcludeSemantics(
                 child:
-                    Icon(Icons.location_on_outlined, color: kPrimary, size: 20),
+                    Icon(AppIcons.pinOutline, color: kPrimary, size: 20),
               ),
               const SizedBox(width: kSpace3),
               Expanded(

@@ -1,4 +1,5 @@
 import 'package:angren_taxi/core/config/app_config.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
@@ -88,13 +89,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 _label(context.l10n.saSettingsSectionGeneral),
                 _group([
                   _navRow(
-                    Icons.language_rounded,
+                    AppIcons.globe,
                     '${context.l10n.appLanguage}: '
                     '${languageName(context, currentAppLocale(context))}',
                     onTap: () => showLanguagePicker(context),
                   ),
                   _toggleRow(
-                    Icons.notifications_rounded,
+                    AppIcons.bell,
                     context.l10n.saSettingsPush,
                     _push,
                     _savingPush ? null : (v) => _setPush(v),
@@ -104,7 +105,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 const SizedBox(height: kSpace5),
                 _label(context.l10n.saSettingsSectionHelp),
                 _group([
-                  _navRow(Icons.support_agent_rounded, context.l10n.saHelpCenter, last: true,
+                  _navRow(AppIcons.support, context.l10n.saHelpCenter, last: true,
                       onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SupportScreen()))),
                 ]),
                 const SizedBox(height: kSpace6),
@@ -177,7 +178,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Icon(icon, size: 22, color: agSubtle),
               const SizedBox(width: kSpace3),
               Expanded(child: Text(label, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: kFontBody, color: agText))),
-              const Icon(Icons.chevron_right_rounded, size: 20, color: agSubtle),
+              const Icon(AppIcons.chevronRight, size: 20, color: agSubtle),
             ],
           ),
         ),

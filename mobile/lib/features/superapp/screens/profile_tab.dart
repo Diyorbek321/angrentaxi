@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/auth/auth_provider.dart';
 import 'package:angren_taxi/features/auth/widgets/account_legal_actions.dart';
 import 'package:angren_taxi/features/incidents/screens/my_incidents_screen.dart';
@@ -99,7 +100,7 @@ class ProfileTab extends StatelessWidget {
                         child: const SizedBox(
                           width: kMinTapTarget,
                           height: kMinTapTarget,
-                          child: Icon(Icons.edit_rounded, color: agOnCta, size: 24),
+                          child: Icon(AppIcons.pencil, color: agOnCta, size: 24),
                         ),
                       ),
                     ),
@@ -145,7 +146,7 @@ class ProfileTab extends StatelessWidget {
                             decoration: BoxDecoration(
                                 color: agBright.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(kRadiusSm)),
-                            child: const Icon(Icons.support_agent_rounded,
+                            child: const Icon(AppIcons.support,
                                 color: agBright, size: 24),
                           ),
                           const SizedBox(width: kSpace3),
@@ -166,7 +167,7 @@ class ProfileTab extends StatelessWidget {
                               ],
                             ),
                           ),
-                          const Icon(Icons.arrow_forward_rounded, color: agBright, size: 22),
+                          const Icon(AppIcons.arrowRight, color: agBright, size: 22),
                         ],
                       ),
                     ),
@@ -182,9 +183,9 @@ class ProfileTab extends StatelessWidget {
                   ),
                   child: Column(
                     children: [
-                      _MenuRow(icon: Icons.account_balance_wallet_rounded, iconColor: agGreenText, label: context.l10n.saWalletAndCards,
+                      _MenuRow(icon: AppIcons.wallet, iconColor: agGreenText, label: context.l10n.saWalletAndCards,
                           onTap: () => _push(context, const WalletScreen())),
-                      _MenuRow(icon: Icons.receipt_long_rounded, label: context.l10n.saOrderHistory,
+                      _MenuRow(icon: AppIcons.receipt, label: context.l10n.saOrderHistory,
                           onTap: () => context.read<SuperappProvider>().tabIndex = 1),
                       // Four rows here used to dead-end in a "tez kunda"
                       // snackbar. "Saqlangan manzillar" now opens the address
@@ -194,22 +195,22 @@ class ProfileTab extends StatelessWidget {
                       // both are gone. "Mening baholarim" has no endpoint
                       // behind it at all — a passenger-ratings API does not
                       // exist — so advertising it was the wrong call.
-                      _MenuRow(icon: Icons.place_rounded, label: context.l10n.saSavedAddresses,
+                      _MenuRow(icon: AppIcons.pin, label: context.l10n.saSavedAddresses,
                           onTap: () => _push(
                                 context,
                                 const DestinationScreen(isSavingFavorite: true),
                               )),
-                      _MenuRow(icon: Icons.redeem_rounded, label: context.l10n.saPromosTitle,
+                      _MenuRow(icon: AppIcons.gift, label: context.l10n.saPromosTitle,
                           onTap: () => _push(context, const PromosScreen())),
-                      _MenuRow(icon: Icons.group_add_rounded, iconColor: agGreenText, label: context.l10n.saInviteFriends,
+                      _MenuRow(icon: AppIcons.userPlus, iconColor: agGreenText, label: context.l10n.saInviteFriends,
                           onTap: () => _push(context, const ReferralScreen())),
-                      _MenuRow(icon: Icons.notifications_rounded, label: context.l10n.saNotificationsTitle,
+                      _MenuRow(icon: AppIcons.bell, label: context.l10n.saNotificationsTitle,
                           onTap: () => _push(context, const NotificationsScreen())),
-                      _MenuRow(icon: Icons.inventory_2_rounded, label: context.l10n.saLostItemsTitle,
+                      _MenuRow(icon: AppIcons.box, label: context.l10n.saLostItemsTitle,
                           onTap: () => _push(context, const LostItemsScreen(isDriver: false))),
-                      _MenuRow(icon: Icons.support_agent_rounded, label: context.l10n.incMyTitle,
+                      _MenuRow(icon: AppIcons.support, label: context.l10n.incMyTitle,
                           onTap: () => _push(context, const MyIncidentsScreen())),
-                      _MenuRow(icon: Icons.settings_rounded, label: context.l10n.saSettingsTitle, last: true,
+                      _MenuRow(icon: AppIcons.settings, label: context.l10n.saSettingsTitle, last: true,
                           onTap: () => _push(context, const SettingsScreen())),
                     ],
                   ),
@@ -233,7 +234,7 @@ class ProfileTab extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.logout_rounded, size: 20, color: kErrorDeep),
+                          const Icon(AppIcons.logout, size: 20, color: kErrorDeep),
                           const SizedBox(width: kSpace2),
                           Text(context.l10n.saLogout,
                               style: const TextStyle(
@@ -315,7 +316,7 @@ class _MenuRow extends StatelessWidget {
                     style: const TextStyle(
                         fontWeight: FontWeight.w700, fontSize: kFontBody, color: agText)),
               ),
-              const Icon(Icons.chevron_right_rounded, size: 20, color: agMuted),
+              const Icon(AppIcons.chevronRight, size: 20, color: agMuted),
             ],
           ),
         ),

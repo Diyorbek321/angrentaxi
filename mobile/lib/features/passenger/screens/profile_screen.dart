@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/auth/auth_provider.dart';
 import 'package:angren_taxi/features/auth/widgets/account_legal_actions.dart';
@@ -54,7 +55,7 @@ class PassengerProfileScreen extends StatelessWidget {
                         // Yorug' fonda ko'rinishi shart bo'lgan mint —
                         // kMintDeep (kMint oq ustida atigi 2.12:1).
                         const ExcludeSemantics(
-                          child: Icon(Icons.star, color: kMintDeep, size: 18),
+                          child: Icon(AppIcons.starFill, color: kMintDeep, size: 18),
                         ),
                         const SizedBox(width: kSpace1),
                         Text(
@@ -120,7 +121,7 @@ class PassengerProfileScreen extends StatelessWidget {
           child: _StatCard(
             value: totalTrips.toString(),
             label: context.l10n.paxTripsStat,
-            icon: Icons.route,
+            icon: AppIcons.route,
           ),
         ),
       ],
@@ -131,21 +132,21 @@ class PassengerProfileScreen extends StatelessWidget {
     return Column(
       children: [
         _buildMenuTile(
-          Icons.edit_outlined,
+          AppIcons.pencil,
           context.l10n.paxEditProfile,
           () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const EditProfileScreen()),
           ),
         ),
         _buildMenuTile(
-          Icons.payment_outlined,
+          AppIcons.card,
           context.l10n.paxPaymentMethods,
           () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const WalletScreen()),
           ),
         ),
         _buildMenuTile(
-          Icons.notifications_outlined,
+          AppIcons.bellOutline,
           context.l10n.paxNotifications,
           // NotificationsScreen is fully API-backed; this used to dead-end in
           // a "tez kunda" snackbar for a feature that already worked.
@@ -154,7 +155,7 @@ class PassengerProfileScreen extends StatelessWidget {
           ),
         ),
         _buildMenuTile(
-          Icons.inventory_2_outlined,
+          AppIcons.box,
           context.l10n.paxLostItems,
           () => Navigator.of(context).push(
             MaterialPageRoute<void>(
@@ -163,21 +164,21 @@ class PassengerProfileScreen extends StatelessWidget {
           ),
         ),
         _buildMenuTile(
-          Icons.support_agent_outlined,
+          AppIcons.support,
           context.l10n.incMyTitle,
           () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const MyIncidentsScreen()),
           ),
         ),
         _buildMenuTile(
-          Icons.help_outline,
+          AppIcons.help,
           context.l10n.paxHelp,
           () => Navigator.of(context).push(
             MaterialPageRoute<void>(builder: (_) => const SupportScreen()),
           ),
         ),
         _buildMenuTile(
-          Icons.info_outline,
+          AppIcons.info,
           context.l10n.paxAbout,
           () => _showAbout(context),
         ),
@@ -203,7 +204,7 @@ class PassengerProfileScreen extends StatelessWidget {
         style: const TextStyle(fontSize: kFontBodyLg, color: kInk),
       ),
       trailing: const Icon(
-        Icons.arrow_forward_ios,
+        AppIcons.chevronRight,
         size: 16,
         color: kInkMuted,
       ),

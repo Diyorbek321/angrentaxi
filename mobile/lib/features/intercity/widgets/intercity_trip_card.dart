@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/intercity/intercity_messages.dart';
 import 'package:angren_taxi/features/intercity/models/intercity_models.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
@@ -77,7 +78,7 @@ class IntercityTripCard extends StatelessWidget {
             const SizedBox(height: kSpace2),
             Row(
               children: [
-                const Icon(Icons.person_rounded, size: 18, color: agSubtle),
+                const Icon(AppIcons.userFill, size: 18, color: agSubtle),
                 const SizedBox(width: kSpace1),
                 Flexible(
                   child: Text(
@@ -93,7 +94,7 @@ class IntercityTripCard extends StatelessWidget {
                 ),
                 if (driver != null && driver.rating > 0) ...[
                   const SizedBox(width: kSpace2),
-                  const Icon(Icons.star_rounded, size: 16, color: agOrange),
+                  const Icon(AppIcons.starFill, size: 16, color: agOrange),
                   Text(
                     driver.rating.toStringAsFixed(1),
                     style: const TextStyle(
@@ -167,10 +168,10 @@ class _FitBadge extends StatelessWidget {
     // Matn rangi — "Deep" tokenlar: oq kartada kError/kWarning AA kontrastga
     // yetmaydi (kWarning 2.1:1).
     final (label, icon, color) = fit.isOutOfZone
-        ? (l10n.icFitOtherDistrict, Icons.block_rounded, kErrorDeep)
+        ? (l10n.icFitOtherDistrict, AppIcons.ban, kErrorDeep)
         : fit.isDetour
-            ? (l10n.icFitDetour(fit.addedMinutes ?? 0), Icons.alt_route_rounded, kWarningDeep)
-            : (l10n.icFitYourWay, Icons.check_circle_rounded, agGreenText);
+            ? (l10n.icFitDetour(fit.addedMinutes ?? 0), AppIcons.signpost, kWarningDeep)
+            : (l10n.icFitYourWay, AppIcons.checkCircleFill, agGreenText);
     return Row(
       key: ValueKey('intercity_fit_${fit.fit}'),
       children: [

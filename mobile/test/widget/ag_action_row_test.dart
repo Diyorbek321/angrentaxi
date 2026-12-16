@@ -7,6 +7,7 @@
 //   - tugma cheti ko'rinadi (`kLineInteractive`, `kLine` EMAS)
 //   - o'chirilgan amal joyini yo'qotmaydi, lekin bosilmaydi
 //   - yorliq vizual qirqilsa ham, ekran o'quvchi TO'LIQ nomni o'qiydi
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/shared/widgets/ag_action_row.dart';
 import 'package:flutter/material.dart';
@@ -33,17 +34,17 @@ void main() {
         AgActionRow(
           items: [
             AgActionItem(
-              icon: Icons.call_rounded,
+              icon: AppIcons.phone,
               label: 'Qo\'ng\'iroq',
               onTap: () {},
             ),
             AgActionItem(
-              icon: Icons.chat_bubble_rounded,
+              icon: AppIcons.chatFill,
               label: 'Xabar',
               onTap: () {},
             ),
             AgActionItem(
-              icon: Icons.ios_share_rounded,
+              icon: AppIcons.share,
               label: 'Ulashish',
               onTap: () {},
             ),
@@ -77,7 +78,7 @@ void main() {
         AgActionRow(
           items: [
             AgActionItem(
-              icon: Icons.call_rounded,
+              icon: AppIcons.phone,
               label: 'Qo\'ng\'iroq',
               onTap: () {},
             ),
@@ -96,7 +97,7 @@ void main() {
           driver: true,
           items: [
             AgActionItem(
-              icon: Icons.call_rounded,
+              icon: AppIcons.phone,
               label: 'Qo\'ng\'iroq',
               onTap: () {},
             ),
@@ -122,7 +123,7 @@ void main() {
         AgActionRow(
           items: [
             AgActionItem(
-              icon: Icons.call_rounded,
+              icon: AppIcons.phone,
               label: 'Qo\'ng\'iroq',
               onTap: () {},
             ),
@@ -150,12 +151,12 @@ void main() {
         AgActionRow(
           items: [
             AgActionItem(
-              icon: Icons.call_rounded,
+              icon: AppIcons.phone,
               label: 'Qo\'ng\'iroq',
               onTap: () {},
             ),
             AgActionItem(
-              icon: Icons.close_rounded,
+              icon: AppIcons.close,
               label: 'Bekor qilish',
               onTap: () {},
               destructive: true,
@@ -173,12 +174,12 @@ void main() {
         kErrorDeep,
       );
       expect(
-        tester.widget<Icon>(find.byIcon(Icons.close_rounded)).color,
+        tester.widget<Icon>(find.byIcon(AppIcons.close)).color,
         kErrorDeep,
       );
       // Rangni ajratmaydigan foydalanuvchi uchun zaxira signal — ikonka
       // shakli va yozuv; ular buzg'unchi amalda ham bor.
-      expect(find.byIcon(Icons.close_rounded), findsOneWidget);
+      expect(find.byIcon(AppIcons.close), findsOneWidget);
       expect(find.text('Bekor qilish'), findsOneWidget);
     });
 
@@ -187,7 +188,7 @@ void main() {
         AgActionRow(
           items: [
             AgActionItem(
-              icon: Icons.call_rounded,
+              icon: AppIcons.phone,
               label: 'Qo\'ng\'iroq',
               onTap: () {},
             ),
@@ -200,7 +201,7 @@ void main() {
       expect(label.fontWeight, FontWeight.w700);
 
       expect(
-        tester.widget<Icon>(find.byIcon(Icons.call_rounded)).size,
+        tester.widget<Icon>(find.byIcon(AppIcons.phone)).size,
         17,
       );
     });
@@ -214,7 +215,7 @@ void main() {
         AgActionRow(
           items: [
             AgActionItem(
-              icon: Icons.call_rounded,
+              icon: AppIcons.phone,
               label: 'Qo\'ng\'iroq',
               onTap: () => calls++,
             ),
@@ -236,12 +237,12 @@ void main() {
         AgActionRow(
           items: [
             const AgActionItem(
-              icon: Icons.ios_share_rounded,
+              icon: AppIcons.share,
               label: 'Ulashish',
               onTap: null,
             ),
             AgActionItem(
-              icon: Icons.call_rounded,
+              icon: AppIcons.phone,
               label: 'Qo\'ng\'iroq',
               onTap: () => calls++,
             ),
@@ -269,7 +270,7 @@ void main() {
         AgActionRow(
           items: [
             AgActionItem(
-              icon: Icons.call_rounded,
+              icon: AppIcons.phone,
               label: 'Qo\'ng\'iroq',
               onTap: () {},
             ),
@@ -296,7 +297,7 @@ void main() {
                 child: AgActionRow(
                   items: [
                     AgActionItem(
-                      icon: Icons.call_rounded,
+                      icon: AppIcons.phone,
                       label: 'Qo\'ng\'iroq',
                       onTap: () {},
                     ),
@@ -334,12 +335,12 @@ void main() {
                 child: AgActionRow(
                   items: [
                     AgActionItem(
-                      icon: Icons.call_rounded,
+                      icon: AppIcons.phone,
                       label: 'Qo\'ng\'iroq',
                       onTap: () {},
                     ),
                     AgActionItem(
-                      icon: Icons.close_rounded,
+                      icon: AppIcons.close,
                       label: 'Bekor qilish',
                       onTap: () {},
                       destructive: true,

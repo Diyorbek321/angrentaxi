@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/models/order.dart';
@@ -56,7 +57,7 @@ class DropoffIncidentPanel extends StatelessWidget {
       return AppOutlinedButton(
         key: const ValueKey('dropoff_arrived_button'),
         label: l10n.drvDropoffArrived,
-        icon: const Icon(Icons.where_to_vote_rounded),
+        icon: const Icon(AppIcons.pinCheck),
         height: kControlHeightDriver,
         onPressed: busy ? null : onArrived,
       );
@@ -118,7 +119,7 @@ class _WaitBlock extends StatelessWidget {
             children: [
               ExcludeSemantics(
                 child: Icon(
-                  Icons.timer_outlined,
+                  AppIcons.timer,
                   color: charge.isFree ? kPrimary : kWarningDeep,
                   size: 22,
                 ),
@@ -158,7 +159,7 @@ class _WaitBlock extends StatelessWidget {
         AppOutlinedButton(
           key: const ValueKey('delivery_failed_button'),
           label: l10n.drvDeliveryFailed,
-          icon: const Icon(Icons.assignment_return_rounded),
+          icon: const Icon(AppIcons.boxReturn),
           borderColor: canFail ? kErrorDeep : null,
           textColor: canFail ? kErrorDeep : null,
           height: kControlHeightDriver,
@@ -202,7 +203,7 @@ class ReturnTripBanner extends StatelessWidget {
           Row(
             children: [
               const ExcludeSemantics(
-                child: Icon(Icons.assignment_return_rounded, color: kWarningDeep, size: 24),
+                child: Icon(AppIcons.boxReturn, color: kWarningDeep, size: 24),
               ),
               const SizedBox(width: kSpace2),
               Expanded(

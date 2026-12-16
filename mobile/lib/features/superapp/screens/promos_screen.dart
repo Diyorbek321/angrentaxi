@@ -8,6 +8,7 @@
 // screen's State (same pattern as
 // lib/features/passenger/screens/referral_screen.dart) rather than a
 // dedicated provider.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
@@ -111,7 +112,7 @@ class _PromosScreenState extends State<PromosScreen> {
 
     if (_promoCodes.isEmpty) {
       return AppEmptyState(
-        icon: Icons.confirmation_number_outlined,
+        icon: AppIcons.ticket,
         title: context.l10n.saPromosEmpty,
       );
     }
@@ -177,7 +178,7 @@ class _PromoCard extends StatelessWidget {
             right: -14,
             top: -14,
             child: ExcludeSemantics(
-              child: Icon(Icons.redeem_rounded,
+              child: Icon(AppIcons.gift,
                   size: 110, color: agBright.withValues(alpha: 0.2)),
             ),
           ),
@@ -191,7 +192,7 @@ class _PromoCard extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.check_circle_rounded, size: 12, color: agOnMint),
+                    const Icon(AppIcons.checkCircleFill, size: 12, color: agOnMint),
                     const SizedBox(width: kSpace1),
                     Text(context.l10n.saPromoActive, style: const TextStyle(color: agOnMint, fontSize: kFontMicro, fontWeight: FontWeight.w800)),
                   ],
@@ -230,7 +231,7 @@ class _PromoCard extends StatelessWidget {
                           style: const TextStyle(color: agOnPrimary, fontSize: kFontBody, fontWeight: FontWeight.w800, letterSpacing: 1),
                         ),
                         const SizedBox(width: kSpace2),
-                        const Icon(Icons.copy_rounded, size: 15, color: agOnPrimary),
+                        const Icon(AppIcons.copy, size: 15, color: agOnPrimary),
                       ],
                     ),
                   ),

@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/state/superapp_provider.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -49,7 +50,7 @@ class HandoverCodeCard extends StatelessWidget {
             Row(
               children: [
                 const ExcludeSemantics(
-                  child: Icon(Icons.door_front_door_rounded, color: agPrimary, size: 20),
+                  child: Icon(AppIcons.door, color: agPrimary, size: 20),
                 ),
                 const SizedBox(width: kSpace2),
                 Expanded(
@@ -148,7 +149,7 @@ class VendorReturnCard extends StatelessWidget {
           Row(
             children: [
               const ExcludeSemantics(
-                child: Icon(Icons.assignment_return_rounded, color: kWarningDeep, size: 22),
+                child: Icon(AppIcons.boxReturn, color: kWarningDeep, size: 22),
               ),
               const SizedBox(width: kSpace2),
               Expanded(

@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/location/speed_cameras.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -38,7 +39,7 @@ class SpeedCameraBanner extends StatelessWidget {
           children: [
             _LimitSign(limit: limit),
             const SizedBox(width: kSpace3),
-            Icon(Icons.photo_camera_outlined, color: ink, size: 22),
+            Icon(AppIcons.camera, color: ink, size: 22),
             const SizedBox(width: kSpace2),
             Expanded(
               child: Text(
@@ -88,7 +89,7 @@ class _LimitSign extends StatelessWidget {
         border: Border.all(color: kError, width: 4),
       ),
       child: limit == null
-          ? const Icon(Icons.speed, color: kInk, size: 18)
+          ? const Icon(AppIcons.gauge, color: kInk, size: 18)
           : Text(
               '$limit',
               style: const TextStyle(

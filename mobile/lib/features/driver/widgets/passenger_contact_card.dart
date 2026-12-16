@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/driver/service_wording.dart';
 import 'package:angren_taxi/features/safety/call_relay.dart';
@@ -46,7 +47,7 @@ class PassengerContactCard extends StatelessWidget {
             child: CircleAvatar(
               radius: 20,
               backgroundColor: kSurface2,
-              child: Icon(Icons.person_rounded, color: kInkMuted),
+              child: Icon(AppIcons.userFill, color: kInkMuted),
             ),
           ),
           const SizedBox(width: kSpace3),
@@ -89,7 +90,7 @@ class PassengerContactCard extends StatelessWidget {
                   foregroundColor: kOnPrimary,
                   disabledBackgroundColor: kSurface2,
                 ),
-                icon: const Icon(Icons.call_rounded),
+                icon: const Icon(AppIcons.phone),
               ),
             ),
           ),

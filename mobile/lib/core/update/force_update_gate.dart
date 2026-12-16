@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/update/app_update.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -125,7 +126,7 @@ class _ForceUpdateScreen extends StatelessWidget {
             children: [
               const Spacer(),
               const Icon(
-                Icons.system_update_rounded,
+                AppIcons.download,
                 size: 72,
                 color: kPrimary,
               ),
@@ -172,7 +173,7 @@ class _OptionalUpdateCard extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(kSpace4, kSpace2, kSpace1, kSpace2),
         child: Row(
           children: [
-            const Icon(Icons.system_update_rounded, color: kPrimary),
+            const Icon(AppIcons.download, color: kPrimary),
             const SizedBox(width: kSpace3),
             Expanded(child: Text(l10n.shUpdateAvailable)),
             if (updateUrl != null)
@@ -186,7 +187,7 @@ class _OptionalUpdateCard extends StatelessWidget {
               label: l10n.saClose,
               excludeSemantics: true,
               child: IconButton(
-                icon: const Icon(Icons.close_rounded),
+                icon: const Icon(AppIcons.close),
                 onPressed: onDismiss,
                 constraints: const BoxConstraints(
                   minWidth: kMinTapTarget,

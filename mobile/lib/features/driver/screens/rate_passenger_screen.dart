@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
@@ -190,8 +191,8 @@ class _RatePassengerScreenState extends State<RatePassengerScreen>
                             scale: _starScales[i],
                             child: Icon(
                               filled
-                                  ? Icons.star_rounded
-                                  : Icons.star_outline_rounded,
+                                  ? AppIcons.starFill
+                                  : AppIcons.star,
                               // Yorug' fonda ma'noli yashil = kPrimary.
                               color: filled ? kPrimary : kInkSubtle,
                               size: 40,

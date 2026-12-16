@@ -12,6 +12,7 @@
 //      bitta `arrivedAt` va bitta yaxlitlash qoidasidan chiqadi.
 //   3. `arrivedAt = null` (eski buyurtma / "keldim" bosilmagan) — blok
 //      UMUMAN chizilmaydi.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/location/location_service.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
@@ -195,8 +196,8 @@ void main() {
 
         expect(find.text('Bepul kutish'), findsNothing);
         expect(find.text('Kutish haqi'), findsNothing);
-        expect(find.byIcon(Icons.timer_outlined), findsNothing);
-        expect(find.byIcon(Icons.timer), findsNothing);
+        expect(find.byIcon(AppIcons.timer), findsNothing);
+        expect(find.byIcon(AppIcons.timer), findsNothing);
         // Ekranning qolgani ishlaydi.
         expect(find.byType(ArrivedScreen), findsOneWidget);
       },

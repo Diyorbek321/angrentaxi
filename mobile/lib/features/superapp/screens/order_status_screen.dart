@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/screens/vendor_order_detail_screen.dart';
 import 'package:angren_taxi/features/superapp/state/superapp_provider.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
@@ -151,8 +152,8 @@ class _DoneView extends StatelessWidget {
             ),
             child: Icon(
               paymentPending
-                  ? Icons.hourglass_top_rounded
-                  : Icons.check_rounded,
+                  ? AppIcons.hourglass
+                  : AppIcons.check,
               size: 54,
               color: agOnMint,
             ),
@@ -218,7 +219,7 @@ class _DoneView extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.near_me_rounded,
+                    const Icon(AppIcons.navigation,
                         color: agOnPrimary, size: 21),
                     const SizedBox(width: kSpace2),
                     Flexible(

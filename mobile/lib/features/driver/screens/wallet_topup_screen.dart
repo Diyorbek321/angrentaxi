@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/driver/driver_provider.dart';
 import 'package:angren_taxi/features/driver/wallet/driver_wallet_provider.dart';
@@ -424,7 +425,7 @@ class _WalletTopupScreenState extends State<WalletTopupScreen> {
               child: TextButton.icon(
                 key: const ValueKey('topup_show_pending'),
                 onPressed: _showPendingTopups,
-                icon: const Icon(Icons.receipt_long_outlined),
+                icon: const Icon(AppIcons.receipt),
                 label: Text(l10n.wltShowPending),
               ),
             ),

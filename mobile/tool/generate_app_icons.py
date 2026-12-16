@@ -13,10 +13,20 @@ Uslub qoidalari (to'plam bir qo'ldan chiqqandek ko'rinishi uchun):
     ichki detallar KESIB olinadi (oq chiziq bo'lib ko'rinadi);
   * burchaklar yumaloq, hech qanday o'tkir uch yo'q.
 
+Ikki manba:
+  * `ICONS` — qo'lda chizilgan brend ikonkalar (nav, xizmatlar);
+  * `LUCIDE` — qolgan umumiy ikonkalar `tool/icon_src/lucide/*.svg` dan
+    (Lucide, ISC litsenziya). Ular ham shu yerda 1.9 qalinlikda qayta
+    chiziladi, shuning uchun to'plam bir xil ko'rinadi. Yangi ikonka:
+    SVG'ni o'sha papkaga ko'chirib, `LUCIDE` ga qator qo'shing.
+  Kod nuqtalari tartib bo'yicha beriladi — yangi ikonkani faqat OXIRIGA
+  qo'shing, aks holda eski build'lardagi kod nuqtalari siljiydi.
+
 Talab: `pip install fonttools skia-pathops` (alohida venv yetarli).
     python3 tool/generate_app_icons.py
 """
 import pathlib
+import xml.etree.ElementTree as ET
 
 import pathops
 from fontTools.fontBuilder import FontBuilder
@@ -28,6 +38,7 @@ from fontTools.svgLib.path import parse_path
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONT_OUT = ROOT / "assets" / "fonts" / "app_icons.ttf"
 DART_OUT = ROOT / "lib" / "core" / "config" / "app_icons.dart"
+LUCIDE_DIR = ROOT / "tool" / "icon_src" / "lucide"
 
 UPM = 1024
 K = UPM / 24.0
@@ -106,6 +117,140 @@ ICONS = {
 }
 
 
+# Qo'lda: xarita/marshrut nuqtalari (Lucide'da mos shakl yo'q).
+ICONS.update({
+    "pin_outline": [("s", PIN), ("s", circle(12, 9.8, 2.6))],
+    "dot": [("f", circle(12, 12, 6))],
+    "origin_dot": [("f", circle(12, 12, 8)), ("x", circle(12, 12, 4))],
+    "radio_on": [("s", circle(12, 12, 8.6)), ("f", circle(12, 12, 4.6))],
+})
+
+# nom → (Lucide fayl, rejim). Rejim: "o" — kontur; "fill" — birinchi element
+# to'ldiriladi, qolganlari ichidan kesib olinadi (Material'ning to'liq
+# variantlari: yulduz baho, belgilangan holat va h.k.).
+LUCIDE = {
+    "phone": ("phone", "o"), "close": ("x", "o"), "check": ("check", "o"),
+    "chevron_right": ("chevron-right", "o"), "chevron_down": ("chevron-down", "o"),
+    "arrow_left": ("arrow-left", "o"), "arrow_right": ("arrow-right", "o"),
+    "arrow_up_right": ("arrow-up-right", "o"),
+    "check_circle": ("circle-check", "o"), "check_circle_fill": ("circle-check", "fill"),
+    "x_circle": ("circle-x", "o"), "x_circle_fill": ("circle-x", "fill"),
+    "alert_circle": ("circle-alert", "o"), "alert_circle_fill": ("circle-alert", "fill"),
+    "info": ("info", "o"), "info_fill": ("info", "fill"),
+    "help": ("circle-help", "o"), "alert": ("triangle-alert", "o"),
+    "plus": ("plus", "o"), "minus": ("minus", "o"),
+    "plus_circle": ("circle-plus", "o"), "minus_circle": ("circle-minus", "o"),
+    "clock": ("clock", "o"), "timer": ("timer", "o"), "hourglass": ("hourglass", "o"),
+    "history": ("history", "o"), "calendar": ("calendar", "o"), "calendar_x": ("calendar-x", "o"),
+    "sos": ("siren", "o"), "cash": ("banknote", "o"), "card": ("credit-card", "o"),
+    "card_plus": ("credit-card-plus", "o"), "cards": ("wallet-cards", "o"),
+    "receipt": ("receipt-text", "o"), "ticket": ("ticket", "o"), "tag": ("tag", "o"),
+    "locate": ("locate-fixed", "o"), "navigation": ("navigation", "fill"),
+    "route": ("route", "o"), "signpost": ("signpost", "o"), "map": ("map", "o"),
+    "map_pinned": ("map-pinned", "o"), "pin_check": ("map-pin-check", "o"),
+    "pin_plus": ("map-pin-plus", "o"), "pin_pen": ("map-pin-pen", "o"),
+    "pin_off": ("map-pin-off", "o"), "compass": ("compass", "o"), "globe": ("globe", "o"),
+    "flag": ("flag", "o"), "flag_fill": ("flag", "fill"),
+    "support": ("headset", "o"), "chat": ("message-circle", "o"),
+    "chat_fill": ("message-circle", "fill"), "chats": ("messages-square", "o"),
+    "sms": ("message-square-text", "o"), "send": ("send", "o"), "megaphone": ("megaphone", "o"),
+    "bell_outline": ("bell", "o"), "share": ("share", "o"), "copy": ("copy", "o"),
+    "search_x": ("search-x", "o"), "camera": ("camera", "o"), "image": ("image", "o"),
+    "images": ("images", "o"), "image_plus": ("image-plus", "o"), "scan": ("scan", "o"),
+    "scan_face": ("scan-face", "o"),
+    "star": ("star", "o"), "star_fill": ("star", "fill"),
+    "swap_vert": ("arrow-up-down", "o"), "swap_horiz": ("arrow-left-right", "o"),
+    "box": ("package", "o"), "box_return": ("package-x", "o"), "truck": ("truck", "o"),
+    "van": ("van", "o"), "bike": ("bike", "o"), "moto": ("motorbike", "o"),
+    "scooter": ("scooter", "o"), "car": ("car", "o"), "car_front": ("car-front", "o"),
+    "walk": ("footprints", "o"), "luggage": ("luggage", "o"), "seat": ("armchair", "o"),
+    "baby": ("baby", "o"), "cloud_off": ("cloud-off", "o"), "ban": ("ban", "o"),
+    "lock": ("lock", "o"), "lock_keyhole": ("lock-keyhole", "o"), "key": ("key", "o"),
+    "badge_check": ("badge-check", "o"), "shield_check": ("shield-check", "o"),
+    "id_card": ("id-card", "o"), "gavel": ("gavel", "o"),
+    "trending_up": ("trending-up", "o"), "gauge": ("gauge", "o"),
+    "refresh": ("rotate-cw", "o"), "replay": ("rotate-ccw", "o"),
+    "briefcase": ("briefcase", "o"), "building": ("building", "o"), "landmark": ("landmark", "o"),
+    "door": ("door-closed", "o"), "sliders": ("sliders-horizontal", "o"),
+    "download": ("download", "o"), "upload": ("upload", "o"), "file_up": ("file-up", "o"),
+    "file_text": ("file-text", "o"), "clipboard_check": ("clipboard-check", "o"),
+    "menu": ("menu", "o"), "more": ("ellipsis", "o"), "logout": ("log-out", "o"),
+    "settings": ("settings", "o"), "pencil": ("pencil", "o"), "grid": ("layout-grid", "o"),
+    "layers": ("layers", "o"), "users": ("users", "o"), "user_plus": ("user-plus", "o"),
+    "award": ("award", "o"), "trophy": ("trophy", "o"), "hand_heart": ("hand-heart", "o"),
+    "zap": ("zap", "o"), "flame": ("flame", "o"), "snowflake": ("snowflake", "o"),
+    "droplet": ("droplet", "o"), "flower": ("flower-2", "o"), "sprout": ("sprout", "o"),
+    "wheat": ("wheat", "o"), "egg": ("egg", "o"), "cake": ("cake", "o"),
+    "coffee": ("coffee", "o"), "cup_soda": ("cup-soda", "o"), "soup": ("soup", "o"),
+    "hamburger": ("hamburger", "o"), "paw": ("paw-print", "o"),
+    "soap": ("soap-dispenser-droplet", "o"), "sparkles": ("sparkles", "o"),
+    "basket": ("shopping-basket", "o"), "cart": ("shopping-cart", "o"),
+    "bookmark_plus": ("bookmark-plus", "o"), "weight": ("weight", "o"), "tv": ("tv", "o"),
+    "play": ("play", "fill"), "pin_code": ("rectangle-ellipsis", "o"),
+    "gift": ("gift", "o"), "food_menu": ("book-open-text", "o"),
+}
+
+
+def _num(el, k, default=0.0):
+    v = el.get(k)
+    return float(v) if v is not None else default
+
+
+def lucide_elements(fname):
+    """Lucide SVG → path `d` qatorlari ro'yxati (element tartibida)."""
+    root = ET.parse(LUCIDE_DIR / f"{fname}.svg").getroot()
+    out = []
+    for el in root.iter():
+        tag = el.tag.split("}")[-1]
+        if tag == "path":
+            out.append(("path", el.get("d")))
+        elif tag == "circle":
+            out.append(("circle", circle(_num(el, "cx"), _num(el, "cy"), _num(el, "r")),
+                        _num(el, "r")))
+        elif tag == "ellipse":
+            cx, cy, rx, ry = (_num(el, k) for k in ("cx", "cy", "rx", "ry"))
+            out.append(("path", f"M{cx - rx} {cy} a{rx} {ry} 0 1 0 {2 * rx} 0 "
+                                f"a{rx} {ry} 0 1 0 {-2 * rx} 0 Z"))
+        elif tag == "rect":
+            x, y, w, h = (_num(el, k) for k in ("x", "y", "width", "height"))
+            r = min(_num(el, "rx", _num(el, "ry")), w / 2, h / 2)
+            out.append(("path", rrect(x, y, w, h, r) if r > 0 else
+                        f"M{x} {y} H{x + w} V{y + h} H{x} Z"))
+        elif tag == "line":
+            out.append(("path", f"M{el.get('x1')} {el.get('y1')} L{el.get('x2')} {el.get('y2')}"))
+        elif tag in ("polyline", "polygon"):
+            pts = el.get("points").replace(",", " ").split()
+            pairs = [f"{pts[i]} {pts[i + 1]}" for i in range(0, len(pts), 2)]
+            d = "M" + " L".join(pairs) + (" Z" if tag == "polygon" else "")
+            out.append(("path", d))
+    return out
+
+
+def lucide_ops(fname, mode):
+    els = lucide_elements(fname)
+    if mode == "o":
+        return [("s", e[1]) for e in els]
+    first, rest = els[0], els[1:]
+    ops = [("f", first[1]), ("s", first[1])]
+    for e in rest:
+        if e[0] == "circle":
+            # Ichki doira (pin teshigi) — to'liq kesiladi.
+            ops.append(("x", circle_from(e)))
+        else:
+            ops.append(("xs", e[1], W))
+    return ops
+
+
+def circle_from(e):
+    d = e[1]
+    # circle() qatoridan markaz va radiusni qayta tiklamaslik uchun shu yerda
+    # yana chizamiz: "M{cx-r} {cy} ..." → cx, cy.
+    head = d[1:].split(" a")[0].split()
+    r = e[2]
+    cx, cy = float(head[0]) + r, float(head[1])
+    return circle(cx, cy, r + W / 2)
+
+
 def _svg_to_path(d):
     p = pathops.Path()
     parse_path(d, p.getPen())
@@ -140,6 +285,9 @@ def build_glyph_path(ops):
 
 
 def main():
+    for name, (fname, mode) in LUCIDE.items():
+        assert name not in ICONS, name
+        ICONS[name] = lucide_ops(fname, mode)
     names = list(ICONS)
     glyph_order = [".notdef"] + names
     cmap, glyphs, metrics = {}, {}, {}

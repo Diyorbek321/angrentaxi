@@ -1,4 +1,5 @@
 import 'package:angren_taxi/core/config/app_config.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/location/location_service.dart';
@@ -96,6 +97,8 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen>
       // yoki bo'sh qaytsa hech narsa bloklanmaydi (`CityCoverage`).
       context.read<OrderProvider>().loadCities();
       context.read<FavoritesProvider>().loadFavorites();
+      // Oxirgi manzillar bosh ekranda ham — takroriy safar bir bosish.
+      context.read<OrderProvider>().loadRecentDestinations();
     });
   }
 
@@ -432,14 +435,14 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen>
             // edi (iPhone'da chetdan surish ham xarita ustida ishlamaydi).
             if (Navigator.of(context).canPop())
               AgMapFab(
-                icon: Icons.arrow_back_rounded,
+                icon: AppIcons.arrowLeft,
                 semanticsLabel: context.l10n.paxBack,
                 onTap: () => Navigator.of(context).maybePop(),
               )
             else
               Consumer<AuthProvider>(
                 builder: (context, auth, _) => AgMapFab(
-                  icon: Icons.menu_rounded,
+                  icon: AppIcons.menu,
                   semanticsLabel: context.l10n.paxMenu,
                   onTap: () => _showMenu(context, auth),
                 ),
@@ -522,6 +525,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen>
               ],
             ),
           ),
+          _buildRecentDestinations(blocked: blocked),
           _buildScheduledBanner(),
         ],
       ),
@@ -628,7 +632,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen>
                 color: blocked ? kSurface3 : null,
                 borderRadius: BorderRadius.circular(kRadiusSm),
               ),
-              child: Icon(Icons.search_rounded,
+              child: Icon(AppIcons.search,
                   color: blocked ? kInkSubtle : kOnCta, size: 22),
             ),
             const SizedBox(width: kSpace3),
@@ -649,7 +653,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen>
                 ),
               ),
             ),
-            Icon(Icons.arrow_forward_ios_rounded,
+            Icon(AppIcons.chevronRight,
                 size: 14, color: blocked ? kInkSubtle : kInkMuted),
           ],
         ),
@@ -687,7 +691,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen>
               child: Row(
                 children: [
                   const ExcludeSemantics(
-                    child: Icon(Icons.schedule_rounded,
+                    child: Icon(AppIcons.clock,
                         size: 20, color: kPrimary),
                   ),
                   const SizedBox(width: kSpace3),
@@ -717,7 +721,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen>
                       ),
                     ),
                   const ExcludeSemantics(
-                    child: Icon(Icons.chevron_right_rounded,
+                    child: Icon(AppIcons.chevronRight,
                         size: 20, color: kPrimary),
                   ),
                 ],
@@ -749,6 +753,114 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen>
       ),
     );
     Navigator.of(context).pushNamed('/passenger/tariff');
+  }
+
+  /// Oxirgi manzil qatori — saqlangan joy kabi to'g'ridan-to'g'ri tarif
+  /// ekraniga (qidiruvsiz). Kichik shaharda safarlarning ko'pi bir xil
+  /// 3–5 joy orasida, shuning uchun bu eng tez buyurtma yo'li.
+  void _onRecentTap(OrderLocation destination) {
+    final orderProvider = context.read<OrderProvider>();
+    orderProvider.setPendingPickup(
+      OrderLocation(
+        address: context.l10n.paxCurrentLocation,
+        lat: _currentLocation.latitude,
+        lng: _currentLocation.longitude,
+      ),
+    );
+    orderProvider.setPendingDropoff(destination);
+    Navigator.of(context).pushNamed('/passenger/tariff');
+  }
+
+  /// Saqlangan joylardan keyin 2 tagacha oxirgi manzil. Saqlangan joy bilan
+  /// bir xil manzil takrorlanmaydi; tarix bo'sh bo'lsa hech narsa chizilmaydi
+  /// (sheet balandligi o'zgarmaydi).
+  static const int _homeRecentLimit = 2;
+
+  Widget _buildRecentDestinations({required bool blocked}) {
+    return Consumer2<OrderProvider, FavoritesProvider>(
+      builder: (context, orderProvider, favoritesProvider, _) {
+        final saved = {
+          for (final f in favoritesProvider.favorites)
+            f.address.trim().toLowerCase(),
+        };
+        final recent = orderProvider.recentDestinations
+            .where((r) => !saved.contains(r.address.trim().toLowerCase()))
+            .take(_homeRecentLimit)
+            .toList();
+        if (recent.isEmpty) return const SizedBox.shrink();
+
+        return Padding(
+          padding: const EdgeInsets.only(top: kSpace2),
+          child: AgSurfaceCard(
+            padding: EdgeInsets.zero,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (var i = 0; i < recent.length; i++) ...[
+                  if (i > 0)
+                    const Divider(
+                      height: 1,
+                      thickness: 1,
+                      indent: 56,
+                      color: kDivider,
+                    ),
+                  _buildRecentRow(
+                    recent[i],
+                    onTap: blocked ? null : () => _onRecentTap(recent[i]),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildRecentRow(OrderLocation place, {required VoidCallback? onTap}) {
+    return Semantics(
+      button: onTap != null,
+      enabled: onTap != null,
+      label: place.address,
+      excludeSemantics: true,
+      child: AppPressable(
+        onTap: onTap,
+        minTapTarget: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: kSpace4,
+            vertical: kSpace3,
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 32,
+                height: 32,
+                decoration: const BoxDecoration(
+                  color: kSurface2,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(AppIcons.history, size: 18, color: kInkMuted),
+              ),
+              const SizedBox(width: kSpace3),
+              Expanded(
+                child: Text(
+                  place.address,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: kFontBody,
+                    fontWeight: FontWeight.w600,
+                    color: kInk,
+                  ),
+                ),
+              ),
+              const Icon(AppIcons.chevronRight, size: 18, color: kInkMuted),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   /// Opens the destination search in "pick a location to save" mode instead
@@ -786,7 +898,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen>
                 return _buildSavedPlaceTile(
                   index: i,
                   label: context.l10n.paxAddFavorite,
-                  icon: Icons.add_rounded,
+                  icon: AppIcons.plus,
                   color: kInkMuted,
                   onTap: _onAddFavoriteTap,
                 );
@@ -886,7 +998,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen>
               leading: const ExcludeSemantics(
                 child: CircleAvatar(
                   backgroundColor: kSurface2,
-                  child: Icon(Icons.person, color: kInk),
+                  child: Icon(AppIcons.userFill, color: kInk),
                 ),
               ),
               title: Text(
@@ -896,7 +1008,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen>
             ),
             const Divider(),
             ListTile(
-              leading: const Icon(Icons.history),
+              leading: const Icon(AppIcons.history),
               title: Text(context.l10n.paxHistoryTitle),
               onTap: () {
                 Navigator.of(ctx).pop();
@@ -904,7 +1016,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen>
               },
             ),
             ListTile(
-              leading: const Icon(Icons.person_outline),
+              leading: const Icon(AppIcons.user),
               title: Text(context.l10n.paxProfileTitle),
               onTap: () {
                 Navigator.of(ctx).pop();
@@ -912,7 +1024,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen>
               },
             ),
             ListTile(
-              leading: const Icon(Icons.logout, color: kErrorDeep),
+              leading: const Icon(AppIcons.logout, color: kErrorDeep),
               title: Text(
                 context.l10n.paxLogout,
                 style: const TextStyle(color: kErrorDeep),
@@ -957,7 +1069,7 @@ class _LocationPill extends StatelessWidget {
       child: Row(
         children: [
           const ExcludeSemantics(
-            child: Icon(Icons.my_location_rounded, color: kPrimary, size: 20),
+            child: Icon(AppIcons.locate, color: kPrimary, size: 20),
           ),
           const SizedBox(width: kSpace3),
           Expanded(

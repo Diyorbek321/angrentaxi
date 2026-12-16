@@ -76,8 +76,8 @@ Oxirgi prod deploy: `045779f` (2026-11-06). Oxirgi APK: v22 (2026-11-06, `045779
 
 ## 🔧 Kod (keyinroq)
 
-- [ ] Dizayn fazalari 3–5: haydovchi taklif halqasi, super-app `home_tab` + PMTiles, kutish hisoblagichi; tarif kartalari uchun 4 ta mashina SVG.
-- [ ] **O'z ikonalari** — 302 ta Material ikona, 0 ta o'ziniki; "shablon ilova" hissining asosiy sababi.
+- [ ] Dizayn fazalari 3–5: super-app `home_tab` + PMTiles. (Taklif halqasi, kutish hisoblagichi, 4 ta mashina SVG — kodda bor, 2026-12-16 tekshirildi.)
+- [x] **O'z ikonalari** — 2026-12-16: 166 ta ikonka `AppIcons` shriftida (brend + Lucide asosida 1.9 chiziq), Material faqat navigatsiya manyovrlarida (16 ta: turn/fork/ramp/roundabout) qoldi.
 - [ ] Doze kechiktirgan taklif push'i to'liq muddat jiringlaydi (ma'lum cheklov); Oppo/Vivo/Huawei autostart sahifasi aniqlanmagan.
 - [ ] Socket (`WsException`) xabarlari tarjima qilinmaydi — hozir hech bir mijoz ularni ko'rsatmaydi (mobil faqat debugPrint); UI'ga chiqarilsa, tarjima kerak bo'ladi.
 - [ ] Prod bazasi: bitta haydovchida bir nechta faol zakaz qolmaganini tekshirish (tuzatilgan bug izi).

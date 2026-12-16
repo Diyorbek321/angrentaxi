@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
 import 'package:angren_taxi/features/support/support_provider.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -74,7 +75,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
                   if (provider.messages.isEmpty) {
                     return AppEmptyState(
-                      icon: Icons.forum_outlined,
+                      icon: AppIcons.chats,
                       title: context.l10n.shSupportChatEmpty,
                     );
                   }
@@ -202,7 +203,7 @@ class _Composer extends StatelessWidget {
                   gradient: agCta,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.send_rounded,
+                child: const Icon(AppIcons.send,
                     color: agOnCta, size: 20),
               ),
             ),

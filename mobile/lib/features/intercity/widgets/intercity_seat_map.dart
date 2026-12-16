@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_motion.dart';
 import 'package:angren_taxi/features/intercity/models/intercity_models.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
@@ -193,7 +194,7 @@ class _DriverSeat extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.trip_origin_rounded, color: agMint, size: 26),
+            const Icon(AppIcons.originDot, color: agMint, size: 26),
             const SizedBox(height: 4),
             Text(
               label,
@@ -286,10 +287,10 @@ class _SeatTile extends StatelessWidget {
                               ScaleTransition(scale: animation, child: child),
                           child: Icon(
                             switch (state) {
-                              _SeatState.selected => Icons.check_circle_rounded,
-                              _SeatState.taken => Icons.person_rounded,
-                              _SeatState.notOffered => Icons.block_rounded,
-                              _SeatState.free => Icons.event_seat_rounded,
+                              _SeatState.selected => AppIcons.checkCircleFill,
+                              _SeatState.taken => AppIcons.userFill,
+                              _SeatState.notOffered => AppIcons.ban,
+                              _SeatState.free => AppIcons.seat,
                             },
                             key: ValueKey(state),
                             color: ink,

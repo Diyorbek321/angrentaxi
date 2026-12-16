@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/driver/driver_provider.dart';
 import 'package:angren_taxi/features/driver/wallet/driver_wallet_events_host.dart';
@@ -83,7 +84,7 @@ class _ShiftPassCardState extends State<ShiftPassCard> {
           Row(
             children: [
               const ExcludeSemantics(
-                child: Icon(Icons.timer_outlined, color: kPrimary, size: 22),
+                child: Icon(AppIcons.timer, color: kPrimary, size: 22),
               ),
               const SizedBox(width: kSpace2),
               Expanded(

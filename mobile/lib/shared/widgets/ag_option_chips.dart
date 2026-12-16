@@ -129,7 +129,7 @@ class AgOptionChipItem {
 ///     AgOptionChipItem(
 ///       id: 'cash',
 ///       label: 'Naqd',
-///       icon: Icons.payments_rounded,
+///       icon: AppIcons.cash,
 ///       active: method == 'cash',
 ///     ),
 ///     const AgOptionChipItem(id: 'promo', label: 'Promokod'),

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/core/socket/socket_service.dart';
 import 'package:angren_taxi/features/intercity/data/intercity_repository.dart';
@@ -172,7 +173,7 @@ class _IntercityRequestsScreenState extends State<IntercityRequestsScreen> with 
     final l10n = context.l10n;
     if (_error != null && _items == null) {
       return AppEmptyState(
-        icon: Icons.cloud_off_rounded,
+        icon: AppIcons.cloudOff,
         title: l10n.icLoadError,
         message: intercityErrorMessage(_error),
         actionLabel: l10n.icRetry,
@@ -183,7 +184,7 @@ class _IntercityRequestsScreenState extends State<IntercityRequestsScreen> with 
     if (items == null) return const Center(child: CircularProgressIndicator());
     if (items.isEmpty) {
       return AppEmptyState(
-        icon: Icons.campaign_outlined,
+        icon: AppIcons.megaphone,
         title: l10n.icReqMineEmpty,
         message: l10n.icReqMineEmptyHint,
       );
@@ -295,14 +296,14 @@ class _RequestTile extends StatelessWidget {
                 if (onOpenBooking != null)
                   TextButton.icon(
                     onPressed: onOpenBooking,
-                    icon: const Icon(Icons.confirmation_number_outlined),
+                    icon: const Icon(AppIcons.ticket),
                     label: Text(l10n.icReqOpenBooking),
                   ),
                 if (onRaise != null)
                   TextButton.icon(
                     key: ValueKey('ic_req_raise_${request.id}'),
                     onPressed: busy ? null : onRaise,
-                    icon: const Icon(Icons.trending_up_rounded),
+                    icon: const Icon(AppIcons.trendingUp),
                     label: Text(l10n.icReqRaise),
                   ),
                 if (onCancel != null)

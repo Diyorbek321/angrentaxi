@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/passenger/order_provider.dart';
 import 'package:angren_taxi/features/superapp/screens/order_detail_screen.dart';
 import 'package:angren_taxi/features/superapp/screens/vendor_order_detail_screen.dart';
@@ -437,7 +438,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                   children: [
                     if (!embedded) ...[
                       AgIconButton(
-                          icon: Icons.arrow_back_rounded,
+                          icon: AppIcons.arrowLeft,
                           onTap: () => Navigator.of(context).pop(),
                           semanticsLabel: context.l10n.saBack),
                       const SizedBox(width: kSpace3),
@@ -528,12 +529,12 @@ class _OrdersBody extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(kSpace4, kSpace6, kSpace4, 110),
         child: filter == _OrdersFilter.active
             ? AppEmptyState(
-                icon: Icons.local_taxi_rounded,
+                icon: AppIcons.taxi,
                 title: context.l10n.saOrdersNoActiveTitle,
                 message: context.l10n.saOrdersNoActiveMessage,
               )
             : AppEmptyState(
-                icon: Icons.receipt_long_rounded,
+                icon: AppIcons.receipt,
                 title: context.l10n.saOrdersNoHistoryTitle,
                 message: context.l10n.saOrdersNoHistoryMessage,
               ),
@@ -691,7 +692,7 @@ class _OrderCard extends StatelessWidget {
                 key: ValueKey('order-card-cancel-${order.id}'),
                 style: TextButton.styleFrom(foregroundColor: kErrorDeep),
                 onPressed: order.onCancel,
-                icon: const Icon(Icons.close_rounded, size: 18),
+                icon: const Icon(AppIcons.close, size: 18),
                 label: Text(context.l10n.saCancelOrderAction),
               ),
             ),
@@ -702,7 +703,7 @@ class _OrderCard extends StatelessWidget {
                 key: ValueKey('order-card-reorder-${order.id}'),
                 style: TextButton.styleFrom(foregroundColor: agGreenText),
                 onPressed: order.onReorder,
-                icon: const Icon(Icons.replay_rounded, size: 18),
+                icon: const Icon(AppIcons.replay, size: 18),
                 label: Text(context.l10n.saReorderAction),
               ),
             ),

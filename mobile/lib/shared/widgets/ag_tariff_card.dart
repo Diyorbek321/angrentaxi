@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/shared/widgets/app_pressable.dart';
 import 'package:flutter/material.dart';
@@ -51,7 +52,7 @@ const double _kBadgeFontSize = 9.5;
 /// Bo'sh joy qoldirish yaramaydi: kartalar qatorida bitta bo'shliq
 /// "yuklanmadi" emas, "bu tarif boshqacha" degan ma'no beradi.
 const Widget _kArtFallback = Icon(
-  Icons.local_taxi_rounded,
+  AppIcons.taxi,
   size: 28,
   color: kInkSubtle,
 );

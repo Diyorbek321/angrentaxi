@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/core/network/api_error.dart';
 import 'package:angren_taxi/features/intercity/data/intercity_repository.dart';
@@ -424,7 +425,7 @@ class _IntercityRequestScreenState extends State<IntercityRequestScreen> {
         IconButton(
           tooltip: l10n.icSeatsDecrease,
           onPressed: _seats > 1 ? () => _changed(() => _seats--) : null,
-          icon: const Icon(Icons.remove_circle_outline_rounded),
+          icon: const Icon(AppIcons.minusCircle),
         ),
         Text(
           '$_seats',
@@ -434,7 +435,7 @@ class _IntercityRequestScreenState extends State<IntercityRequestScreen> {
         IconButton(
           tooltip: l10n.icSeatsIncrease,
           onPressed: _seats < _maxSeats ? () => _changed(() => _seats++) : null,
-          icon: const Icon(Icons.add_circle_outline_rounded),
+          icon: const Icon(AppIcons.plusCircle),
         ),
       ],
     );
@@ -506,7 +507,7 @@ class _IntercityRequestScreenState extends State<IntercityRequestScreen> {
     final mode = _modeOf(pickup: pickup);
     final card = mode == _PlaceMode.atPoint
         ? IntercityPlaceCard(
-            icon: pickup ? Icons.trip_origin_rounded : Icons.flag_rounded,
+            icon: pickup ? AppIcons.originDot : AppIcons.flagFill,
             label: pickup ? l10n.icPickup : l10n.icDropoff,
             value: area.name,
             hint: l10n.icDropoffFixed(area.name),
@@ -559,7 +560,7 @@ class _IntercityRequestScreenState extends State<IntercityRequestScreen> {
           : l10n.icOutsideExtension(area.name, formatIntercityKm(extension.maxKm)),
     };
     return IntercityPlaceCard(
-      icon: pickup ? Icons.trip_origin_rounded : Icons.flag_rounded,
+      icon: pickup ? AppIcons.originDot : AppIcons.flagFill,
       label: pickup ? l10n.icPickup : l10n.icDropoff,
       value: value?.address ?? l10n.icChooseOnMap,
       hint: hint,
@@ -662,7 +663,7 @@ class _TimeBox extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: kSpace4, vertical: kSpace3),
           child: Row(
             children: [
-              const Icon(Icons.schedule_rounded, color: agGreenText, size: 20),
+              const Icon(AppIcons.clock, color: agGreenText, size: 20),
               const SizedBox(width: kSpace2),
               Expanded(
                 child: Column(

@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/trip/trip_chat_provider.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -113,7 +114,7 @@ class _TripChatScreenState extends State<TripChatScreen> {
 
                     if (provider.messages.isEmpty) {
                       return AppEmptyState(
-                        icon: Icons.chat_bubble_outline_rounded,
+                        icon: AppIcons.chat,
                         title: context.l10n.shTripChatEmpty,
                       );
                     }
@@ -247,7 +248,7 @@ class _Composer extends StatelessWidget {
                   color: kPrimary,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.send_rounded,
+                child: const Icon(AppIcons.send,
                     color: kOnPrimary, size: 20),
               ),
             ),

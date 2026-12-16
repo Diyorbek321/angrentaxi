@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
@@ -13,10 +14,10 @@ import 'package:flutter/material.dart';
 // ============================================================================
 
 enum TripOption {
-  childSeat('child_seat', Icons.child_friendly_rounded),
-  pet('pet', Icons.pets_rounded),
-  airConditioner('air_conditioner', Icons.ac_unit_rounded),
-  bigLuggage('big_luggage', Icons.luggage_rounded);
+  childSeat('child_seat', AppIcons.baby),
+  pet('pet', AppIcons.paw),
+  airConditioner('air_conditioner', AppIcons.snowflake),
+  bigLuggage('big_luggage', AppIcons.luggage);
 
   const TripOption(this.apiValue, this.icon);
 

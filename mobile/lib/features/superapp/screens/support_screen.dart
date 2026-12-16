@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
 import 'package:angren_taxi/features/support/screens/chat_screen.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -32,10 +33,10 @@ class SupportScreen extends StatelessWidget {
   static List<(IconData, String, String)> _faqs(BuildContext context) {
     final l10n = context.l10n;
     return [
-      (Icons.help_outline_rounded, l10n.saFaqCancelQ, l10n.saFaqCancelA),
-      (Icons.payments_rounded, l10n.saFaqPaymentQ, l10n.saFaqPaymentA),
-      (Icons.luggage_rounded, l10n.saFaqLostItemQ, l10n.saFaqLostItemA),
-      (Icons.star_rounded, l10n.saFaqComplaintQ, l10n.saFaqComplaintA),
+      (AppIcons.help, l10n.saFaqCancelQ, l10n.saFaqCancelA),
+      (AppIcons.cash, l10n.saFaqPaymentQ, l10n.saFaqPaymentA),
+      (AppIcons.luggage, l10n.saFaqLostItemQ, l10n.saFaqLostItemA),
+      (AppIcons.starFill, l10n.saFaqComplaintQ, l10n.saFaqComplaintA),
     ];
   }
 
@@ -78,7 +79,7 @@ class SupportScreen extends StatelessWidget {
                             decoration: BoxDecoration(
                                 color: agOnCta.withValues(alpha: 0.22),
                                 borderRadius: BorderRadius.circular(kRadiusMd)),
-                            child: const Icon(Icons.forum_rounded,
+                            child: const Icon(AppIcons.chats,
                                 color: agOnCta, size: 27),
                           ),
                           const SizedBox(width: kSpace3),
@@ -99,7 +100,7 @@ class SupportScreen extends StatelessWidget {
                               ],
                             ),
                           ),
-                          const Icon(Icons.arrow_forward_rounded,
+                          const Icon(AppIcons.arrowRight,
                               color: agOnCta, size: 24),
                         ],
                       ),
@@ -111,7 +112,7 @@ class SupportScreen extends StatelessWidget {
                   children: [
                     Expanded(
                         child: _QuickCard(
-                            icon: Icons.call_rounded,
+                            icon: AppIcons.phone,
                             bg: agTint,
                             // `agTint` yuzada ma'noli yashil — `agPrimary`.
                             color: agPrimary,
@@ -125,7 +126,7 @@ class SupportScreen extends StatelessWidget {
                     const SizedBox(width: kSpace3),
                     Expanded(
                         child: _QuickCard(
-                            icon: Icons.send_rounded,
+                            icon: AppIcons.send,
                             bg: kInfoLight,
                             color: kInfoDeep,
                             title: 'Telegram',

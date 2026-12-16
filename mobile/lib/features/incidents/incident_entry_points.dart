@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/incidents/screens/my_incidents_screen.dart';
 import 'package:angren_taxi/features/incidents/screens/report_incident_screen.dart';
@@ -36,7 +37,7 @@ class IncidentComplaintLink extends StatelessWidget {
       child: TextButton.icon(
         key: const ValueKey('incident-complaint-link'),
         onPressed: () => openIncidentReport(context, args),
-        icon: const Icon(Icons.flag_outlined, size: 18, color: kErrorDeep),
+        icon: const Icon(AppIcons.flag, size: 18, color: kErrorDeep),
         label: Text(
           context.l10n.incComplainAction,
           style: const TextStyle(color: kErrorDeep, fontWeight: FontWeight.w700),

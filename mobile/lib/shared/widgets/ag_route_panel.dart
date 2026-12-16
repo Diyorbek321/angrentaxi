@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -398,7 +399,7 @@ class _SwapButton extends StatelessWidget {
             border: Border.all(color: kLineInteractive),
           ),
           child: Icon(
-            Icons.swap_vert_rounded,
+            AppIcons.swapVert,
             size: _kSwapIconSize,
             color: enabled ? kInk : kInkSubtle,
           ),

@@ -9,6 +9,7 @@
 // ApiClient mocktail bilan almashtiriladi (driver_wallet_withdraw_test.dart
 // dagi naqsh). Baho `sl<ApiClient>()` orqali, chaqim esa OrderProvider
 // orqali ketgani uchun bitta mock ikkala yo'lga ham beriladi.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
@@ -129,7 +130,7 @@ void main() {
   /// Beshinchi yulduzni bosadi — chaqimsiz ham, chaqim bilan ham baho
   /// bo'lmasa "Yuborish" ishlamaydi.
   Future<void> rateFiveStars(WidgetTester tester) async {
-    await tester.tap(find.byIcon(Icons.star_outline_rounded).at(4));
+    await tester.tap(find.byIcon(AppIcons.star).at(4));
     await tester.pumpAndSettle();
   }
 

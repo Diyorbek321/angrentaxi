@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/driver/driver_provider.dart';
 import 'package:angren_taxi/features/driver/service_wording.dart';
@@ -150,7 +151,7 @@ class _ArrivedScreenState extends State<ArrivedScreen> {
         children: [
           // Mint tint ustidagi matn/ikona — kPrimary (mint o'zi 2.12:1).
           const ExcludeSemantics(
-            child: Icon(Icons.location_on, color: kPrimary, size: 48),
+            child: Icon(AppIcons.pin, color: kPrimary, size: 48),
           ),
           const SizedBox(height: kSpace2),
           Text(
@@ -273,7 +274,7 @@ class _ArrivedScreenState extends State<ArrivedScreen> {
                 // ikona uchun juda och (2.15:1), u faqat chegara/to'ldirish.
                 ExcludeSemantics(
                   child: Icon(
-                    billing ? Icons.timer : Icons.timer_outlined,
+                    billing ? AppIcons.timer : AppIcons.timer,
                     color: billing ? kWarningDeep : kInkMuted,
                     size: 22,
                   ),
@@ -347,10 +348,10 @@ class _ArrivedScreenState extends State<ArrivedScreen> {
             ),
           ),
           const SizedBox(height: kSpace3),
-          _buildInfoRow(Icons.radio_button_checked, kPrimary,
+          _buildInfoRow(AppIcons.radioOn, kPrimary,
               wording.pickupTitle, order.pickup.address),
           const SizedBox(height: kSpace2),
-          _buildInfoRow(Icons.location_on, kError, wording.dropoffTitle,
+          _buildInfoRow(AppIcons.pin, kError, wording.dropoffTitle,
               order.dropoffLabel),
           const Divider(height: kSpace5, color: kLine),
           // ⚠️ YORLIQ EGILADI, SUMMA EGILMAYDI. Qator `spaceBetween` bilan
@@ -464,13 +465,13 @@ class _ArrivedScreenState extends State<ArrivedScreen> {
               onPressed: () => provider.markVendorPaid(),
               isLoading: provider.state == DriverProviderState.loading,
               height: kControlHeightDriver,
-              icon: const Icon(Icons.storefront_outlined, color: kOnPrimary),
+              icon: const Icon(AppIcons.market, color: kOnPrimary),
             )
           else
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.check_circle, color: kPrimary),
+                const Icon(AppIcons.checkCircleFill, color: kPrimary),
                 const SizedBox(width: kSpace2),
                 Text(
                   context.l10n.drvVendorPaidDone,
@@ -486,7 +487,7 @@ class _ArrivedScreenState extends State<ArrivedScreen> {
           onPressed: mustPayVendor ? null : _onStartTrip,
           isLoading: !mustPayVendor && provider.state == DriverProviderState.loading,
           height: kControlHeightDriver,
-          icon: const Icon(Icons.play_arrow, color: kOnPrimary),
+          icon: const Icon(AppIcons.play, color: kOnPrimary),
         ),
         if (mustPayVendor) ...[
           const SizedBox(height: kSpace2),

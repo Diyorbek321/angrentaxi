@@ -1,4 +1,5 @@
 import 'package:angren_taxi/core/config/app_haptics.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/models/cart_item.dart';
 import 'package:angren_taxi/features/superapp/screens/cart_screen.dart';
 import 'package:angren_taxi/features/superapp/state/food_provider.dart';
@@ -239,7 +240,7 @@ class _RestaurantDetailScreenState extends State<RestaurantDetailScreen> {
                   padding: const EdgeInsets.fromLTRB(kSpace4, kSpace4, kSpace4, 120),
                   sliver: SliverToBoxAdapter(
                     child: AppEmptyState(
-                      icon: Icons.restaurant_menu_rounded,
+                      icon: AppIcons.foodMenu,
                       title: context.l10n.saMenuEmptyTitle,
                       message: context.l10n.saMenuEmptyMessage,
                       compact: true,
@@ -313,7 +314,7 @@ class _HeroAppBar extends StatelessWidget {
         padding: const EdgeInsets.only(left: kSpace4),
         child: Center(
           child: AgIconButton(
-            icon: Icons.arrow_back_rounded,
+            icon: AppIcons.arrowLeft,
             onTap: () => Navigator.of(context).pop(),
             semanticsLabel: context.l10n.saBack,
             background: agSurface,
@@ -334,7 +335,7 @@ class _HeroAppBar extends StatelessWidget {
                     color: agOrange,
                     alignment: Alignment.center,
                     child: ExcludeSemantics(
-                      child: Icon(Icons.restaurant_rounded, size: 80, color: agOnPrimary.withValues(alpha: 0.7)),
+                      child: Icon(AppIcons.food, size: 80, color: agOnPrimary.withValues(alpha: 0.7)),
                     ),
                   ),
                 ),
@@ -384,7 +385,7 @@ class _RestaurantInfo extends StatelessWidget {
             const SizedBox(height: kSpace2),
             Row(
               children: [
-                const ExcludeSemantics(child: Icon(Icons.location_on_rounded, size: 17, color: agSubtle)),
+                const ExcludeSemantics(child: Icon(AppIcons.pin, size: 17, color: agSubtle)),
                 const SizedBox(width: kSpace2),
                 Expanded(
                   child: Text(r.address!,
@@ -622,7 +623,7 @@ class DishTile extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(kRadiusSm),
                                       boxShadow: agCtaShadow,
                                     ),
-                                    child: const Icon(Icons.add_rounded, color: agOnPrimary, size: 22),
+                                    child: const Icon(AppIcons.plus, color: agOnPrimary, size: 22),
                                   ),
                                 ),
                               ),

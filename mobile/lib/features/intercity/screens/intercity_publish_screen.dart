@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/intercity/data/intercity_repository.dart';
 import 'package:angren_taxi/features/intercity/intercity_driver_policy.dart';
@@ -224,7 +225,7 @@ class _IntercityPublishScreenState extends State<IntercityPublishScreen> {
     }
     final route = _route;
     if (route == null) {
-      return AppEmptyState(icon: Icons.route_rounded, title: l10n.icNoRoutes);
+      return AppEmptyState(icon: AppIcons.route, title: l10n.icNoRoutes);
     }
     return ListView(
       padding: const EdgeInsets.all(kSpace4),
@@ -248,7 +249,7 @@ class _IntercityPublishScreenState extends State<IntercityPublishScreen> {
         OutlinedButton.icon(
           key: const ValueKey('ic_publish_departure'),
           onPressed: _busy ? null : _pickDeparture,
-          icon: const Icon(Icons.schedule_rounded),
+          icon: const Icon(AppIcons.clock),
           label: Text(
             _departure == null
                 ? l10n.icDrvPickDeparture

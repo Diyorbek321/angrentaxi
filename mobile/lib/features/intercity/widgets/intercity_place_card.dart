@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
 import 'package:flutter/material.dart';
 
@@ -69,7 +70,7 @@ class IntercityPlaceCard extends StatelessWidget {
                 ),
               ),
               if (onTap != null)
-                const Icon(Icons.chevron_right_rounded, color: agMuted),
+                const Icon(AppIcons.chevronRight, color: agMuted),
             ],
           ),
         ),

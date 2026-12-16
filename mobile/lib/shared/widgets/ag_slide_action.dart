@@ -1,4 +1,5 @@
 import 'package:angren_taxi/core/config/app_haptics.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_motion.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:flutter/material.dart';
@@ -54,7 +55,7 @@ class AgSlideAction extends StatefulWidget {
     required this.label,
     required this.onCompleted,
     this.enabled = true,
-    this.icon = Icons.chevron_right_rounded,
+    this.icon = AppIcons.chevronRight,
   });
 
   /// Yo'lak markazidagi yozuv. Amalni TO'LIQ nomlashi kerak ("Safarni

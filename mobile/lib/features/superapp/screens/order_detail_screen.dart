@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/passenger/screens/receipt_screen.dart';
 import 'package:angren_taxi/features/safety/call_relay.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
@@ -60,10 +61,10 @@ class OrderDetailScreen extends StatelessWidget {
                         child: ExcludeSemantics(
                           child: Icon(
                             _isCancelled
-                                ? Icons.cancel_rounded
+                                ? AppIcons.xCircleFill
                                 : (_isFinished
-                                      ? Icons.check_circle_rounded
-                                      : Icons.local_taxi_rounded),
+                                      ? AppIcons.checkCircleFill
+                                      : AppIcons.taxi),
                             color: _isCancelled ? agSubtle : agGreenText,
                             size: 25,
                           ),
@@ -142,7 +143,7 @@ class OrderDetailScreen extends StatelessWidget {
                             shape: BoxShape.circle,
                           ),
                           child: const ExcludeSemantics(
-                            child: Icon(Icons.person_rounded, color: agSubtle, size: 24),
+                            child: Icon(AppIcons.userFill, color: agSubtle, size: 24),
                           ),
                         ),
                         const SizedBox(width: kSpace3),
@@ -177,7 +178,7 @@ class OrderDetailScreen extends StatelessWidget {
                         // Faqat faol safarda, ilova orqali (raqam javobda yo'q, §4).
                         if (order.callRelayOpen)
                           AgIconButton(
-                            icon: Icons.call_rounded,
+                            icon: AppIcons.phone,
                             onTap: () => callViaRelay(context, order.id),
                             semanticsLabel: context.l10n.saCallDriver,
                           ),
@@ -227,7 +228,7 @@ class OrderDetailScreen extends StatelessWidget {
                   const SizedBox(height: kSpace4),
                   AppOutlinedButton(
                     label: context.l10n.saViewReceipt,
-                    icon: const Icon(Icons.receipt_long_rounded, size: 18),
+                    icon: const Icon(AppIcons.receipt, size: 18),
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) => ReceiptScreen(orderId: order.id),

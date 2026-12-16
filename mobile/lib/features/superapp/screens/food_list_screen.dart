@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/screens/cart_screen.dart';
 import 'package:angren_taxi/features/superapp/screens/restaurant_detail_screen.dart';
 import 'package:angren_taxi/features/superapp/state/food_provider.dart';
@@ -56,7 +57,7 @@ class _FoodListScreenState extends State<FoodListScreen> {
                   )
                 else if (food.restaurants.isEmpty)
                   AppEmptyState(
-                    icon: Icons.storefront_outlined,
+                    icon: AppIcons.market,
                     title: context.l10n.saFoodNoRestaurantsTitle,
                     message: context.l10n.saFoodNoRestaurantsMessage,
                     actionLabel: context.l10n.saRefresh,
@@ -131,7 +132,7 @@ class _FoodHeader extends StatelessWidget {
       ),
       child: Row(
         children: [
-          AgIconButton(icon: Icons.arrow_back_rounded, onTap: () => Navigator.of(context).pop(), semanticsLabel: context.l10n.saBack),
+          AgIconButton(icon: AppIcons.arrowLeft, onTap: () => Navigator.of(context).pop(), semanticsLabel: context.l10n.saBack),
           const SizedBox(width: kSpace3),
           Expanded(
             child: Column(
@@ -149,7 +150,7 @@ class _FoodHeader extends StatelessWidget {
             ),
           ),
           AgIconButton(
-            icon: Icons.shopping_bag_outlined,
+            icon: AppIcons.bag,
             onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CartScreen())),
             badge: cartCount > 0 ? '$cartCount' : null,
             semanticsLabel: cartCount > 0
@@ -195,7 +196,7 @@ class _FoodCard extends StatelessWidget {
                       placeholder: Container(
                         color: agOrange,
                         child: ExcludeSemantics(
-                          child: Icon(Icons.restaurant_rounded,
+                          child: Icon(AppIcons.food,
                               size: 48, color: agOnPrimary.withValues(alpha: 0.7)),
                         ),
                       ),

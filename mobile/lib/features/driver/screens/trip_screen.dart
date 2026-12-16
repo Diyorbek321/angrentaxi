@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:angren_taxi/core/config/app_config.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/config/map_style.dart';
@@ -534,7 +535,7 @@ class _TripScreenState extends State<TripScreen> {
           children: [
             // Yorug' fonda ma'noli yashil — kPrimary (mint 2.12:1).
             const ExcludeSemantics(
-              child: Icon(Icons.check_circle, color: kPrimary, size: 64),
+              child: Icon(AppIcons.checkCircleFill, color: kPrimary, size: 64),
             ),
             const SizedBox(height: kSpace4),
             Text(
@@ -725,7 +726,7 @@ class _TripScreenState extends State<TripScreen> {
               ),
               const SizedBox(height: kSpace5),
               _buildMenuAction(
-                icon: Icons.sos_rounded,
+                icon: AppIcons.sos,
                 label: context.l10n.drvEmergencySos,
                 // kErrorDeep oq ustida 6.47:1 — ikonka ham, yozuv ham.
                 foreground: kErrorDeep,
@@ -738,7 +739,7 @@ class _TripScreenState extends State<TripScreen> {
               if (order.taxiPenaltiesApply) ...[
                 const SizedBox(height: kSpace3),
                 _buildMenuAction(
-                  icon: Icons.car_crash_rounded,
+                  icon: AppIcons.carFront,
                   label: context.l10n.drvInterruptAction,
                   foreground: kInk,
                   onTap: () {
@@ -807,7 +808,7 @@ class _TripScreenState extends State<TripScreen> {
               ),
               // kInkSubtle FAQAT ikonkada — yozuvda hech qachon.
               const Icon(
-                Icons.chevron_right_rounded,
+                AppIcons.chevronRight,
                 color: kInkSubtle,
                 size: 20,
               ),
@@ -1048,7 +1049,7 @@ class _TripScreenState extends State<TripScreen> {
               ),
             ],
           ),
-          child: const Icon(Icons.sos_rounded, color: kOnPrimary, size: 24),
+          child: const Icon(AppIcons.sos, color: kOnPrimary, size: 24),
         ),
       ),
     );
@@ -1179,7 +1180,7 @@ class _TripScreenState extends State<TripScreen> {
       driver: true,
       items: [
         AgActionItem(
-          icon: Icons.call_rounded,
+          icon: AppIcons.phone,
           label: context.l10n.drvCall,
           // Raqam kelmagan buyurtmada tugma o'z o'rnida qoladi, lekin
           // bosilmaydi — yo'qolib qolsa qolgan nishonlar siljib ketardi va
@@ -1187,12 +1188,12 @@ class _TripScreenState extends State<TripScreen> {
           onTap: order.callRelayOpen ? () => _callClient(order) : null,
         ),
         AgActionItem(
-          icon: Icons.chat_bubble_outline_rounded,
+          icon: AppIcons.chat,
           label: context.l10n.drvMessage,
           onTap: () => _openChat(order),
         ),
         AgActionItem(
-          icon: Icons.more_horiz_rounded,
+          icon: AppIcons.more,
           label: context.l10n.drvMenu,
           onTap: () => _showTripMenu(order),
         ),
@@ -1205,7 +1206,7 @@ class _TripScreenState extends State<TripScreen> {
       child: Row(
         children: [
           const ExcludeSemantics(
-            child: Icon(Icons.location_on, color: kError, size: 24),
+            child: Icon(AppIcons.pin, color: kError, size: 24),
           ),
           const SizedBox(width: kSpace3),
           Expanded(
@@ -1253,7 +1254,7 @@ class _TripScreenState extends State<TripScreen> {
             child: CircleAvatar(
               radius: 20,
               backgroundColor: kSurface2,
-              child: Icon(Icons.person_rounded, color: kInkMuted),
+              child: Icon(AppIcons.userFill, color: kInkMuted),
             ),
           ),
           const SizedBox(width: kSpace3),

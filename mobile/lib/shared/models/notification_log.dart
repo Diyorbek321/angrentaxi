@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
@@ -96,17 +97,17 @@ extension NotificationLogPresentation on NotificationLog {
     switch (event) {
       case NotificationEvent.orderAccepted:
       case NotificationEvent.newOrderOffer:
-        return Icons.local_taxi_rounded;
+        return AppIcons.taxi;
       case NotificationEvent.driverArrived:
-        return Icons.pin_drop_rounded;
+        return AppIcons.mapPinned;
       case NotificationEvent.tripCompleted:
-        return Icons.flag_rounded;
+        return AppIcons.flagFill;
       case NotificationEvent.orderCancelled:
-        return Icons.cancel_rounded;
+        return AppIcons.xCircleFill;
       case NotificationEvent.supportReply:
-        return Icons.support_agent_rounded;
+        return AppIcons.support;
       case NotificationEvent.unknown:
-        return Icons.notifications_rounded;
+        return AppIcons.bell;
     }
   }
 

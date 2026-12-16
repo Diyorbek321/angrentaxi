@@ -1,5 +1,6 @@
 // "Tez foyda" to'plami: yana buyurtma qilish rejasi, bepul yetkazish
 // chegarasi va saqlangan manzil tafsilotlari.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
 import 'package:angren_taxi/features/superapp/models/cart_item.dart';
@@ -14,7 +15,7 @@ import 'package:mocktail/mocktail.dart';
 class _MockApiClient extends Mock implements ApiClient {}
 
 CartItem _item(String id, double price) =>
-    CartItem(id: id, name: id, price: price, qty: 1, icon: Icons.fastfood, color: Colors.orange);
+    CartItem(id: id, name: id, price: price, qty: 1, icon: AppIcons.hamburger, color: Colors.orange);
 
 CartItem _line(String id, int qty) => _item(id, 0).copyWith(qty: qty);
 

@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/state/promo_code_controller.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -77,7 +78,7 @@ class _PromoCodeFieldState extends State<PromoCodeField> {
               Row(
                 children: [
                   const ExcludeSemantics(
-                    child: Icon(Icons.local_offer_rounded, color: agGreenText, size: 20),
+                    child: Icon(AppIcons.tag, color: agGreenText, size: 20),
                   ),
                   const SizedBox(width: kSpace2),
                   Expanded(
@@ -96,7 +97,7 @@ class _PromoCodeFieldState extends State<PromoCodeField> {
               if (applied)
                 Row(
                   children: [
-                    const Icon(Icons.check_circle_rounded, color: agGreenText, size: 20),
+                    const Icon(AppIcons.checkCircleFill, color: agGreenText, size: 20),
                     const SizedBox(width: kSpace2),
                     Expanded(
                       child: Text(

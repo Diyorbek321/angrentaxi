@@ -267,7 +267,7 @@ void main() {
       (tester) async {
     await pumpOrders(tester);
 
-    expect(find.byIcon(Icons.local_taxi_rounded), findsWidgets);
+    expect(find.byIcon(AppIcons.taxi), findsWidgets);
     expect(find.textContaining("yo'q"), findsWidgets);
   });
 

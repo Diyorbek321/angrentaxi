@@ -15,6 +15,7 @@
 // LocationService is faked via GetIt (`sl`) so TripScreen's initState map
 // centering doesn't touch the real geolocator platform channel.
 import 'dart:async';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/location/location_service.dart';
 import 'package:angren_taxi/core/location/route_service.dart';
@@ -255,8 +256,8 @@ void main() {
 
       await pumpTripScreen(tester);
 
-      expect(find.byIcon(Icons.chat_bubble_outline_rounded), findsOneWidget);
-      await tester.tap(find.byIcon(Icons.chat_bubble_outline_rounded));
+      expect(find.byIcon(AppIcons.chat), findsOneWidget);
+      await tester.tap(find.byIcon(AppIcons.chat));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
@@ -276,8 +277,8 @@ void main() {
   testWidgets('tapping the SOS button opens the confirmation sheet', (tester) async {
     await pumpTripScreen(tester);
 
-    expect(find.byIcon(Icons.sos_rounded), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.sos_rounded));
+    expect(find.byIcon(AppIcons.sos), findsOneWidget);
+    await tester.tap(find.byIcon(AppIcons.sos));
     await tester.pumpAndSettle();
 
     expect(find.text('Favqulodda yordam'), findsOneWidget);
@@ -312,7 +313,7 @@ void main() {
 
       await pumpTripScreen(tester);
 
-      await tester.tap(find.byIcon(Icons.sos_rounded));
+      await tester.tap(find.byIcon(AppIcons.sos));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Dispetcherlarga xabar berish'));
@@ -377,7 +378,7 @@ void main() {
         ),
       );
 
-      await tester.tap(find.byIcon(Icons.sos_rounded));
+      await tester.tap(find.byIcon(AppIcons.sos));
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Dispetcherlarga xabar berish'));

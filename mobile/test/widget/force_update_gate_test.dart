@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/update/app_update.dart';
 import 'package:angren_taxi/core/update/force_update_gate.dart';
 import 'package:angren_taxi/l10n/gen/app_localizations.dart';
@@ -42,7 +43,7 @@ void main() {
     expect(find.text('ilova'), findsOneWidget);
     expect(find.text('Ilovaning yangi versiyasi chiqdi'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.close_rounded));
+    await tester.tap(find.byIcon(AppIcons.close));
     await tester.pump();
     expect(find.text('Ilovaning yangi versiyasi chiqdi'), findsNothing);
   });

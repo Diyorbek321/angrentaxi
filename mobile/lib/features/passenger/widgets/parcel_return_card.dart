@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/models/order.dart';
@@ -45,7 +46,7 @@ class ParcelReturnCard extends StatelessWidget {
           Row(
             children: [
               const ExcludeSemantics(
-                child: Icon(Icons.assignment_return_rounded, color: kWarningDeep, size: 22),
+                child: Icon(AppIcons.boxReturn, color: kWarningDeep, size: 22),
               ),
               const SizedBox(width: kSpace2),
               Expanded(

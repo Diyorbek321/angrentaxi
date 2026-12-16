@@ -10,6 +10,7 @@
 // TENG bo'lishi shart. Checkout'da paydo bo'ladigan "kutilmagan haq" —
 // savat tashlashning birinchi sababi, shuning uchun bu shart testda
 // qulflanadi, izohda emas.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/features/superapp/models/cart_item.dart';
@@ -31,7 +32,7 @@ const _somsa = CartItem(
   name: 'Somsa',
   price: 12000,
   qty: 2, // 24 000
-  icon: Icons.lunch_dining_rounded,
+  icon: AppIcons.hamburger,
   color: kPrimary,
 );
 
@@ -40,7 +41,7 @@ const _cola = CartItem(
   name: 'Cola 0.5',
   price: 8000,
   qty: 1, // 8 000
-  icon: Icons.local_drink_rounded,
+  icon: AppIcons.cupSoda,
   color: kPrimary,
 );
 

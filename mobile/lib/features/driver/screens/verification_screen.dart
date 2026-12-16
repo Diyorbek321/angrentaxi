@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_platform.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/platform/secure_screen.dart';
@@ -87,13 +88,13 @@ class _DriverVerificationScreenState extends State<DriverVerificationScreen> {
                   ),
                   const SizedBox(height: kSpace2),
                   ListTile(
-                    leading: const Icon(Icons.photo_camera_outlined),
+                    leading: const Icon(AppIcons.camera),
                     title: Text(context.l10n.drvCamera),
                     onTap: () =>
                         Navigator.of(sheetContext).pop(ImageSource.camera),
                   ),
                   ListTile(
-                    leading: const Icon(Icons.photo_library_outlined),
+                    leading: const Icon(AppIcons.images),
                     title: Text(context.l10n.drvGallery),
                     onTap: () =>
                         Navigator.of(sheetContext).pop(ImageSource.gallery),
@@ -168,7 +169,7 @@ class _DriverVerificationScreenState extends State<DriverVerificationScreen> {
           const SizedBox(height: kSpace10),
           AppEmptyState(
             key: const ValueKey('verification_empty'),
-            icon: Icons.verified_outlined,
+            icon: AppIcons.badgeCheck,
             title: context.l10n.drvVerificationEmptyTitle,
             message: context.l10n.drvVerificationEmptyMessage,
           ),
@@ -186,7 +187,7 @@ class _DriverVerificationScreenState extends State<DriverVerificationScreen> {
             child: _VerificationBanner(
               key: const ValueKey('verification_blocked_banner'),
               tone: AppStatusTone.danger,
-              icon: Icons.block_rounded,
+              icon: AppIcons.ban,
               title: context.l10n.drvGoOnlineBlocked,
               message: verification.blockedReason ??
                   context.l10n.drvVerificationIncomplete,
@@ -198,7 +199,7 @@ class _DriverVerificationScreenState extends State<DriverVerificationScreen> {
             child: _VerificationBanner(
               key: const ValueKey('verification_due_soon_banner'),
               tone: AppStatusTone.warning,
-              icon: Icons.schedule_rounded,
+              icon: AppIcons.clock,
               title: context.l10n.drvDeadlineApproaching,
               // Bloklamaydi — haydovchi ishlashda davom etadi.
               message: context.l10n.drvDocsExpiringSoon,
@@ -450,7 +451,7 @@ class _VerificationItemCard extends StatelessWidget {
               children: [
                 ExcludeSemantics(
                   child: Icon(
-                    Icons.event_outlined,
+                    AppIcons.calendar,
                     size: 14,
                     color: _deadlineColor,
                   ),
@@ -497,7 +498,7 @@ class _VerificationItemCard extends StatelessWidget {
               label: actionLabel,
               height: kControlHeightSm,
               icon: const Icon(
-                Icons.photo_camera_outlined,
+                AppIcons.camera,
                 size: 18,
                 color: kOnPrimary,
               ),
@@ -510,7 +511,7 @@ class _VerificationItemCard extends StatelessWidget {
               label: actionLabel,
               height: kControlHeightSm,
               icon: const Icon(
-                Icons.photo_camera_outlined,
+                AppIcons.camera,
                 size: 18,
                 color: kInk,
               ),

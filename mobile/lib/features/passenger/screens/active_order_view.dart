@@ -1,4 +1,5 @@
 import 'package:angren_taxi/core/config/app_haptics.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_motion.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
@@ -538,7 +539,7 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
     return AgActionRow(
       items: [
         AgActionItem(
-          icon: Icons.phone_rounded,
+          icon: AppIcons.phone,
           label: context.l10n.paxCall,
           // Raqam javobda kelmaydi — server faol safarda beradi (§4).
           onTap: driver == null || !order.callRelayOpen
@@ -546,12 +547,12 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
               : () => callViaRelay(context, order.id),
         ),
         AgActionItem(
-          icon: Icons.chat_bubble_outline_rounded,
+          icon: AppIcons.chat,
           label: context.l10n.paxMessage,
           onTap: driver == null ? null : () => _openChat(order),
         ),
         AgActionItem(
-          icon: Icons.ios_share_rounded,
+          icon: AppIcons.share,
           label: context.l10n.paxReferralShare,
           onTap: () => _shareTrip(order),
         ),
@@ -589,7 +590,7 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
             minimumSize: const Size.fromHeight(kControlHeightSm),
           ),
           onPressed: enabled ? _confirmCancel : null,
-          icon: const Icon(Icons.close_rounded, size: 20),
+          icon: const Icon(AppIcons.close, size: 20),
           label: Text(context.l10n.paxCancelTrip),
         ),
         if (!allowed)
@@ -642,7 +643,7 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
                   ),
                 ],
               ),
-              child: const Icon(Icons.sos_rounded, color: kOnPrimary, size: 20),
+              child: const Icon(AppIcons.sos, color: kOnPrimary, size: 20),
             ),
           ),
         ),
@@ -896,7 +897,7 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      const Icon(Icons.local_taxi_rounded, size: 28, color: kOnMint),
+                      const Icon(AppIcons.taxi, size: 28, color: kOnMint),
                       const SizedBox(height: 2),
                       Text(
                         car,
@@ -1041,7 +1042,7 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
             children: [
               ExcludeSemantics(
                 child: Icon(
-                  billing ? Icons.timer : Icons.timer_outlined,
+                  billing ? AppIcons.timer : AppIcons.timer,
                   size: 18,
                   color: accent,
                 ),
@@ -1203,7 +1204,7 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
                   ],
                   const ExcludeSemantics(
                     child:
-                        Icon(Icons.star_rounded, color: kWarningDeep, size: 16),
+                        Icon(AppIcons.starFill, color: kWarningDeep, size: 16),
                   ),
                   const SizedBox(width: kSpace1),
                   Text(
@@ -1232,7 +1233,7 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
         Row(
           children: [
             const ExcludeSemantics(
-              child: Icon(Icons.location_on, color: kPrimary, size: 18),
+              child: Icon(AppIcons.pin, color: kPrimary, size: 18),
             ),
             const SizedBox(width: kSpace2),
             Expanded(
@@ -1249,7 +1250,7 @@ class _ActiveOrderViewState extends State<ActiveOrderView> {
         Row(
           children: [
             const ExcludeSemantics(
-              child: Icon(Icons.flag, color: kError, size: 18),
+              child: Icon(AppIcons.flagFill, color: kError, size: 18),
             ),
             const SizedBox(width: kSpace2),
             Expanded(

@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/models/vendor_promotion.dart';
@@ -178,7 +179,7 @@ class _DealCard extends StatelessWidget {
                       placeholder: Container(
                         color: deal.isRestaurant ? agOrange : agPurple,
                         child: Icon(
-                          deal.isRestaurant ? Icons.restaurant_rounded : Icons.storefront_rounded,
+                          deal.isRestaurant ? AppIcons.food : AppIcons.market,
                           color: agOnPrimary.withValues(alpha: 0.85),
                           size: 34,
                         ),

@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/models/cart_item.dart';
 import 'package:angren_taxi/features/superapp/screens/checkout_screen.dart';
 import 'package:angren_taxi/features/superapp/state/superapp_provider.dart';
@@ -71,7 +72,7 @@ class _EmptyCart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppEmptyState(
-      icon: Icons.shopping_bag_outlined,
+      icon: AppIcons.bag,
       title: context.l10n.saCartEmptyTitle,
       message: context.l10n.saCartEmptyMessage,
       actionLabel: context.l10n.saGoToHome,
@@ -292,7 +293,7 @@ class _CartRow extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 _QtyButton(
-                  icon: Icons.remove_rounded,
+                  icon: AppIcons.minus,
                   color: agText,
                   semanticsLabel: context.l10n.saQtyDecrease,
                   onTap: onDec,
@@ -301,7 +302,7 @@ class _CartRow extends StatelessWidget {
                     style: const TextStyle(
                         fontWeight: FontWeight.w800, fontSize: kFontBody, color: agText)),
                 _QtyButton(
-                  icon: Icons.add_rounded,
+                  icon: AppIcons.plus,
                   color: agGreenText,
                   semanticsLabel: context.l10n.saQtyIncrease,
                   onTap: onInc,

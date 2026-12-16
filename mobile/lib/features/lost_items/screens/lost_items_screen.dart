@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
@@ -123,7 +124,7 @@ class _LostItemsScreenState extends State<LostItemsScreen> {
     if (_error != null) return AppErrorState(message: _error!, onRetry: _load);
     if (_items.isEmpty) {
       return AppEmptyState(
-        icon: Icons.inventory_2_outlined,
+        icon: AppIcons.box,
         title: context.l10n.saLostItemsEmptyTitle,
         message: widget.isDriver
             ? context.l10n.saLostItemsEmptyDriver

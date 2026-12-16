@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/passenger/order_provider.dart';
@@ -105,7 +106,7 @@ class _ScheduledOrdersScreenState extends State<ScheduledOrdersScreen> {
           final orders = provider.scheduledOrders;
           if (orders.isEmpty) {
             return AppEmptyState(
-              icon: Icons.schedule_rounded,
+              icon: AppIcons.clock,
               title: context.l10n.paxScheduledEmptyTitle,
               message: context.l10n.paxScheduledEmptyBody,
             );
@@ -152,7 +153,7 @@ class _ScheduledCard extends StatelessWidget {
           Row(
             children: [
               const ExcludeSemantics(
-                child: Icon(Icons.schedule_rounded, size: 20, color: kPrimary),
+                child: Icon(AppIcons.clock, size: 20, color: kPrimary),
               ),
               const SizedBox(width: kSpace2),
               Expanded(

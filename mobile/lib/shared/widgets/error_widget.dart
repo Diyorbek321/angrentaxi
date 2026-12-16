@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/widgets/app_empty_state.dart';
@@ -50,7 +51,7 @@ class AppErrorState extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               AppStateIllustration(
-                icon: icon ?? Icons.cloud_off_rounded,
+                icon: icon ?? AppIcons.cloudOff,
                 size: iconBox,
                 iconSize: compact ? 30 : 40,
                 tone: AppStateTone.error,
@@ -150,7 +151,7 @@ class InlineErrorWidget extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Icon(Icons.error_outline_rounded, color: kError, size: 20),
+            const Icon(AppIcons.alertCircle, color: kError, size: 20),
             const SizedBox(width: kSpace2),
             Expanded(
               child: Text(

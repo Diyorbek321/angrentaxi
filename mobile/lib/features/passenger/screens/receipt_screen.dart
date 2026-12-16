@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
@@ -196,7 +197,7 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
 
     if (_forbidden) {
       return AppEmptyState(
-        icon: Icons.lock_outline_rounded,
+        icon: AppIcons.lock,
         title: context.l10n.paxReceiptForbiddenTitle,
         message: context.l10n.paxReceiptForbiddenBody,
         actionLabel: context.l10n.paxBack,
@@ -235,7 +236,7 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
           const SizedBox(height: kSpace5),
           AppOutlinedButton(
             label: context.l10n.paxReferralCopy,
-            icon: const Icon(Icons.copy_rounded, size: 18),
+            icon: const Icon(AppIcons.copy, size: 18),
             onPressed: () => _copyReceipt(receipt),
             semanticsLabel: context.l10n.paxReceiptCopySemantics,
           ),
@@ -243,7 +244,7 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
             const SizedBox(height: kSpace3),
             AppOutlinedButton(
               label: context.l10n.paxLostItemButton,
-              icon: const Icon(Icons.inventory_2_outlined, size: 18),
+              icon: const Icon(AppIcons.box, size: 18),
               onPressed: () => _reportLostItem(receipt),
             ),
           ],
@@ -253,7 +254,7 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
             AppOutlinedButton(
               key: const ValueKey('receipt-incident-button'),
               label: context.l10n.incProblemButton,
-              icon: const Icon(Icons.flag_outlined, size: 18),
+              icon: const Icon(AppIcons.flag, size: 18),
               onPressed: () => openIncidentReport(
                 context,
                 IncidentReportArgs(
@@ -299,7 +300,7 @@ class _HeaderCard extends StatelessWidget {
                 ),
                 child: const ExcludeSemantics(
                   child: Icon(
-                    Icons.receipt_long_rounded,
+                    AppIcons.receipt,
                     color: agGreenText,
                     size: 25,
                   ),
@@ -451,7 +452,7 @@ class _FareCard extends StatelessWidget {
             // xizmat haqi = 15%" qabilida o'ylab topish — foydalanuvchiga
             // yolg'on hujjat berish demak.
             ReceiptNotice(
-              icon: Icons.info_outline_rounded,
+              icon: AppIcons.info,
               text: context.l10n.paxReceiptNoBreakdown,
             ),
           ] else ...[
@@ -464,7 +465,7 @@ class _FareCard extends StatelessWidget {
             // ajralib ketsa, yo'lovchi va'da bilan chekni solishtirib
             // aldangandek his qiladi.
             ReceiptNotice(
-              icon: Icons.timer_outlined,
+              icon: AppIcons.timer,
               text: context.l10n.paxReceiptWaitingNote,
             ),
           ],
@@ -544,7 +545,7 @@ class _PaymentCard extends StatelessWidget {
             ),
           if (method == null && status == null)
             ReceiptNotice(
-              icon: Icons.info_outline_rounded,
+              icon: AppIcons.info,
               text: context.l10n.paxReceiptNoPaymentInfo,
             ),
           if (receipt.hasUnpaidAmount) ...[
@@ -552,7 +553,7 @@ class _PaymentCard extends StatelessWidget {
             // Qoldiq faqat rang bilan emas, ikona + matn + summa bilan
             // bildiriladi va nima qilish kerakligi aytiladi.
             ReceiptNotice(
-              icon: Icons.warning_amber_rounded,
+              icon: AppIcons.alert,
               tone: ReceiptNoticeTone.warning,
               text: context.l10n.paxReceiptUnpaid(
                 formatSomRounded(receipt.unpaidAmount),
@@ -589,7 +590,7 @@ class _DriverCard extends StatelessWidget {
               shape: BoxShape.circle,
             ),
             child: const ExcludeSemantics(
-              child: Icon(Icons.person_rounded, color: agSubtle, size: 24),
+              child: Icon(AppIcons.userFill, color: agSubtle, size: 24),
             ),
           ),
           const SizedBox(width: kSpace3),

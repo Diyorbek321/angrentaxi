@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/shared/models/vendor_promotion.dart';
 import 'package:angren_taxi/shared/widgets/catalog_image.dart';
@@ -58,7 +59,7 @@ class Dish extends Equatable {
   // Fallback while the photo loads or when a dish has none — a stable color
   // from the shared palette keeps cards visually distinct.
   Color get color => _dishPalette[name.hashCode.abs() % _dishPalette.length];
-  IconData get icon => Icons.restaurant_rounded;
+  IconData get icon => AppIcons.food;
 
   factory Dish.fromJson(Map<String, dynamic> json) {
     return Dish(

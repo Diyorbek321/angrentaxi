@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
 import 'package:angren_taxi/core/location/location_service.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
@@ -301,7 +302,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               groupValue: _effectiveMethod,
               title: Text(context.l10n.saPaymentCash),
               subtitle: note == null ? null : Text(note),
-              secondary: const Icon(Icons.payments_rounded),
+              secondary: const Icon(AppIcons.cash),
               // Chegaradan oshgan savatda naqd — o'chiq.
               onChanged: note == null
                   ? (v) => Navigator.pop(sheetContext, v)
@@ -313,7 +314,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 value: CheckoutPaymentMethod.card,
                 groupValue: _effectiveMethod,
                 title: Text(context.l10n.saPaymentCard),
-                secondary: const Icon(Icons.credit_card_rounded),
+                secondary: const Icon(AppIcons.card),
                 onChanged: (v) => Navigator.pop(sheetContext, v),
               ),
             const SizedBox(height: kSpace2),
@@ -524,7 +525,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 _OptionCard(
                   iconBg: agTint,
                   iconColor: agGreenText,
-                  icon: Icons.location_on_rounded,
+                  icon: AppIcons.pin,
                   title: context.l10n.saDeliveryAddress,
                   subtitle: _addressLabel,
                   onTap: _editAddress,
@@ -550,8 +551,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   iconBg: kInfoLight,
                   iconColor: kInfoDeep,
                   icon: _effectiveMethod == CheckoutPaymentMethod.card
-                      ? Icons.credit_card_rounded
-                      : Icons.payments_rounded,
+                      ? AppIcons.card
+                      : AppIcons.cash,
                   title: context.l10n.saPaymentMethod,
                   subtitle: _effectiveMethod == CheckoutPaymentMethod.card
                       ? context.l10n.saPaymentCard
@@ -730,7 +731,7 @@ class _OptionCard extends StatelessWidget {
               ),
               if (onTap != null)
                 const ExcludeSemantics(
-                  child: Icon(Icons.chevron_right_rounded, color: agMuted, size: 20),
+                  child: Icon(AppIcons.chevronRight, color: agMuted, size: 20),
                 ),
             ],
           ),

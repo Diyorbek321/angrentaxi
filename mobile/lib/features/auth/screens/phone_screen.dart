@@ -1,4 +1,5 @@
 import 'package:angren_taxi/core/config/app_config.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/auth/auth_provider.dart';
 import 'package:angren_taxi/features/auth/widgets/account_legal_actions.dart';
@@ -147,7 +148,7 @@ class _PhoneScreenState extends State<PhoneScreen> {
           style: const TextStyle(fontSize: kFontH2, letterSpacing: 1),
           decoration: const InputDecoration(
             hintText: '+998XXXXXXXXX',
-            prefixIcon: Icon(Icons.phone_outlined, color: kInkMuted),
+            prefixIcon: Icon(AppIcons.phone, color: kInkMuted),
           ),
         ),
       ],

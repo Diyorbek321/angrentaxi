@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:flutter/material.dart';
 
@@ -15,7 +16,7 @@ class CoverageNotice extends StatelessWidget {
   const CoverageNotice({
     super.key,
     required this.message,
-    this.icon = Icons.location_off_rounded,
+    this.icon = AppIcons.pinOff,
   });
 
   /// Bir xil ogohlantirish shakli boshqa "hozir xizmat cheklangan" holat

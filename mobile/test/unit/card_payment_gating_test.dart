@@ -1,5 +1,6 @@
 // Kartali buyurtma to'lovdan oldin sotuvchiga ketmaydi (docs/INCIDENT-POLICY.md §1):
 // karta mavjudligi sozlamasi, checkout bloklanishi va `paymentPending`.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
 import 'package:angren_taxi/core/payments/payment_service.dart';
@@ -33,7 +34,7 @@ void main() {
         name: 'TV',
         price: 250000,
         qty: 1,
-        icon: Icons.tv,
+        icon: AppIcons.tv,
         color: Colors.blue,
       ));
     });

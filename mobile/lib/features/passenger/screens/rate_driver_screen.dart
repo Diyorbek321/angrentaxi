@@ -1,4 +1,5 @@
 import 'package:angren_taxi/core/config/app_haptics.dart';
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_motion.dart';
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
@@ -371,7 +372,7 @@ class _RateDriverScreenState extends State<RateDriverScreen>
                                         ),
                                       ),
                                       child: const Icon(
-                                        Icons.check_rounded,
+                                        AppIcons.check,
                                         size: 16,
                                         color: Colors.white,
                                       ),
@@ -432,8 +433,8 @@ class _RateDriverScreenState extends State<RateDriverScreen>
                                       scale: _starScales[i],
                                       child: Icon(
                                         filled
-                                            ? Icons.star_rounded
-                                            : Icons.star_outline_rounded,
+                                            ? AppIcons.starFill
+                                            : AppIcons.star,
                                         // Reyting ma'no tashiydi — yorug'
                                         // fonda ko'rinadigan mint kMintDeep
                                         // bo'lishi shart.
@@ -575,7 +576,7 @@ class _RateDriverScreenState extends State<RateDriverScreen>
             children: [
               const ExcludeSemantics(
                 child: Icon(
-                  Icons.volunteer_activism_rounded,
+                  AppIcons.handHeart,
                   size: 20,
                   color: kMintDeep,
                 ),
@@ -708,7 +709,7 @@ class _RateDriverScreenState extends State<RateDriverScreen>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const ExcludeSemantics(
-          child: Icon(Icons.check_circle_rounded, size: 18, color: kMintDeep),
+          child: Icon(AppIcons.checkCircleFill, size: 18, color: kMintDeep),
         ),
         const SizedBox(width: kSpace2),
         Expanded(
@@ -808,7 +809,7 @@ class _TipChip extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (selected) ...[
-                  Icon(Icons.check_rounded, size: 16, color: foreground),
+                  Icon(AppIcons.check, size: 16, color: foreground),
                   const SizedBox(width: kSpace1),
                 ],
                 Text(
@@ -853,7 +854,7 @@ class _TipError extends StatelessWidget {
         children: [
           const ExcludeSemantics(
             child: Icon(
-              Icons.error_outline_rounded,
+              AppIcons.alertCircle,
               size: 18,
               color: kErrorDeep,
             ),

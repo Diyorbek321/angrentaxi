@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/shared/widgets/ag_map_fab.dart';
 import 'package:flutter/material.dart';
@@ -35,29 +36,29 @@ void main() {
     testWidgets('standart doira 44dp, large: true da 48dp', (tester) async {
       await tester.pumpWidget(_host(
         AgMapFab(
-          icon: Icons.my_location,
+          icon: AppIcons.locate,
           semanticsLabel: 'Meni topish',
           onTap: () {},
         ),
       ));
-      expect(tester.getSize(_circleOf(Icons.my_location)), const Size(44, 44));
+      expect(tester.getSize(_circleOf(AppIcons.locate)), const Size(44, 44));
 
       await tester.pumpWidget(_host(
         AgMapFab(
-          icon: Icons.layers,
+          icon: AppIcons.layers,
           semanticsLabel: 'Qatlamlar',
           onTap: () {},
           large: true,
         ),
       ));
-      expect(tester.getSize(_circleOf(Icons.layers)), const Size(48, 48));
+      expect(tester.getSize(_circleOf(AppIcons.layers)), const Size(48, 48));
     });
 
     testWidgets('tegish maydoni doira kichik bo\'lsa ham 48dp dan kam emas',
         (tester) async {
       await tester.pumpWidget(_host(
         AgMapFab(
-          icon: Icons.my_location,
+          icon: AppIcons.locate,
           semanticsLabel: 'Meni topish',
           onTap: () {},
         ),
@@ -72,14 +73,14 @@ void main() {
         (tester) async {
       await tester.pumpWidget(_host(
         AgMapFab(
-          icon: Icons.share_outlined,
+          icon: AppIcons.share,
           semanticsLabel: 'Safarni ulashish',
           onTap: () {},
         ),
       ));
 
       final Container circle = tester.widget<Container>(
-        _circleOf(Icons.share_outlined),
+        _circleOf(AppIcons.share),
       );
       final BoxDecoration decoration = circle.decoration! as BoxDecoration;
 
@@ -95,14 +96,14 @@ void main() {
     testWidgets('xarita fonida soya bilan ham uziladi', (tester) async {
       await tester.pumpWidget(_host(
         AgMapFab(
-          icon: Icons.my_location,
+          icon: AppIcons.locate,
           semanticsLabel: 'Meni topish',
           onTap: () {},
         ),
       ));
 
       final Container circle = tester.widget<Container>(
-        _circleOf(Icons.my_location),
+        _circleOf(AppIcons.locate),
       );
       expect((circle.decoration! as BoxDecoration).boxShadow, kShadowPop);
     });
@@ -110,7 +111,7 @@ void main() {
     testWidgets('badge: false da kError nuqta chizilmaydi', (tester) async {
       await tester.pumpWidget(_host(
         AgMapFab(
-          icon: Icons.sos_outlined,
+          icon: AppIcons.sos,
           semanticsLabel: 'Xavfsizlik',
           onTap: () {},
         ),
@@ -123,7 +124,7 @@ void main() {
         (tester) async {
       await tester.pumpWidget(_host(
         AgMapFab(
-          icon: Icons.sos_outlined,
+          icon: AppIcons.sos,
           semanticsLabel: 'Xavfsizlik',
           onTap: () {},
           badge: true,
@@ -132,7 +133,7 @@ void main() {
 
       expect(_badgeDot, findsOneWidget);
 
-      final Rect circle = tester.getRect(_circleOf(Icons.sos_outlined));
+      final Rect circle = tester.getRect(_circleOf(AppIcons.sos));
       final Rect dot = tester.getRect(_badgeDot);
       expect(dot.center.dx, greaterThan(circle.center.dx));
       expect(dot.center.dy, lessThan(circle.center.dy));
@@ -142,7 +143,7 @@ void main() {
       int taps = 0;
       await tester.pumpWidget(_host(
         AgMapFab(
-          icon: Icons.my_location,
+          icon: AppIcons.locate,
           semanticsLabel: 'Meni topish',
           onTap: () => taps++,
         ),
@@ -157,7 +158,7 @@ void main() {
     testWidgets('ekran o\'quvchi tugmani nomi bilan o\'qiydi', (tester) async {
       await tester.pumpWidget(_host(
         AgMapFab(
-          icon: Icons.my_location,
+          icon: AppIcons.locate,
           semanticsLabel: 'Meni topish',
           onTap: () {},
         ),
@@ -171,7 +172,7 @@ void main() {
     testWidgets('badge holati ekran o\'quvchiga ham yetadi', (tester) async {
       await tester.pumpWidget(_host(
         AgMapFab(
-          icon: Icons.sos_outlined,
+          icon: AppIcons.sos,
           semanticsLabel: 'Xavfsizlik',
           onTap: () {},
           badge: true,

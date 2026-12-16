@@ -1,7 +1,7 @@
 // Model tests for FavoriteAddress.fromJson (backend/src/modules/favorites),
 // plus the icon/color presentation heuristic derived from the label.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/shared/models/favorite_address.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -77,19 +77,19 @@ void main() {
     test('"Uy" gets a home icon', () {
       const favorite =
           FavoriteAddress(id: '1', label: 'Uy', address: 'A', lat: 0, lng: 0);
-      expect(favorite.icon, Icons.home_rounded);
+      expect(favorite.icon, AppIcons.homeFill);
     });
 
     test('"Ish" gets a work icon', () {
       const favorite = FavoriteAddress(
           id: '1', label: 'Ish', address: 'A', lat: 0, lng: 0);
-      expect(favorite.icon, Icons.work_rounded);
+      expect(favorite.icon, AppIcons.briefcase);
     });
 
     test('an arbitrary label falls back to a generic pin icon', () {
       const favorite = FavoriteAddress(
           id: '1', label: 'Bozor', address: 'A', lat: 0, lng: 0);
-      expect(favorite.icon, Icons.location_on_rounded);
+      expect(favorite.icon, AppIcons.pin);
     });
   });
 }

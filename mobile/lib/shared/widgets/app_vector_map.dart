@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/config/map_style.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
@@ -1359,12 +1360,12 @@ class _ZoomControls extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         box(AgMapFab(
-          icon: Icons.add_rounded,
+          icon: AppIcons.plus,
           semanticsLabel: l10n.shMapZoomIn,
           onTap: () => onZoom(1),
         )),
         box(AgMapFab(
-          icon: Icons.remove_rounded,
+          icon: AppIcons.minus,
           semanticsLabel: l10n.shMapZoomOut,
           onTap: () => onZoom(-1),
         )),

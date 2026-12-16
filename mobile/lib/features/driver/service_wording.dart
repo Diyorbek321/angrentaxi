@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/models/order.dart';
 import 'package:flutter/material.dart';
@@ -201,27 +202,27 @@ class DriverServiceWording {
 
   static const DriverServiceWording taxi = DriverServiceWording._(
     serviceType: kServiceTypeTaxi,
-    icon: Icons.local_taxi,
+    icon: AppIcons.taxi,
   );
 
   static const DriverServiceWording cargo = DriverServiceWording._(
     serviceType: kServiceTypeCargo,
-    icon: Icons.local_shipping_rounded,
+    icon: AppIcons.truck,
   );
 
   static const DriverServiceWording food = DriverServiceWording._(
     serviceType: kServiceTypeFood,
-    icon: Icons.restaurant_rounded,
+    icon: AppIcons.food,
   );
 
   static const DriverServiceWording market = DriverServiceWording._(
     serviceType: kServiceTypeMarket,
-    icon: Icons.storefront_rounded,
+    icon: AppIcons.market,
   );
 
   static const DriverServiceWording parcel = DriverServiceWording._(
     serviceType: kServiceTypeParcel,
-    icon: Icons.inventory_2_rounded,
+    icon: AppIcons.box,
   );
 
   /// Tanish turmi — noma'lum bo'lsa `null`.

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_motion.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -228,7 +229,7 @@ class _Radar extends StatelessWidget {
           width: _size * 0.55,
           height: _size * 0.55,
           decoration: const BoxDecoration(shape: BoxShape.circle, color: kCta),
-          child: const Icon(Icons.local_taxi_rounded, size: 16, color: kOnCta),
+          child: const Icon(AppIcons.taxi, size: 16, color: kOnCta),
         ),
       ),
     );

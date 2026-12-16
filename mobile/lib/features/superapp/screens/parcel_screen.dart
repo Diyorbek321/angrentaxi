@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/passenger/order_provider.dart';
 import 'package:angren_taxi/features/superapp/state/superapp_provider.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
@@ -63,9 +64,9 @@ class _ParcelScreenState extends State<ParcelScreen> {
   static (IconData, String, String) _sizeLabels(BuildContext context, String size) {
     final l10n = context.l10n;
     return switch (size) {
-      kParcelSizeMedium => (Icons.shopping_bag_rounded, l10n.saParcelSizeMedium, l10n.saParcelSizeMediumHint),
-      kParcelSizeLarge => (Icons.luggage_rounded, l10n.saParcelSizeLarge, l10n.saParcelSizeLargeHint),
-      _ => (Icons.key_rounded, l10n.saParcelSizeSmall, l10n.saParcelSizeSmallHint),
+      kParcelSizeMedium => (AppIcons.bagFill, l10n.saParcelSizeMedium, l10n.saParcelSizeMediumHint),
+      kParcelSizeLarge => (AppIcons.luggage, l10n.saParcelSizeLarge, l10n.saParcelSizeLargeHint),
+      _ => (AppIcons.key, l10n.saParcelSizeSmall, l10n.saParcelSizeSmallHint),
     };
   }
 
@@ -111,7 +112,7 @@ class _ParcelScreenState extends State<ParcelScreen> {
                     hint: '+998XXXXXXXXX',
                     keyboardType: TextInputType.phone,
                     textInputAction: TextInputAction.next,
-                    prefixIcon: const Icon(Icons.phone_rounded),
+                    prefixIcon: const Icon(AppIcons.phone),
                     validator: Validators.validatePhone,
                   ),
                   const SizedBox(height: kSpace3),
@@ -120,7 +121,7 @@ class _ParcelScreenState extends State<ParcelScreen> {
                     label: l10n.saParcelRecipientName,
                     hint: l10n.saParcelRecipientName,
                     textInputAction: TextInputAction.next,
-                    prefixIcon: const Icon(Icons.person_rounded),
+                    prefixIcon: const Icon(AppIcons.userFill),
                   ),
                   const SizedBox(height: kSpace3),
                   AppTextField(
@@ -128,7 +129,7 @@ class _ParcelScreenState extends State<ParcelScreen> {
                     label: l10n.saParcelWhat,
                     hint: l10n.saParcelWhatHint,
                     textInputAction: TextInputAction.done,
-                    prefixIcon: const Icon(Icons.inventory_2_rounded),
+                    prefixIcon: const Icon(AppIcons.box),
                     maxLines: 2,
                     validator: (v) => (v == null || v.trim().isEmpty) ? l10n.saParcelWhatRequired : null,
                   ),
@@ -141,7 +142,7 @@ class _ParcelScreenState extends State<ParcelScreen> {
                     keyboardType: TextInputType.number,
                     textInputAction: TextInputAction.done,
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    prefixIcon: const Icon(Icons.payments_rounded),
+                    prefixIcon: const Icon(AppIcons.cash),
                     validator: _validateValue,
                   ),
                   const SizedBox(height: kSpace5),
@@ -190,7 +191,7 @@ class _ParcelScreenState extends State<ParcelScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const ExcludeSemantics(
-                          child: Icon(Icons.pin_rounded, size: 22, color: agPrimary),
+                          child: Icon(AppIcons.pinCode, size: 22, color: agPrimary),
                         ),
                         const SizedBox(width: kSpace3),
                         Expanded(
@@ -264,7 +265,7 @@ class _ProhibitedItemsBlock extends StatelessWidget {
           Row(
             children: [
               const ExcludeSemantics(
-                child: Icon(Icons.block_rounded, size: 20, color: kErrorDeep),
+                child: Icon(AppIcons.ban, size: 20, color: kErrorDeep),
               ),
               const SizedBox(width: kSpace2),
               Text(

@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -6,7 +7,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 /// Used app-wide for every loading / "searching" state.
 class LoadingWidget extends StatelessWidget {
   const LoadingWidget(
-      {super.key, this.message, this.icon = Icons.bolt_rounded});
+      {super.key, this.message, this.icon = AppIcons.zap});
 
   final String? message;
   final IconData icon;

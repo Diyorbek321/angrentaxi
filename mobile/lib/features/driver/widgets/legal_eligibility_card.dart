@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/models/driver_legal.dart';
@@ -59,7 +60,7 @@ class LegalEligibilityCard extends StatelessWidget {
             children: [
               ExcludeSemantics(
                 child: Icon(
-                  ok ? Icons.verified_rounded : tone.icon,
+                  ok ? AppIcons.badgeCheck : tone.icon,
                   color: tone.foreground,
                 ),
               ),
@@ -106,7 +107,7 @@ class LegalEligibilityCard extends StatelessWidget {
                     minimumSize: const Size(0, kMinTapTargetDriver),
                     foregroundColor: kInk,
                   ),
-                  icon: const Icon(Icons.upload_file_rounded),
+                  icon: const Icon(AppIcons.fileUp),
                   label: Text(l10n.lglOpenDocuments),
                 ),
               ),
@@ -136,7 +137,7 @@ class LegalReasonRow extends StatelessWidget {
           const Padding(
             padding: EdgeInsets.only(top: 7, right: kSpace2),
             child: ExcludeSemantics(
-              child: Icon(Icons.circle, size: 6, color: kInk),
+              child: Icon(AppIcons.dot, size: 6, color: kInk),
             ),
           ),
           Expanded(

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/auth/auth_provider.dart';
 import 'package:angren_taxi/features/driver/driver_provider.dart';
@@ -37,22 +38,22 @@ List<(DriverDocumentType, String, IconData)> get _kDriverDocumentTypes => [
       (
         DriverDocumentType.licenseFront,
         AppL10n.current.drvDocLicenseFront,
-        Icons.badge_outlined,
+        AppIcons.idCard,
       ),
       (
         DriverDocumentType.licenseBack,
         AppL10n.current.drvDocLicenseBack,
-        Icons.badge_outlined,
+        AppIcons.idCard,
       ),
       (
         DriverDocumentType.passport,
         AppL10n.current.drvDocPassport,
-        Icons.perm_identity_outlined,
+        AppIcons.user,
       ),
       (
         DriverDocumentType.vehicleRegistration,
         AppL10n.current.drvDocVehicleRegistration,
-        Icons.directions_car_filled_outlined,
+        AppIcons.car,
       ),
     ];
 
@@ -248,8 +249,8 @@ class _ApplicationFormState extends State<_ApplicationForm> {
                   duration: const Duration(milliseconds: 220),
                   child: Icon(
                     _courier
-                        ? (_transport?.icon ?? Icons.delivery_dining_rounded)
-                        : Icons.local_taxi,
+                        ? (_transport?.icon ?? AppIcons.scooter)
+                        : AppIcons.taxi,
                     key: ValueKey(_courier ? _transport : 'taxi'),
                     color: kPrimary,
                     size: 48,
@@ -311,7 +312,7 @@ class _ApplicationFormState extends State<_ApplicationForm> {
                         decoration: InputDecoration(
                           labelText: l10n.drvCarModelField,
                           hintText: l10n.drvCarModelHint,
-                          prefixIcon: const Icon(Icons.directions_car_outlined),
+                          prefixIcon: const Icon(AppIcons.car),
                           border: const OutlineInputBorder(),
                         ),
                       ),
@@ -324,7 +325,7 @@ class _ApplicationFormState extends State<_ApplicationForm> {
                         decoration: InputDecoration(
                           labelText: l10n.courierMotoModel,
                           hintText: l10n.courierMotoModelHint,
-                          prefixIcon: const Icon(Icons.two_wheeler_outlined),
+                          prefixIcon: const Icon(AppIcons.moto),
                           border: const OutlineInputBorder(),
                         ),
                       ),
@@ -337,7 +338,7 @@ class _ApplicationFormState extends State<_ApplicationForm> {
                         decoration: InputDecoration(
                           labelText: l10n.drvPlateNumber,
                           hintText: l10n.drvPlateHint,
-                          prefixIcon: const Icon(Icons.pin_outlined),
+                          prefixIcon: const Icon(AppIcons.pinCode),
                           border: const OutlineInputBorder(),
                         ),
                       ),
@@ -351,7 +352,7 @@ class _ApplicationFormState extends State<_ApplicationForm> {
                           labelText: l10n.drvCarYearField,
                           hintText: l10n.drvCarYearHint,
                           prefixIcon:
-                              const Icon(Icons.calendar_today_outlined),
+                              const Icon(AppIcons.calendar),
                           border: const OutlineInputBorder(),
                           helperText: l10n.drvCarYearHelper,
                         ),
@@ -424,7 +425,7 @@ class _RoleToggle extends StatelessWidget {
         Expanded(
           child: _ChoiceCard(
             key: const ValueKey('drv_role_taxi'),
-            icon: Icons.local_taxi_rounded,
+            icon: AppIcons.taxi,
             title: l10n.drvRoleTaxi,
             subtitle: l10n.drvRoleTaxiHint,
             selected: !courier,
@@ -435,7 +436,7 @@ class _RoleToggle extends StatelessWidget {
         Expanded(
           child: _ChoiceCard(
             key: const ValueKey('drv_role_courier'),
-            icon: Icons.delivery_dining_rounded,
+            icon: AppIcons.scooter,
             title: l10n.drvRoleCourier,
             subtitle: l10n.drvRoleCourierHint,
             selected: courier,
@@ -514,8 +515,8 @@ class _CourierSection extends StatelessWidget {
               decoration: InputDecoration(
                 labelText: l10n.courierBirthDate,
                 helperText: l10n.courierBirthDateHint,
-                prefixIcon: const Icon(Icons.cake_outlined),
-                suffixIcon: const Icon(Icons.expand_more_rounded),
+                prefixIcon: const Icon(AppIcons.cake),
+                suffixIcon: const Icon(AppIcons.chevronDown),
                 border: const OutlineInputBorder(),
               ),
               child: Text(
@@ -598,7 +599,7 @@ class _ChoiceCard extends StatelessWidget {
                         opacity: selected ? 1 : 0,
                         duration: const Duration(milliseconds: 180),
                         child: const Icon(
-                          Icons.check_circle_rounded,
+                          AppIcons.checkCircleFill,
                           color: kPrimary,
                           size: 20,
                         ),
@@ -651,7 +652,7 @@ class _InfoNote extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const ExcludeSemantics(
-            child: Icon(Icons.verified_user_outlined,
+            child: Icon(AppIcons.shieldCheck,
                 color: kInfoDeep, size: 20),
           ),
           const SizedBox(width: kSpace2),
@@ -700,7 +701,7 @@ class _PendingApprovalView extends StatelessWidget {
                 ),
                 // Mint tint ustida mint ikona ko'rinmasdi — kPrimary.
                 child: Icon(
-                  Icons.hourglass_top,
+                  AppIcons.hourglass,
                   color: kPrimary,
                   size: 40,
                 ),
@@ -806,12 +807,12 @@ class _DriverDocumentsSectionState extends State<_DriverDocumentsSection> {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(Icons.photo_camera_outlined),
+              leading: const Icon(AppIcons.camera),
               title: Text(context.l10n.drvCamera),
               onTap: () => Navigator.of(sheetContext).pop(ImageSource.camera),
             ),
             ListTile(
-              leading: const Icon(Icons.photo_library_outlined),
+              leading: const Icon(AppIcons.images),
               title: Text(context.l10n.drvGallery),
               onTap: () => Navigator.of(sheetContext).pop(ImageSource.gallery),
             ),
@@ -917,16 +918,16 @@ class _DriverDocumentRow extends StatelessWidget {
   /// Rangni ko'rmaydigan foydalanuvchi uchun ZAXIRA signal — holat hech qachon
   /// faqat rang bilan berilmaydi (ikonka + matn + rang).
   IconData get _statusIcon {
-    if (_isFailed) return Icons.error_outline_rounded;
-    if (_isUploading) return Icons.upload_rounded;
-    if (document == null) return Icons.remove_circle_outline_rounded;
+    if (_isFailed) return AppIcons.alertCircle;
+    if (_isUploading) return AppIcons.upload;
+    if (document == null) return AppIcons.minusCircle;
     switch (document!.reviewStatus) {
       case DriverDocumentReviewStatus.pending:
-        return Icons.schedule_rounded;
+        return AppIcons.clock;
       case DriverDocumentReviewStatus.approved:
-        return Icons.check_circle_rounded;
+        return AppIcons.checkCircleFill;
       case DriverDocumentReviewStatus.rejected:
-        return Icons.cancel_rounded;
+        return AppIcons.xCircleFill;
     }
   }
 
@@ -1065,7 +1066,7 @@ class _RoleChangeWarning extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const ExcludeSemantics(
-            child: Icon(Icons.info_outline_rounded, color: kWarningDeep, size: 20),
+            child: Icon(AppIcons.info, color: kWarningDeep, size: 20),
           ),
           const SizedBox(width: kSpace2),
           Expanded(

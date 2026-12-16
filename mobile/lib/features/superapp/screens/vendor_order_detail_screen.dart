@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
 import 'package:angren_taxi/features/incidents/incident_entry_points.dart';
 import 'package:angren_taxi/features/incidents/screens/report_incident_screen.dart';
@@ -263,7 +264,7 @@ class VendorOrderDetailScreen extends StatelessWidget {
                         const SizedBox(height: kSpace4),
                         AgPrimaryButton(
                           label: l10n.saTrackCourier,
-                          icon: Icons.near_me_rounded,
+                          icon: AppIcons.navigation,
                           onPressed: () => Navigator.of(context).push(
                             MaterialPageRoute<void>(
                               builder: (_) => CourierTrackingScreen(
@@ -309,7 +310,7 @@ class VendorOrderDetailScreen extends StatelessWidget {
                               side: IncidentReporterSide.customer,
                             ),
                           ),
-                          icon: const Icon(Icons.flag_outlined, size: 18),
+                          icon: const Icon(AppIcons.flag, size: 18),
                           label: Text(l10n.incProblemButton),
                         ),
                       ],

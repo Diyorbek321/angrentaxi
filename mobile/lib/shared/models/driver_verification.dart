@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/widgets/app_status_badge.dart';
 import 'package:equatable/equatable.dart';
@@ -266,13 +267,13 @@ extension DriverVerificationStatusPresentation on DriverVerificationStatus {
       };
 
   IconData get icon => switch (this) {
-        DriverVerificationStatus.ok => Icons.check_circle_rounded,
-        DriverVerificationStatus.dueSoon => Icons.schedule_rounded,
-        DriverVerificationStatus.overdue => Icons.event_busy_rounded,
-        DriverVerificationStatus.pendingReview => Icons.hourglass_top_rounded,
-        DriverVerificationStatus.rejected => Icons.cancel_rounded,
-        DriverVerificationStatus.missing => Icons.add_a_photo_outlined,
-        DriverVerificationStatus.unknown => Icons.help_outline_rounded,
+        DriverVerificationStatus.ok => AppIcons.checkCircleFill,
+        DriverVerificationStatus.dueSoon => AppIcons.clock,
+        DriverVerificationStatus.overdue => AppIcons.calendarX,
+        DriverVerificationStatus.pendingReview => AppIcons.hourglass,
+        DriverVerificationStatus.rejected => AppIcons.xCircleFill,
+        DriverVerificationStatus.missing => AppIcons.imagePlus,
+        DriverVerificationStatus.unknown => AppIcons.help,
       };
 
   /// Haydovchi bu element bilan biror ish qilishi kerakmi.
@@ -296,10 +297,10 @@ extension DriverVerificationStatusPresentation on DriverVerificationStatus {
 /// Element turining dekorativ ikonasi.
 extension DriverVerificationKindPresentation on DriverVerificationKind {
   IconData get icon => switch (this) {
-        DriverVerificationKind.document => Icons.badge_outlined,
+        DriverVerificationKind.document => AppIcons.idCard,
         DriverVerificationKind.vehiclePhoto =>
-          Icons.directions_car_filled_outlined,
-        DriverVerificationKind.selfie => Icons.face_retouching_natural,
+          AppIcons.car,
+        DriverVerificationKind.selfie => AppIcons.scanFace,
       };
 
   /// Faqat kamera — galereya YO'Q. Ko'rik va selfi "hozirgi holat"ni

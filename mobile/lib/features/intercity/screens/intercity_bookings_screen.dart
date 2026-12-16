@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/core/socket/socket_service.dart';
 import 'package:angren_taxi/features/intercity/data/intercity_repository.dart';
@@ -111,7 +112,7 @@ class _IntercityBookingsScreenState extends State<IntercityBookingsScreen>
     final l10n = context.l10n;
     if (_error != null && _items == null) {
       return AppEmptyState(
-        icon: Icons.cloud_off_rounded,
+        icon: AppIcons.cloudOff,
         title: l10n.icLoadError,
         message: intercityErrorMessage(_error),
         actionLabel: l10n.icRetry,
@@ -122,7 +123,7 @@ class _IntercityBookingsScreenState extends State<IntercityBookingsScreen>
     if (items == null) return const Center(child: CircularProgressIndicator());
     if (items.isEmpty) {
       return AppEmptyState(
-        icon: Icons.confirmation_number_outlined,
+        icon: AppIcons.ticket,
         title: l10n.icNoBookings,
       );
     }

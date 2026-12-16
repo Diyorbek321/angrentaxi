@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/driver/widgets/legal_eligibility_card.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -31,7 +32,7 @@ Future<void> showLegalBlockSheet(
               Row(
                 children: [
                   const ExcludeSemantics(
-                    child: Icon(Icons.gavel_rounded, color: kErrorDeep),
+                    child: Icon(AppIcons.gavel, color: kErrorDeep),
                   ),
                   const SizedBox(width: kSpace2),
                   Expanded(

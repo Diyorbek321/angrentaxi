@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_responsive.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/core/di/service_locator.dart';
@@ -471,7 +472,7 @@ class _DestinationScreenState extends State<DestinationScreen> {
         foregroundColor: kInk,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(AppIcons.arrowLeft),
           tooltip: context.l10n.paxBack,
           onPressed: () => Navigator.of(context).pop(),
         ),
@@ -531,7 +532,7 @@ class _DestinationScreenState extends State<DestinationScreen> {
           semanticsLabel: context.l10n.paxFromChangeSemantics(address),
           trailing: const ExcludeSemantics(
             child: Icon(
-              Icons.edit_location_alt_outlined,
+              AppIcons.pinPen,
               color: kInkMuted,
               size: 20,
             ),
@@ -575,7 +576,7 @@ class _DestinationScreenState extends State<DestinationScreen> {
                 // shuning uchun matn semantikasi o'z holicha o'qiladi.
                 trailing: IconButton(
                   icon: const Icon(
-                    Icons.close_rounded,
+                    AppIcons.close,
                     color: kInkMuted,
                     size: 20,
                   ),
@@ -625,7 +626,7 @@ class _DestinationScreenState extends State<DestinationScreen> {
             child: Row(
               children: [
                 const ExcludeSemantics(
-                  child: Icon(Icons.search_rounded, color: kInkMuted, size: 20),
+                  child: Icon(AppIcons.search, color: kInkMuted, size: 20),
                 ),
                 const SizedBox(width: kSpace3),
                 Expanded(
@@ -660,7 +661,7 @@ class _DestinationScreenState extends State<DestinationScreen> {
                 ),
                 if (_searchController.text.isNotEmpty)
                   IconButton(
-                    icon: const Icon(Icons.clear, color: kInkMuted),
+                    icon: const Icon(AppIcons.close, color: kInkMuted),
                     tooltip: context.l10n.paxClear,
                     constraints: const BoxConstraints(
                       minWidth: kMinTapTarget,
@@ -707,13 +708,13 @@ class _DestinationScreenState extends State<DestinationScreen> {
           child: AgActionRow(
             items: [
               AgActionItem(
-                icon: Icons.map_outlined,
+                icon: AppIcons.map,
                 label: context.l10n.paxPickOnMap,
                 onTap: _pickDestinationOnMap,
               ),
               if (canAddStop)
                 AgActionItem(
-                  icon: Icons.add_location_alt_outlined,
+                  icon: AppIcons.pinPlus,
                   label: context.l10n.paxAddStop,
                   onTap: () => _openMapPicker(
                     title: context.l10n.paxStopPoint,
@@ -726,7 +727,7 @@ class _DestinationScreenState extends State<DestinationScreen> {
               // talab qiladi) — boshqa holatda tugma umuman ko'rinmaydi.
               if (!widget.isSavingFavorite && provider.canChooseMetered)
                 AgActionItem(
-                  icon: Icons.speed_rounded,
+                  icon: AppIcons.gauge,
                   label: context.l10n.paxNoDestination,
                   onTap: () {
                     provider.chooseMetered();
@@ -763,7 +764,7 @@ class _DestinationScreenState extends State<DestinationScreen> {
     if (_searchError != null ||
         (_suggestions.isEmpty && _searchController.text.length >= 3)) {
       return AppEmptyState(
-        icon: Icons.search_off_rounded,
+        icon: AppIcons.searchX,
         title: context.l10n.paxAddressNotFound,
         message: context.l10n.paxAddressNotFoundHint,
         actionLabel: context.l10n.paxPickOnMap,
@@ -788,7 +789,7 @@ class _DestinationScreenState extends State<DestinationScreen> {
             for (var i = 0; i < _suggestions.length; i++) ...[
               if (i > 0) const _PlaceDivider(),
               _PlaceRow(
-                icon: Icons.location_on_outlined,
+                icon: AppIcons.pinOutline,
                 iconColor: kInkMuted,
                 title: _suggestions[i].address,
                 subtitle: _suggestions[i].subtitle,
@@ -850,7 +851,7 @@ class _DestinationScreenState extends State<DestinationScreen> {
                   for (var i = 0; i < recent.length; i++) ...[
                     if (i > 0) const _PlaceDivider(),
                     _PlaceRow(
-                      icon: Icons.history_rounded,
+                      icon: AppIcons.history,
                       iconColor: kInkMuted,
                       title: recent[i].address,
                       trailingLabel:

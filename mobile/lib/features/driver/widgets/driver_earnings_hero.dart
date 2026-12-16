@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_motion.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
@@ -250,13 +251,13 @@ class _DriverEarningsHeroState extends State<DriverEarningsHero>
     return Row(
       children: [
         _HeroMetric(
-          icon: Icons.route_rounded,
+          icon: AppIcons.route,
           text: context.l10n.drvTripsCount(widget.todayTrips),
         ),
         const SizedBox(width: kSpace4),
         Flexible(
           child: _HeroMetric(
-            icon: Icons.calendar_view_week_rounded,
+            icon: AppIcons.calendar,
             text: context.l10n.drvWeekAmount(
               Formatters.formatAmount(widget.weekNet),
             ),

@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
 import 'package:angren_taxi/l10n/l10n.dart';
 import 'package:angren_taxi/shared/service_catalog.dart';
@@ -67,7 +68,7 @@ class IntercityHomeTile extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, color: agMuted),
+            const Icon(AppIcons.chevronRight, color: agMuted),
           ],
         ),
       ),

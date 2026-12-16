@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/shared/widgets/ag_route_panel.dart';
 import 'package:flutter/material.dart';
@@ -279,7 +280,7 @@ void main() {
       );
 
       expect(find.byKey(kRoutePanelSwapKey), findsNothing);
-      expect(find.byIcon(Icons.swap_vert_rounded), findsNothing);
+      expect(find.byIcon(AppIcons.swapVert), findsNothing);
     });
 
     testWidgets('onSwap null bo\'lsa tugma o\'chirilgan ko\'rinadi',
@@ -288,7 +289,7 @@ void main() {
         _host(const AgRoutePanel(from: _from, to: _to)),
       );
 
-      final icon = tester.widget<Icon>(find.byIcon(Icons.swap_vert_rounded));
+      final icon = tester.widget<Icon>(find.byIcon(AppIcons.swapVert));
       expect(icon.color, kInkSubtle);
     });
   });

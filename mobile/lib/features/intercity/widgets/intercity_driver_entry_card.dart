@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/config/app_theme.dart';
 import 'package:angren_taxi/features/intercity/data/intercity_repository.dart';
 import 'package:angren_taxi/features/intercity/intercity_driver_policy.dart';
@@ -142,7 +143,7 @@ class _IntercityDriverEntryCardState extends State<IntercityDriverEntryCard> {
                     color: kMintTint,
                     borderRadius: BorderRadius.all(Radius.circular(kRadiusSm)),
                   ),
-                  child: Icon(Icons.route_rounded, size: 22, color: kInk),
+                  child: Icon(AppIcons.route, size: 22, color: kInk),
                 ),
               ),
               const SizedBox(width: kSpace3),
@@ -189,7 +190,7 @@ class _IntercityDriverEntryCardState extends State<IntercityDriverEntryCard> {
                   ),
                 ),
               ],
-              const Icon(Icons.chevron_right_rounded, color: kInkSubtle),
+              const Icon(AppIcons.chevronRight, color: kInkSubtle),
             ],
           ),
         ),

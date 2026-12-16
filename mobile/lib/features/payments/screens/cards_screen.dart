@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/payments/saved_cards_service.dart';
 import 'package:angren_taxi/features/payments/screens/add_card_screen.dart';
 import 'package:angren_taxi/features/payments/state/saved_cards_provider.dart';
@@ -134,7 +135,7 @@ class _CardsScreenState extends State<CardsScreen> {
                     AppButton(
                       key: const Key('cards-add'),
                       label: l10n.cardsAdd,
-                      icon: const Icon(Icons.add_card_rounded, size: 20),
+                      icon: const Icon(AppIcons.cardPlus, size: 20),
                       onPressed: () => openAddCard(context),
                     ),
                   ],
@@ -165,7 +166,7 @@ class SavedCardTile extends StatelessWidget {
         .join(' · ');
     return ListTile(
       leading: const ExcludeSemantics(
-          child: Icon(Icons.credit_card_rounded, color: agPrimary)),
+          child: Icon(AppIcons.card, color: agPrimary)),
       title: Row(
         children: [
           Flexible(

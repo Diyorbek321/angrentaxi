@@ -1,3 +1,4 @@
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/features/superapp/widgets/ag_design.dart';
 import 'package:angren_taxi/features/superapp/widgets/deals.dart';
 import 'package:angren_taxi/shared/models/market_store.dart';
@@ -45,7 +46,7 @@ class MarketStoreCard extends StatelessWidget {
                       placeholder: Container(
                         color: agPrimary,
                         child: ExcludeSemantics(
-                          child: Icon(Icons.storefront_rounded,
+                          child: Icon(AppIcons.market,
                               size: 48, color: agOnPrimary.withValues(alpha: 0.7)),
                         ),
                       ),

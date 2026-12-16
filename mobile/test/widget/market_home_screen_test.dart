@@ -1,5 +1,6 @@
 // Market sahifasi: do'konlar ro'yxati + BARCHA do'konlar bo'yicha qidiruv.
 // Ilgari "Market" birinchi do'konni ochardi — qolganlari ko'rinmasdi.
+import 'package:angren_taxi/core/config/app_icons.dart';
 import 'package:angren_taxi/core/network/api_client.dart';
 import 'package:angren_taxi/core/network/api_endpoints.dart';
 import 'package:angren_taxi/core/socket/socket_service.dart';
@@ -173,7 +174,7 @@ void main() {
 
     expect(find.byType(MarketStoreCard), findsNothing);
     expect(recorder.replaced, isEmpty);
-    expect(find.byIcon(Icons.refresh_rounded).evaluate().isNotEmpty || find.textContaining('urin').evaluate().isNotEmpty,
+    expect(find.byIcon(AppIcons.refresh).evaluate().isNotEmpty || find.textContaining('urin').evaluate().isNotEmpty,
         isTrue);
   });
 }
