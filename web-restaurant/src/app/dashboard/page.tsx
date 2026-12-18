@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback } from 'react';
-import { ClipboardList, Clock, Inbox, UtensilsCrossed, Wallet } from 'lucide-react';
+import { ArrowRight, ClipboardList, Clock, Inbox, UtensilsCrossed, Wallet } from 'lucide-react';
 import { foodApi, DashboardData } from '@/lib/api';
 import { useAsyncData } from '@/hooks/useAsyncData';
 import { useRealtimeRefresh } from '@/hooks/useRealtimeRefresh';
@@ -69,7 +69,7 @@ export default function DashboardPage() {
           {/* Fon yangilanishi uzilsa — oxirgi yaxshi ma'lumot qoladi va belgilanadi. */}
           <StaleDataBanner error={error} lastUpdatedAt={lastUpdatedAt} onRetry={reload} isRetrying={isRefreshing} />
 
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
             <StatCard
               label={m.todayOrders}
               value={formatNumber(data.todayOrdersCount)}
@@ -99,7 +99,7 @@ export default function DashboardPage() {
           <DataTable
             title={m.recentOrders}
             actions={
-              <Button variant="ghost" size="sm" href="/dashboard/orders">
+              <Button variant="ghost" size="sm" href="/dashboard/orders" rightIcon={<ArrowRight size={14} aria-hidden />}>
                 {m.all}
               </Button>
             }
