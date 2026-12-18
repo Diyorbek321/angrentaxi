@@ -125,8 +125,9 @@ export function Topbar({
       <div className="ml-auto flex items-center gap-1 sm:gap-1.5 shrink-0">
         {onSearch && <SearchBox onSearch={onSearch} placeholder={searchPlaceholder ?? kitT().common.search} />}
         {actions}
-        {showLanguageToggle && <LanguageToggle className="shrink-0" />}
-        {showThemeToggle && <ThemeToggle />}
+        {/* < sm: til va tema yon menyu (drawer) pastida — live slotga joy qoladi. */}
+        {showLanguageToggle && <LanguageToggle className={cn('shrink-0', onOpenMobileNav && 'hidden sm:flex')} />}
+        {showThemeToggle && <ThemeToggle className={onOpenMobileNav ? 'hidden sm:inline-flex' : undefined} />}
         {user !== undefined && (
           <DropdownMenu
             items={items}

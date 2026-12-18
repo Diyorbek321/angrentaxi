@@ -181,6 +181,8 @@ export const uz = {
     title: 'Buyurtmalar',
     description: 'Oshxona navbati — har tabda eng eski buyurtma birinchi',
     kioskButton: 'Oshxona ekrani',
+    /** Tayyorlash taymeri yonida: "11:08 qoldi". */
+    prepLeft: 'qoldi',
     switchNoticeTail: ': kuryer tovar pulini naqd emas, hamyonidan oʻtkazadi — naqd tasdiqlash kerak boʻlmaydi.',
     loading: 'Buyurtmalar yuklanmoqda',
     loadFailed: 'Buyurtmalarni yuklab boʻlmadi',

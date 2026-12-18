@@ -1,6 +1,7 @@
 import { AlarmClock, CalendarClock, Timer } from 'lucide-react';
 import { cn } from '@/components/ui/cn';
 import type { PrepTimer } from '@/lib/format';
+import { t } from '@/locales';
 
 const tone: Record<PrepTimer['state'], string> = {
   ok: 'border-line bg-surface-2 text-ink',
@@ -29,6 +30,10 @@ export function PrepTimerChip({ timer, large = false }: { timer: PrepTimer; larg
     >
       <Icon size={large ? 18 : 14} aria-hidden />
       <span className="num">{timer.text}</span>
+      {/* Faqat raqam ("11:08") nima ekanini aytmaydi — qolgan vaqt ekani yoziladi. */}
+      {(timer.state === 'ok' || timer.state === 'soon') && (
+        <span className="font-medium opacity-75">{t().orders.prepLeft}</span>
+      )}
     </span>
   );
 }

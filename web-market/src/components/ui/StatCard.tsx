@@ -171,11 +171,12 @@ export function StatCard({
         className
       )}
     >
-      <div className="flex items-center gap-1.5 min-w-0">
-        {icon && <span className="shrink-0 text-subtle [&_svg]:h-3.5 [&_svg]:w-3.5">{icon}</span>}
-        <p className="text-[13px] text-muted truncate">{name}</p>
+      {/* Telefonda (2 ustunli KPI) nom 2 qatorga sig'adi — "Bugungi buyurt…" bo'lib kesilmaydi. */}
+      <div className="flex items-start gap-1.5 min-w-0">
+        {icon && <span className="mt-[3px] shrink-0 text-subtle [&_svg]:h-3.5 [&_svg]:w-3.5">{icon}</span>}
+        <p className="min-w-0 text-[13px] leading-5 text-muted line-clamp-2 sm:truncate">{name}</p>
         {showDot && (
-          <span className="relative ml-auto flex h-2 w-2 shrink-0" aria-hidden>
+          <span className="relative ml-auto mt-1.5 flex h-2 w-2 shrink-0" aria-hidden>
             {live && (
               <span className={cn('absolute inline-flex h-full w-full rounded-full opacity-60 motion-safe:animate-ping', toneDot[t])} />
             )}

@@ -108,7 +108,7 @@ function DashboardBody({
   return (
     <div className="space-y-4">
       {/* API o'tgan davr bilan solishtirishni bermaydi — delta/sparkline YO'Q. */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <StatCard label={dm.todayOrders} value={formatNumber(d.todayOrdersCount)} />
         <StatCard label={dm.todayRevenue} value={formatNumber(d.todayRevenue)} unit={m.common.som} />
         <StatCard
@@ -123,7 +123,7 @@ function DashboardBody({
         />
       </div>
 
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <ActionBanner
           icon={newOrdersCount > 0 ? <BellRing aria-hidden /> : <CheckCircle2 aria-hidden />}
           title={
@@ -229,7 +229,8 @@ function ActionBanner({
   return (
     <div
       className={cn(
-        'flex items-center gap-3 rounded-ds-md border px-4 py-3',
+        // Tor ekranda CTA matn ostiga tushadi — kesilib qolmaydi.
+        'flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2.5 rounded-ds-md border px-4 py-3 sm:flex-nowrap',
         danger ? 'border-danger/30 bg-danger-tint' : 'border-line bg-surface'
       )}
     >
@@ -242,7 +243,7 @@ function ActionBanner({
       >
         {icon}
       </span>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 basis-[calc(100%-2.5rem)] sm:basis-auto">
         <p className={cn('text-sm font-semibold', danger ? 'text-danger-dark dark:text-danger-light' : 'text-ink')}>
           {title}
         </p>
@@ -252,7 +253,7 @@ function ActionBanner({
         size="sm"
         variant={primary ? 'primary' : danger ? 'danger' : 'secondary'}
         onClick={onClick}
-        className="shrink-0"
+        className="ml-[30px] shrink-0 sm:ml-0"
       >
         {cta}
       </Button>
@@ -265,7 +266,7 @@ function DashboardSkeleton() {
     <div className="space-y-4" aria-busy="true" aria-live="polite">
       <span className="sr-only">{t().common.loading}</span>
       <SkeletonStats count={4} className="xl:grid-cols-4" />
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <Skeleton className="h-[62px] rounded-ds-md" />
         <Skeleton className="h-[62px] rounded-ds-md" />
       </div>

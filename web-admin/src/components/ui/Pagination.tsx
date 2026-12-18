@@ -1,7 +1,7 @@
 // AUTO-SYNCED from web-manager — edit there, then run scripts/sync-panel-ui.sh
 'use client';
 
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from './cn';
 import { formatNumber } from '@/lib/format';
 import { kitT } from '@/lib/i18n/kit-messages';
@@ -105,10 +105,11 @@ export function Pagination(props: PaginationProps) {
         {onSizeChange && pageSize != null && (
           <label className="flex items-center gap-2 whitespace-nowrap">
             <span className="hidden sm:inline">{kitT().pagination.perPage}</span>
+            <span className="relative inline-flex">
             <select
               value={pageSize}
               onChange={(e) => onSizeChange(Number(e.target.value))}
-              className="num h-7 rounded-ds-sm border border-line bg-surface pl-2 pr-6 text-[13px] text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+              className="num h-7 appearance-none rounded-ds-sm border border-line bg-surface pl-2.5 pr-7 text-[13px] text-ink transition-colors hover:border-line-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
             >
               {(options.includes(pageSize) ? options : [...options, pageSize].sort((a, b) => a - b)).map((n) => (
                 <option key={n} value={n}>
@@ -116,6 +117,12 @@ export function Pagination(props: PaginationProps) {
                 </option>
               ))}
             </select>
+            <ChevronDown
+              size={14}
+              aria-hidden
+              className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-subtle"
+            />
+            </span>
           </label>
         )}
       </div>
